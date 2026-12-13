@@ -1,0 +1,17 @@
+{
+  "name": "Шинэ жилийн урилга",
+  "short_name": "Урилга",
+  "description": "Шинэ жилийн урилга бүтээгч: зураг, видео, 3D QR урилга.",
+  "lang": "mn",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#b0102c",
+  "theme_color": "#b0102c",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "favicon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}
