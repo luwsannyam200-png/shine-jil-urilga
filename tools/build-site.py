@@ -11,6 +11,9 @@ import argparse, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+# Сайт дээрх «загвар захиалах бол холбогдоорой» хэсгийн имэйл (artifact-ын утгыг үргэлж дарна)
+CONTACT = 'luwsannyam210@gmail.com'
+
 DESC = ('Хэдэн асуултад хариулаад шинэ жилийн урилгаа зураг, видео болгон татаж, '
         'уншуулахад дуутай 3D урилга нээгддэг QR код хийгээрэй.')
 
@@ -84,9 +87,16 @@ def transform(html, url):
     html = sub(html, r'<summary>Хуваалцсан холбоос өөр бол</summary>',
                '<summary>Сайт өөр хаягаар нээгддэг бол</summary>', 'site summary', literal=False)
 
+    # Холбоо барих имэйл: artifact дахь утгыг сайтын тохиргоогоор солино
+    if re.search(r"const CONTACT='[^']*';", html):
+        html = sub(html, r"const CONTACT='[^']*';", f"const CONTACT='{CONTACT}';", 'CONTACT', literal=False)
+
     # artifact hot-reload hook -> шууд эхлүүлэх
     html = sub(html, r"window\.claude\?\.hot\?\.snapshot[^\n]*\n[^\n]*window\.claude\?\.hot\?\.ready[^\n]*\n",
                'start({});\n', 'claude.hot', literal=False)
+    other = {e for e in re.findall(r'[\w.+-]+@[\w-]+\.[a-z]{2,}\b', html) if e != CONTACT}
+    if other:
+        sys.exit('[build-site] CONTACT-оос өөр имэйл хаяг сайтад байна (хувийн хаяг байж магадгүй): ' + ', '.join(sorted(other)))
     left = [m.group(0) for m in re.finditer(r'.{40}(window\.claude|claude\.ai|claude:).{40}', html)]
     if left:
         sys.exit('[build-site] claude-д хамаарах зүйл үлдсэн:\n' + '\n'.join(left))
