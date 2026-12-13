@@ -53,6 +53,10 @@ const GC=[];const stubGC=async c=>{await c.exposeFunction('__gcrec',x=>GC.push(x
  await p.screenshot({path:path.join(out,'trans.png')});
  [d]=await Promise.all([p.waitForEvent('download',{timeout:30000}),p.click('#dl')]);await d.saveAs(path.join(out,'trans-'+d.suggestedFilename()));
  ok(/\.png$/.test(d.suggestedFilename()),'Тээвэр загвартай PNG татагдлаа');
+ // Хуучин (анхны хувилбараар үүсгэсэн) QR шинэ кодоор нээгдэх ёстой
+ const OLD='#u000000000000513003302829981697096595288721653190940147787520186507572841472000767469396768194204222202001193708162097196049137271742752192080067769376194203673997998176476451020960000758609944754054070152082741000000003420978000000067240195062';
+ await g.goto(base+OLD,{waitUntil:'networkidle'});await g.waitForTimeout(1500);
+ ok(/Сараа, Бат нар/.test(await g.evaluate(()=>document.getElementById('vfrom').textContent)),'Анхны хувилбарын QR шинэ сайт дээр нээгдэнэ');
  // 404.html: буруу замаас #hash-ийг хадгалан нүүр рүү шилжүүлэх (GitHub Pages үүнийг 404 үед үзүүлнэ)
  const h='#'+link.split('#')[1];await g.goto(base+'404.html'+h);await g.waitForURL(u=>!/404\.html/.test(String(u)),{timeout:10000}).catch(()=>{});
  ok(g.url()===base+h.slice(0)||g.url()===new URL(base).origin+'/'+h,'404.html → нүүр хуудас + hash: '+g.url().slice(0,50)+'…');
