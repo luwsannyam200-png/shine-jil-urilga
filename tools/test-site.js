@@ -47,6 +47,11 @@ const errs=[];let fails=0;const ok=(c,m)=>{console.log((c?'OK   ':'FAIL ')+m);if
  ok(/Туршилтын үдэшлэг/.test(await g.evaluate(()=>document.getElementById('vtxt').textContent)),'Зочинд засварласан гарчиг харагдана');
  // хуучин claude.ai хэлбэрийн hash ижил
  const old=link.replace(base,'https://claude.ai/artifact/PDzpuVkQG8bRqwKAryg2bk');ok(/#u\d{8,}$/.test(old),'hash формат хуучинтай ижил (#u + цифр)');
+ // Тээвэр загвар (three.js бодит 3D): урилга + PNG
+ await p.click('#steps button[data-s="1"]');await p.click('#sts .opt:nth-child(7)');await p.waitForTimeout(2500);
+ await p.screenshot({path:path.join(out,'trans.png')});
+ [d]=await Promise.all([p.waitForEvent('download',{timeout:30000}),p.click('#dl')]);await d.saveAs(path.join(out,'trans-'+d.suggestedFilename()));
+ ok(/\.png$/.test(d.suggestedFilename()),'Тээвэр загвартай PNG татагдлаа');
  // 404.html: буруу замаас #hash-ийг хадгалан нүүр рүү шилжүүлэх (GitHub Pages үүнийг 404 үед үзүүлнэ)
  const h='#'+link.split('#')[1];await g.goto(base+'404.html'+h);await g.waitForURL(u=>!/404\.html/.test(String(u)),{timeout:10000}).catch(()=>{});
  ok(g.url()===base+h.slice(0)||g.url()===new URL(base).origin+'/'+h,'404.html → нүүр хуудас + hash: '+g.url().slice(0,50)+'…');

@@ -98,6 +98,12 @@ def vendorize(html):
                'vendor/qrcode-generator-1.4.4.js', 'qrcode CDN')
     html = sub(html, "const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';",
                "const THREE_URL=new URL('vendor/three-0.170.0.module.min.js',location.href).href;", 'three CDN')
+    # 1797143052+ хувилбарт тээврийн 3D (R3) өөрийн three.js хаягтай
+    if "const R3U='https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';" in html:
+        html = sub(html, "const R3U='https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';",
+                   "const R3U=new URL('vendor/three-0.170.0.module.min.js',location.href).href;", 'R3 three CDN')
+    if 'cdn.jsdelivr.net' in html:
+        sys.exit('[build-site] jsdelivr хаяг үлдсэн байна: vendorize()-д нэмнэ үү.')
     return html
 
 
