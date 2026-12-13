@@ -4622,11 +4622,12 @@ function drawQR(c,P){
 
 /* ---------- «АКУЛ» brand mark (small, bottom-left) ---------- */
 function brand(c,x,y,light){
- c.save();c.globalAlpha=1;c.globalCompositeOperation='source-over';c.font='700 22px Montserrat, sans-serif';c.textBaseline='middle';c.textAlign='left';
- const t='АКУЛ',h=40,w=c.measureText(t).width+h+12,cx=x+h/2,cy=y+h/2,r=11;
- if(!light){c.fillStyle='rgba(0,0,0,.30)';rr(c,x,y,w,h,h/2);c.fill()}
- c.beginPath();c.moveTo(cx,cy-r);c.quadraticCurveTo(cx,cy,cx+r,cy);c.quadraticCurveTo(cx,cy,cx,cy+r);c.quadraticCurveTo(cx,cy,cx-r,cy);c.quadraticCurveTo(cx,cy,cx,cy-r);c.fillStyle='#f2c14e';c.fill();
- c.fillStyle=light?'#6b6878':'rgba(255,255,255,.94)';c.fillText(t,x+h-4,cy+1);c.restore()}
+ c.save();c.globalCompositeOperation='source-over';c.font='600 16px Montserrat, sans-serif';c.textBaseline='middle';c.textAlign='left';
+ const t='АКУЛ',r=6,cx=x+r,cy=y+9,tx=x+2*r+5;
+ const mark=()=>{c.beginPath();c.moveTo(cx,cy-r);c.quadraticCurveTo(cx,cy,cx+r,cy);c.quadraticCurveTo(cx,cy,cx,cy+r);c.quadraticCurveTo(cx,cy,cx-r,cy);c.quadraticCurveTo(cx,cy,cx,cy-r);c.fill();c.fillText(t,tx,cy+1)};
+ if(light){c.globalAlpha=.4;c.fillStyle='#8a8796';mark();c.restore();return}
+ c.globalAlpha=.14;c.fillStyle='#000';c.translate(0,1.5);mark();c.translate(0,-1.5);
+ c.globalAlpha=.3;c.fillStyle='#fff';mark();c.restore()}
 
 /* ---------- compose ---------- */
 const base=document.createElement('canvas'),txt=document.createElement('canvas');let bkey='',tkey='',baseB={x:0,y:0,w:0,h:0};
@@ -4659,7 +4660,7 @@ function compose(cv,t,o){
  c.globalAlpha=1;c.globalCompositeOperation='source-over';c.drawImage(txt,0,0);
  for(const f of S.fx)if(FX[f]&&FRONT.includes(f))FX[f](c,1080,H,P,fu(f));
  S.stk.forEach((it,i)=>drawItem(c,it,P,u,o.anim,i,H,o.exp));
- brand(c,28,H-68);
+ brand(c,26,H-44);
  if(o.sel&&sel>=0&&S.stk[sel])outline(c,S.stk[sel],H);
 }
 
@@ -4814,7 +4815,7 @@ async function qrDownload(){
  c.save();c.translate(cell*4,cell*4);c.scale(cell,cell);c.fillStyle=qdark(P);c.fill(q.path);c.restore();
  c.fillStyle=qdark(P);c.textAlign='center';c.textBaseline='middle';
  const t1=`${S.title} ${yearOf(S.date)}`.trim();let fs=46;do{c.font=`700 ${fs}px Montserrat, sans-serif`;fs-=2}while(c.measureText(t1).width>sz-60&&fs>20);
- c.fillText(t1,sz/2,sz+28);c.font='500 32px Montserrat, sans-serif';c.fillText(byId(QRT,S.qr).cap,sz/2,sz+88);c.font='700 22px Montserrat, sans-serif';brand(c,(sz-c.measureText('АКУЛ').width-52)/2,sz+132,true);
+ c.fillText(t1,sz/2,sz+28);c.font='500 32px Montserrat, sans-serif';c.fillText(byId(QRT,S.qr).cap,sz/2,sz+88);c.font='600 16px Montserrat, sans-serif';brand(c,(sz-c.measureText('АКУЛ').width-17)/2,sz+140,true);
  const b=await toBlob(cv);if(b&&await saveFile(`qr-${slug(curGuest()||S.name)}.png`,b))return;
  overlay('QR кодоо хадгалах','Зураг дээр удаан дарж (утсанд) эсвэл баруун товшоод (компьютерт) хадгална уу.',cv.toDataURL('image/png'));
 }
@@ -5033,7 +5034,7 @@ function cardLayers(V,k){
   x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(bg,0,0);x.setTransform(k,0,0,k,0,0);
   if(is3(V.st))scene(x,V,P,H,still?VU:u,k);
   for(const f of fx){x.save();FX[f](x,1080,H,P,still?(SU[f]??u):u,r.b);x.restore()}
-  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(tx,0,0);x.setTransform(k,0,0,k,0,0);brand(x,28,H-68);x.setTransform(1,0,0,1,0,0)}};
+  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(tx,0,0);x.setTransform(k,0,0,k,0,0);brand(x,26,H-44);x.setTransform(1,0,0,1,0,0)}};
 }
 function faceCanvas(V){const L=cardLayers(V,1);L.draw(VU,true);return L.cv}
 function backCanvas(V){
