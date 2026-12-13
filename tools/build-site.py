@@ -112,6 +112,10 @@ def vendorize(html):
     # 1797143052+ хувилбарт тээврийн 3D (R3) өөрийн three.js хаягтай; R3U2 (unpkg) нөөц хэвээр үлдэнэ
     html = sub(html, r"const R3U='https://cdn\.jsdelivr\.net/npm/three@0\.170\.0/build/three\.module\.min\.js'",
                "const R3U=new URL('vendor/three-0.170.0.module.min.js',location.href).href", 'R3 three CDN', literal=False)
+    # 1797160301+ : GIF кодлогч gifenc (MIT)
+    if 'gifenc@1.0.3' in html:
+        html = sub(html, "'https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.esm.js'",
+                   "new URL('vendor/gifenc-1.0.3.esm.js',location.href).href", 'gifenc CDN')
     if 'cdn.jsdelivr.net' in html:
         sys.exit('[build-site] jsdelivr хаяг үлдсэн байна: vendorize()-д нэмнэ үү.')
     return html

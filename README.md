@@ -12,7 +12,7 @@ site/                 ← байршуулах бэлэн сайт (энэ ха�
   404.html            ← буруу холбоосоос нүүр рүү буцаана (#урилгын өгөгдлийг хадгална)
   manifest.webmanifest, favicon.svg, icon-*.png, apple-touch-icon.png  ← PWA, «Нүүр дэлгэцэнд нэмэх»
   og.png              ← холбоос хуваалцахад гарах зураг
-  vendor/             ← three.js 0.170.0, qrcode-generator 1.4.4 (MIT)
+  vendor/             ← three.js 0.170.0, qrcode-generator 1.4.4, gifenc 1.0.3 (MIT)
 src/artifact.html     ← эх код (Claude artifact)
 static/               ← site/ руу хуулагдах нэмэлт файлууд
 vendor/               ← site/vendor/ руу хуулагдах сангууд
@@ -82,7 +82,8 @@ https://claude.ai/artifact/…#u0000…  →  https://<таны-нэр>.github.i
 | `/` | Урилга хийх хуудас нээсэн |
 | `/3d-urilga` | Зочин QR/холбоосоор 3D урилга нээсэн хуудас |
 | `3d-neesen` | Зочин «Урилгаа нээх» дарсан |
-| `tatah-zurag`, `tatah-video`, `tatah-zip`, `tatah-qr` | Татсан файл |
+| `tatah-zurag`, `tatah-video`, `tatah-zip`, `tatah-qr`, `tatah-gif` | Татсан файл |
+| `zochin-irne`, `zochin-irehgui` | Зочин «Ирнэ» / «Ирэхгүй» дарсан |
 | `holboos-huulah`, `tekst-huulah` | Холбоос, мессеж хуулсан |
 | `zagvar-…` | Татсан урилгын загвар (жишээ нь `zagvar-trans-truck`) |
 | `zochin-oorooo-hiih` | Зочин «Өөрөө урилга хийх» дарсан |

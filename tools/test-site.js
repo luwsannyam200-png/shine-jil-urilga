@@ -25,10 +25,16 @@ const GC=[];const stubGC=async c=>{await c.exposeFunction('__gcrec',x=>GC.push(x
  [d]=await Promise.all([p.waitForEvent('download',{timeout:15000}),p.click('#qdl')]);
  await d.saveAs(path.join(out,d.suggestedFilename()));ok(/^qr-.*\.png$/.test(d.suggestedFilename()),'QR татагдлаа: '+d.suggestedFilename());
  // ZIP
- await p.click('#steps button[data-s="6"]');await p.waitForTimeout(300);
+ await p.click('#steps button[data-s="7"]');await p.waitForTimeout(300);
  [d]=await Promise.all([p.waitForEvent('download',{timeout:60000}),p.click('#dlall')]);
  const fz=path.join(out,d.suggestedFilename());await d.saveAs(fz);
  ok(fs.readFileSync(fz).subarray(0,4).toString('hex')==='504b0304','ZIP татагдлаа: '+d.suggestedFilename()+' '+fs.statSync(fz).size+'B');
+ // GIF
+ await p.click('#steps button[data-s="6"]');await p.click('#mms .opt');await p.waitForTimeout(500);
+ [d]=await Promise.all([p.waitForEvent('download',{timeout:60000}),p.click('#mmsel [data-gif]')]);
+ const fg=path.join(out,d.suggestedFilename());await d.saveAs(fg);
+ ok(fs.readFileSync(fg).subarray(0,6).toString()==='GIF89a','GIF татагдлаа: '+d.suggestedFilename()+' '+fs.statSync(fg).size+'B');
+ await p.click('#steps button[data-s="7"]');
  // Видео
  [d]=await Promise.all([p.waitForEvent('download',{timeout:30000}),p.click('#vid2')]);
  await d.saveAs(path.join(out,d.suggestedFilename()));ok(/\.(mp4|webm)$/.test(d.suggestedFilename()),'Видео татагдлаа: '+d.suggestedFilename());
@@ -66,7 +72,7 @@ const GC=[];const stubGC=async c=>{await c.exposeFunction('__gcrec',x=>GC.push(x
  const h='#'+link.split('#')[1];await g.goto(base+'404.html'+h);await g.waitForURL(u=>!/404\.html/.test(String(u)),{timeout:10000}).catch(()=>{});
  ok(g.url()===base+h.slice(0)||g.url()===new URL(base).origin+'/'+h,'404.html → нүүр хуудас + hash: '+g.url().slice(0,50)+'…');
  const paths=GC.map(x=>JSON.parse(x).path);console.log('     тоолуур:',[...new Set(paths)].join(', '));
- ok(['/','tatah-zurag','tatah-qr','tatah-zip','tatah-video','/3d-urilga','3d-neesen'].every(x=>paths.includes(x)),'Тоолуур хуудас, татах, 3D нээлтийг тоолж байна');
+ ok(['/','tatah-zurag','tatah-qr','tatah-zip','tatah-video','tatah-gif','/3d-urilga','3d-neesen'].every(x=>paths.includes(x)),'Тоолуур хуудас, татах, 3D нээлтийг тоолж байна');
  ok(GC.every(x=>{const o=JSON.parse(x);return !/#u|\d{12}/.test(o.path+o.title)}),'Тоолуур руу урилгын өгөгдөл (#u…) илгээгдэхгүй');
  await b.close();
  const e2=errs.filter(e=>!/baihgui-huudas|404 \(File not found\)|status of 404/.test(e));
