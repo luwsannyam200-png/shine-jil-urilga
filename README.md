@@ -72,3 +72,19 @@ https://claude.ai/artifact/…#u0000…  →  https://<таны-нэр>.github.i
    NODE_PATH=$(npm root -g) node tools/test-site.js http://localhost:8765/
    ```
    Урилга зурах, PNG/QR/ZIP/видео татах, QR холбоосоор 3D урилга нээх, 404 шилжилт, console алдааг шалгана.
+
+## Хандалтын статистик (GoatCounter)
+
+`static/analytics.js` нь https://shinejil.goatcounter.com руу cookie-гүйгээр тоо илгээнэ. Урилгын `#u…` өгөгдөл (нэр, утас) илгээгдэхгүй.
+
+| Тоологдох нэр | Утга |
+|---|---|
+| `/` | Урилга хийх хуудас нээсэн |
+| `/3d-urilga` | Зочин QR/холбоосоор 3D урилга нээсэн хуудас |
+| `3d-neesen` | Зочин «Урилгаа нээх» дарсан |
+| `tatah-zurag`, `tatah-video`, `tatah-zip`, `tatah-qr` | Татсан файл |
+| `holboos-huulah`, `tekst-huulah` | Холбоос, мессеж хуулсан |
+| `zagvar-…` | Татсан урилгын загвар (жишээ нь `zagvar-trans-truck`) |
+| `zochin-oorooo-hiih` | Зочин «Өөрөө урилга хийх» дарсан |
+
+Өөр GoatCounter бүртгэл ашиглах бол `static/analytics.js` доторх `CODE`-ийг солино.

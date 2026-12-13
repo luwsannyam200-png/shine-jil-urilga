@@ -39,7 +39,8 @@ def sub(text, pattern, repl, name, flags=re.S, literal=True):
 
 def transform(html, url):
     abs_ = (lambda p: url.rstrip('/') + '/' + p) if url else (lambda p: p)
-    head = f'''<meta name="description" content="{DESC}">
+    head = f'''<script src="analytics.js" defer></script>
+<meta name="description" content="{DESC}">
 <meta name="theme-color" content="#b0102c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="mn_MN">

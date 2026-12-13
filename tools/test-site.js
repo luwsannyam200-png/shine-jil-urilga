@@ -3,11 +3,12 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
 const base=process.argv[2]||'http://localhost:8765/',out=process.argv[3]||'/tmp/site-test';fs.mkdirSync(out,{recursive:true});
 const errs=[];let fails=0;const ok=(c,m)=>{console.log((c?'OK   ':'FAIL ')+m);if(!c)fails++};
 (async()=>{
+const GC=[];const stubGC=async c=>{await c.exposeFunction('__gcrec',x=>GC.push(x));await c.route('**/gc.zgo.at/count.js',r=>r.fulfill({contentType:'text/javascript',body:'window.goatcounter={count:function(o){window.__gcrec(JSON.stringify(Object.assign({},o,{href:location.href})))}}'}))};
  const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']});
  const ctx=await b.newContext({acceptDownloads:true,viewport:{width:1280,height:900}});
  const watch=p=>{p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});p.on('pageerror',e=>errs.push('pageerror: '+e.message));
   p.on('requestfailed',r=>errs.push('requestfailed: '+r.url()+' '+(r.failure()||{}).errorText))};
- const p=await ctx.newPage();watch(p);
+ await stubGC(ctx);const p=await ctx.newPage();watch(p);
  await p.goto(base,{waitUntil:'networkidle'});await p.waitForTimeout(800);
  const blank=await p.evaluate(()=>{const c=document.getElementById('cv'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=new Set();for(let i=0;i<d.length;i+=4*997)n.add(d[i]+','+d[i+1]+','+d[i+2]);return n.size});
  ok(blank>20,'урилга зурагдсан (өнгө: '+blank+')');
@@ -35,7 +36,7 @@ const errs=[];let fails=0;const ok=(c,m)=>{console.log((c?'OK   ':'FAIL ')+m);if
  const link=await p.evaluate(()=>{let u='';const o=navigator.clipboard.writeText;navigator.clipboard.writeText=t=>{u=t;return Promise.resolve()};document.getElementById('lcopy').click();navigator.clipboard.writeText=o;return u});
  ok(link.startsWith(base+'#u'),'QR/холбоос сайт руу заана: '+link.slice(0,60)+'…');
  // зочин шинэ (хоосон localStorage) хөтчөөр нээх
- const ctx2=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const g=await ctx2.newPage();watch(g);
+ const ctx2=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});await stubGC(ctx2);const g=await ctx2.newPage();watch(g);
  await g.goto(link,{waitUntil:'networkidle'});
  ok(await g.evaluate(()=>document.documentElement.classList.contains('viewing')),'#hash-тай хуудас 3D горимд нээгдлээ');
  await g.waitForFunction(()=>document.getElementById('vload').hidden,null,{timeout:20000}).catch(()=>{});
@@ -55,6 +56,9 @@ const errs=[];let fails=0;const ok=(c,m)=>{console.log((c?'OK   ':'FAIL ')+m);if
  // 404.html: буруу замаас #hash-ийг хадгалан нүүр рүү шилжүүлэх (GitHub Pages үүнийг 404 үед үзүүлнэ)
  const h='#'+link.split('#')[1];await g.goto(base+'404.html'+h);await g.waitForURL(u=>!/404\.html/.test(String(u)),{timeout:10000}).catch(()=>{});
  ok(g.url()===base+h.slice(0)||g.url()===new URL(base).origin+'/'+h,'404.html → нүүр хуудас + hash: '+g.url().slice(0,50)+'…');
+ const paths=GC.map(x=>JSON.parse(x).path);console.log('     тоолуур:',[...new Set(paths)].join(', '));
+ ok(['/','tatah-zurag','tatah-qr','tatah-zip','tatah-video','/3d-urilga','3d-neesen'].every(x=>paths.includes(x)),'Тоолуур хуудас, татах, 3D нээлтийг тоолж байна');
+ ok(GC.every(x=>{const o=JSON.parse(x);return !/#u|\d{12}/.test(o.path+o.title)}),'Тоолуур руу урилгын өгөгдөл (#u…) илгээгдэхгүй');
  await b.close();
  const e2=errs.filter(e=>!/baihgui-huudas|404 \(File not found\)|status of 404/.test(e));
  ok(e2.length===0,'console алдаагүй'+(e2.length?':\n  '+e2.join('\n  '):''));

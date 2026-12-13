@@ -1,0 +1,31 @@
+/* Хандалтын тоолуур (GoatCounter, cookie-гүй).
+   Урилгын #u… өгөгдөл (зочдын нэр, утас) хэзээ ч илгээгдэхгүй: зөвхөн доорх нэрсийг тоолно. */
+(function(){
+  var CODE='shinejil';
+  var viewing=/^#u\d{8,}$/.test(location.hash);
+  function st(){try{return JSON.parse(localStorage.getItem('ny-urilga-v1')||'{}')}catch(e){return {}}}
+  function send(path,title,ev){
+    try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:title||path,event:!!ev,referrer:document.referrer||''});
+      else (window.__gcq=window.__gcq||[]).push([path,title,ev])}catch(e){}
+  }
+  window.ntrack=send;
+  var s=document.createElement('script');
+  s.async=true;s.src='https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter','https://'+CODE+'.goatcounter.com/count');
+  s.setAttribute('data-goatcounter-settings','{"no_onload":true}');
+  s.onload=function(){
+    send(viewing?'/3d-urilga':'/',viewing?'3D урилга (зочин)':'Урилга хийх хуудас',false);
+    (window.__gcq||[]).splice(0).forEach(function(a){send(a[0],a[1],a[2])});
+  };
+  document.head.appendChild(s);
+  var EV={dl:'tatah-zurag',dl2:'tatah-zurag',vid:'tatah-video',vid2:'tatah-video',dlall:'tatah-zip',
+    qdl:'tatah-qr',qdl2:'tatah-qr',lcopy:'holboos-huulah',qcopy:'holboos-huulah',copy:'tekst-huulah',
+    vopen:'3d-neesen',vmake:'zochin-oorooo-hiih'};
+  var T={'tatah-zurag':'Зураг татсан','tatah-video':'Видео татсан','tatah-zip':'Бүх зочны ZIP татсан','tatah-qr':'QR татсан',
+    'holboos-huulah':'3D холбоос хуулсан','tekst-huulah':'Мессежийн текст хуулсан','3d-neesen':'Зочин урилгаа нээсэн','zochin-oorooo-hiih':'Зочин өөрөө урилга хийхээр орсон'};
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button,a');if(!b||!EV[b.id]||b.disabled)return;
+    var k=EV[b.id];send(k,T[k],true);
+    if(/^tatah-(zurag|video|zip)$/.test(k)){var S=st();if(S.st)send('zagvar-'+S.st+(S.st==='trans'&&S.veh?'-'+S.veh:''),'Татсан урилгын загвар',true)}
+  },true);
+})();
