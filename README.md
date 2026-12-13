@@ -1,0 +1,74 @@
+# Шинэ жилийн урилга
+
+Хэдэн асуултад хариулаад шинэ жилийн урилгаа зураг (PNG), видео (MP4/WebM), бүх зочны ZIP эсвэл QR код болгон татах вэб сайт. QR кодыг уншуулахад дугтуй нээгдэж, дуутай 3D урилга гарна.
+
+Энэ сайт claude.ai-аас хамааралгүй. Ганц статик хуудас тул GitHub Pages, Netlify, Cloudflare Pages гэх мэт ямар ч статик хостинг дээр ажиллана. Зочин нэвтрэх шаардлагагүй.
+
+## Бүтэц
+
+```
+site/                 ← байршуулах бэлэн сайт (энэ хавтсыг л хостинг руу тавина)
+  index.html          ← урилга бүтээгч + 3D үзүүлэгч
+  404.html            ← буруу холбоосоос нүүр рүү буцаана (#урилгын өгөгдлийг хадгална)
+  manifest.webmanifest, favicon.svg, icon-*.png, apple-touch-icon.png  ← PWA, «Нүүр дэлгэцэнд нэмэх»
+  og.png              ← холбоос хуваалцахад гарах зураг
+  vendor/             ← three.js 0.170.0, qrcode-generator 1.4.4 (MIT)
+src/artifact.html     ← эх код (Claude artifact)
+static/               ← site/ руу хуулагдах нэмэлт файлууд
+vendor/               ← site/vendor/ руу хуулагдах сангууд
+tools/build-site.py   ← artifact → сайт хувиргагч
+tools/make-assets.js  ← икон, og.png үүсгэгч (Playwright)
+tools/test-site.js    ← автомат туршилт (Playwright)
+```
+
+## GitHub Pages-д байршуулах
+
+1. GitHub дээр шинэ repo үүсгэнэ, жишээ нь `shine-jil-urilga` (Public).
+2. Энэ хавтсыг тэр repo руу push хийнэ:
+   ```bash
+   git remote add origin https://github.com/<таны-нэр>/shine-jil-urilga.git
+   git push -u origin main
+   ```
+3. Repo → **Settings → Pages** → **Build and deployment**:
+   - **Source:** «GitHub Actions» гэж сонгоно. `.github/workflows/pages.yml` нь `site/` хавтсыг автоматаар нийтэлнэ.
+4. Хэдэн минутын дараа сайт `https://<таны-нэр>.github.io/shine-jil-urilga/` хаягаар нээгдэнэ (Settings → Pages дээр холбоос нь гарна).
+5. Сайтаа нээгээд урилгаа хийж, QR кодоо **дахин татаарай**. QR одоо сайтын хаягаар нээгддэг тул зочид нэвтрэхгүйгээр 3D урилгаа харна.
+
+> Холбоос хуваалцахад зураг (og:image) бүрэн хаягтай байвал Facebook, Messenger илүү найдвартай харуулна. Сайтын хаягаа мэдсэний дараа:
+> ```bash
+> python3 tools/build-site.py --url https://<таны-нэр>.github.io/shine-jil-urilga/
+> git commit -am "og:url тохируулав" && git push
+> ```
+
+### Өөр хостинг
+
+`site/` хавтсыг Netlify Drop (app.netlify.com/drop), Cloudflare Pages гэх мэт рүү чирж тавихад л болно. Тусгай сервер, build алхам хэрэггүй.
+
+## Хуучин QR кодууд
+
+Урилгын мэдээлэл QR дотор `#u<цифрүүд>` хэлбэрээр хадгалагддаг бөгөөд энэ формат өөрчлөгдөөгүй. Тиймээс хуучин claude.ai хаягтай QR-ийн `#u…` хэсгийг шинэ сайтын хаяг дээр залгаж нээвэл яг ижил урилга гарна:
+
+```
+https://claude.ai/artifact/…#u0000…  →  https://<таны-нэр>.github.io/shine-jil-urilga/#u0000…
+```
+
+## Artifact шинэчлэгдвэл сайтаа дахин үүсгэх
+
+1. Claude artifact-ын шинэ хувилбарыг `src/artifact.html` болгон хадгална.
+2. Дараах тушаалыг ажиллуулна:
+   ```bash
+   python3 tools/build-site.py            # site/ дахин үүснэ
+   ```
+   Скрипт нь:
+   - `window.claude.use('downloads')` (`dlx.save`)-г энгийн `<a download>` + Blob URL-аар солино. Facebook/Instagram-ийн доторх хөтөч зэрэг татаж чаддаггүй газар хуучин «зураг дээр удаан дар» цонх гарна;
+   - QR/холбоосын `SITE`-ийг сайтын өөрийн хаяг (`location.origin + location.pathname`) болгоно;
+   - `claude:search` meta-г OG, favicon, manifest-ээр солино;
+   - three.js, qrcode-ийг `vendor/`-оос ачаална (`--cdn` өгвөл jsDelivr CDN-ээс).
+
+   Эх файлд солих ёстой хэсэг олдохгүй бол скрипт тодорхой алдаа өгч зогсоно.
+3. Шалгах:
+   ```bash
+   (cd site && python3 -m http.server 8765) &
+   NODE_PATH=$(npm root -g) node tools/test-site.js http://localhost:8765/
+   ```
+   Урилга зурах, PNG/QR/ZIP/видео татах, QR холбоосоор 3D урилга нээх, 404 шилжилт, console алдааг шалгана.

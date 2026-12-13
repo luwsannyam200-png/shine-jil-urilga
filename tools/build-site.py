@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Claude artifact (ганц HTML) -> бие даасан статик сайт.
+
+Хэрэглээ:
+    python3 tools/build-site.py [src/artifact.html] [--out site] [--url https://user.github.io/shine-jil-urilga/]
+
+--url өгвөл og:image, og:url бүрэн хаягтай болно (Facebook, Messenger-т хэрэгтэй).
+Эх файл өөрчлөгдсөн тул аль нэг солих хэсэг олдохгүй бол скрипт алдаа өгч зогсоно.
+"""
+import argparse, os, re, shutil, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+DESC = ('Хэдэн асуултад хариулаад шинэ жилийн урилгаа зураг, видео болгон татаж, '
+        'уншуулахад дуутай 3D урилга нээгддэг QR код хийгээрэй.')
+
+SAVE_JS = r'''const inApp=/FBAN|FBAV|FB_IAB|Instagram|Line\/|KAKAOTALK|MicroMessenger/i.test(navigator.userAgent);
+async function saveFile(fn,data){
+ if(inApp||!('download' in HTMLAnchorElement.prototype))return false;
+ try{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data])),a=document.createElement('a');
+  a.href=u;a.download=fn;a.rel='noopener';a.style.display='none';document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),60000);toast('Татаж авлаа: '+fn);return true}
+ catch(e){return false}
+}'''
+
+
+def sub(text, pattern, repl, name, flags=re.S, literal=True):
+    """Нэг удаа яг таарах ёстой солилт."""
+    if literal:
+        n = text.count(pattern)
+        if n != 1:
+            sys.exit(f'[build-site] "{name}" хэсэг {n} удаа олдлоо (1 байх ёстой). Эх файл өөрчлөгдсөн байж магадгүй.')
+        return text.replace(pattern, repl)
+    new, n = re.subn(pattern, lambda m: repl, text, flags=flags)
+    if n != 1:
+        sys.exit(f'[build-site] "{name}" хэсэг {n} удаа олдлоо (1 байх ёстой). Эх файл өөрчлөгдсөн байж магадгүй.')
+    return new
+
+
+def transform(html, url):
+    abs_ = (lambda p: url.rstrip('/') + '/' + p) if url else (lambda p: p)
+    head = f'''<meta name="description" content="{DESC}">
+<meta name="theme-color" content="#b0102c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="mn_MN">
+<meta property="og:site_name" content="Шинэ жилийн урилга">
+<meta property="og:title" content="Танд шинэ жилийн урилга ирлээ">
+<meta property="og:description" content="{DESC}">
+<meta property="og:image" content="{abs_('og.png')}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Шинэ жилийн өнгөлөг урилга">
+{f'<meta property="og:url" content="{url}">' if url else ''}
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Урилга">'''
+    html = sub(html, r'<meta name="claude:search"[^>]*>', head, 'claude:search meta', literal=False)
+
+    # downloads capability -> энгийн <a download> / Blob URL
+    html = sub(html, r"let dlx=null;\s*\(async\(\)=>\{try\{dlx=await window\.claude[^\n]*\n"
+                     r"async function saveFile\(fn,data\)\{.*?\n\}\n", SAVE_JS + '\n', 'dlx/saveFile', literal=False)
+    html = sub(html, r"if\(dlx\)\{try\{await dlx\.save\(\{filename:(`[^`]*`),data:z\}\);.*?\}\}\}\n",
+               '', 'ZIP dlx.save', literal=False)
+    # ZIP: dlx хэсгийг арилгасан тул оронд нь saveFile дуудна
+    html = sub(html, " const z=zipStore(files);\n",
+               " const z=zipStore(files);\n if(await saveFile(`shine-jiliin-urilga-${files.length}-zochin.zip`,z))return;\n",
+               'ZIP saveFile')
+    if 'dlx' in html:
+        sys.exit('[build-site] dlx үлдсэн байна.')
+
+    # QR / холбоос: сайтын өөрийн хаяг
+    html = sub(html, r"const SITE='https://claude\.ai/artifact/[^']*';",
+               "const SITE=location.origin+location.pathname.replace(/index\\.html$/,'');",
+               'SITE', literal=False)
+    html = sub(html, r'placeholder="https://claude\.ai/artifact/[^"]*"',
+               'placeholder="https://…"', 'site placeholder', literal=False)
+    html = sub(html, r'Зочид нээж чадахын тулд энэ хуудсыг claude\.ai дээрх Share цэснээс нийтэд нээлттэй болгоно уу\. ',
+               'QR код энэ сайтын хаягаар нээгдэх тул зочид нэвтрэх шаардлагагүй. ', 'share hint', literal=False)
+    html = sub(html, r'<summary>Хуваалцсан холбоос өөр бол</summary>',
+               '<summary>Сайт өөр хаягаар нээгддэг бол</summary>', 'site summary', literal=False)
+
+    # artifact hot-reload hook -> шууд эхлүүлэх
+    html = sub(html, r"window\.claude\?\.hot\?\.snapshot[^\n]*\n[^\n]*window\.claude\?\.hot\?\.ready[^\n]*\n",
+               'start({});\n', 'claude.hot', literal=False)
+    left = [m.group(0) for m in re.finditer(r'.{40}(window\.claude|claude\.ai|claude:).{40}', html)]
+    if left:
+        sys.exit('[build-site] claude-д хамаарах зүйл үлдсэн:\n' + '\n'.join(left))
+    return html
+
+
+def vendorize(html):
+    """qrcode, three.js-ийг CDN-ээс биш сайтын vendor/ хавтаснаас ачаална."""
+    html = sub(html, 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js',
+               'vendor/qrcode-generator-1.4.4.js', 'qrcode CDN')
+    html = sub(html, "const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';",
+               "const THREE_URL=new URL('vendor/three-0.170.0.module.min.js',location.href).href;", 'three CDN')
+    return html
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('src', nargs='?', default=os.path.join(ROOT, 'src', 'artifact.html'))
+    ap.add_argument('--out', default=os.path.join(ROOT, 'site'))
+    ap.add_argument('--url', default=os.environ.get('SITE_URL', ''))
+    ap.add_argument('--cdn', action='store_true', help='qrcode, three.js-ийг CDN-ээс ачаалах (vendor/ хуулахгүй)')
+    a = ap.parse_args()
+    url = a.url.strip()
+    if url and not url.endswith('/'):
+        url += '/'
+    html = transform(open(a.src, encoding='utf-8').read(), url)
+    if not a.cdn:
+        html = vendorize(html)
+    os.makedirs(a.out, exist_ok=True)
+    vdir = os.path.join(a.out, 'vendor')
+    shutil.rmtree(vdir, ignore_errors=True)
+    if not a.cdn:
+        shutil.copytree(os.path.join(ROOT, 'vendor'), vdir)
+    with open(os.path.join(a.out, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(html)
+    static = os.path.join(ROOT, 'static')
+    for name in os.listdir(static):
+        shutil.copy2(os.path.join(static, name), os.path.join(a.out, name))
+    print(f'[build-site] {a.out}/index.html ({len(html.encode())//1024} KB) + {len(os.listdir(static))} статик файл')
+
+
+if __name__ == '__main__':
+    main()

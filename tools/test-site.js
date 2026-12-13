@@ -1,0 +1,57 @@
+// Сайтын туршилт: node tools/test-site.js http://localhost:8765/
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
+const base=process.argv[2]||'http://localhost:8765/',out=process.argv[3]||'/tmp/site-test';fs.mkdirSync(out,{recursive:true});
+const errs=[];let fails=0;const ok=(c,m)=>{console.log((c?'OK   ':'FAIL ')+m);if(!c)fails++};
+(async()=>{
+ const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']});
+ const ctx=await b.newContext({acceptDownloads:true,viewport:{width:1280,height:900}});
+ const watch=p=>{p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});p.on('pageerror',e=>errs.push('pageerror: '+e.message));
+  p.on('requestfailed',r=>errs.push('requestfailed: '+r.url()+' '+(r.failure()||{}).errorText))};
+ const p=await ctx.newPage();watch(p);
+ await p.goto(base,{waitUntil:'networkidle'});await p.waitForTimeout(800);
+ const blank=await p.evaluate(()=>{const c=document.getElementById('cv'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=new Set();for(let i=0;i<d.length;i+=4*997)n.add(d[i]+','+d[i+1]+','+d[i+2]);return n.size});
+ ok(blank>20,'урилга зурагдсан (өнгө: '+blank+')');
+ // урилга үүсгэх: 3-р алхам — газар, гарчиг солих
+ await p.click('#steps button[data-s="2"]');await p.fill('#place','Тест ресторан');
+ await p.click('#steps button[data-s="3"]');await p.fill('#title','Туршилтын үдэшлэг');await p.waitForTimeout(300);
+ await p.screenshot({path:path.join(out,'editor.png')});
+ // PNG
+ let [d]=await Promise.all([p.waitForEvent('download',{timeout:15000}),p.click('#dl')]);
+ const f1=path.join(out,d.suggestedFilename());await d.saveAs(f1);
+ const sig=fs.readFileSync(f1).subarray(0,8).toString('hex');ok(sig==='89504e470d0a1a0a','PNG татагдлаа: '+d.suggestedFilename()+' '+fs.statSync(f1).size+'B');
+ // QR PNG
+ await p.click('#steps button[data-s="5"]');await p.waitForTimeout(300);
+ [d]=await Promise.all([p.waitForEvent('download',{timeout:15000}),p.click('#qdl')]);
+ await d.saveAs(path.join(out,d.suggestedFilename()));ok(/^qr-.*\.png$/.test(d.suggestedFilename()),'QR татагдлаа: '+d.suggestedFilename());
+ // ZIP
+ await p.click('#steps button[data-s="6"]');await p.waitForTimeout(300);
+ [d]=await Promise.all([p.waitForEvent('download',{timeout:60000}),p.click('#dlall')]);
+ const fz=path.join(out,d.suggestedFilename());await d.saveAs(fz);
+ ok(fs.readFileSync(fz).subarray(0,4).toString('hex')==='504b0304','ZIP татагдлаа: '+d.suggestedFilename()+' '+fs.statSync(fz).size+'B');
+ // Видео
+ [d]=await Promise.all([p.waitForEvent('download',{timeout:30000}),p.click('#vid2')]);
+ await d.saveAs(path.join(out,d.suggestedFilename()));ok(/\.(mp4|webm)$/.test(d.suggestedFilename()),'Видео татагдлаа: '+d.suggestedFilename());
+ // 3D холбоос
+ const link=await p.evaluate(()=>{let u='';const o=navigator.clipboard.writeText;navigator.clipboard.writeText=t=>{u=t;return Promise.resolve()};document.getElementById('lcopy').click();navigator.clipboard.writeText=o;return u});
+ ok(link.startsWith(base+'#u'),'QR/холбоос сайт руу заана: '+link.slice(0,60)+'…');
+ // зочин шинэ (хоосон localStorage) хөтчөөр нээх
+ const ctx2=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const g=await ctx2.newPage();watch(g);
+ await g.goto(link,{waitUntil:'networkidle'});
+ ok(await g.evaluate(()=>document.documentElement.classList.contains('viewing')),'#hash-тай хуудас 3D горимд нээгдлээ');
+ await g.waitForFunction(()=>document.getElementById('vload').hidden,null,{timeout:20000}).catch(()=>{});
+ await g.screenshot({path:path.join(out,'guest-intro.png')});
+ await g.click('#vopen',{force:true});await g.waitForFunction(()=>!document.getElementById('vbar').hidden,null,{timeout:25000}).catch(()=>{});
+ await g.waitForTimeout(800);await g.screenshot({path:path.join(out,'guest-open.png')});
+ const st=await g.evaluate(()=>({three:!!document.querySelector('#v3')&&!document.getElementById('vflat').hidden===false,bar:!document.getElementById('vbar').hidden,txt:document.getElementById('vtxt').textContent.slice(0,80)}));
+ ok(st.bar,'Урилга нээгдэж товчлуурууд гарлаа ('+st.txt+')');
+ ok(/Туршилтын үдэшлэг/.test(await g.evaluate(()=>document.getElementById('vtxt').textContent)),'Зочинд засварласан гарчиг харагдана');
+ // хуучин claude.ai хэлбэрийн hash ижил
+ const old=link.replace(base,'https://claude.ai/artifact/PDzpuVkQG8bRqwKAryg2bk');ok(/#u\d{8,}$/.test(old),'hash формат хуучинтай ижил (#u + цифр)');
+ // 404.html: буруу замаас #hash-ийг хадгалан нүүр рүү шилжүүлэх (GitHub Pages үүнийг 404 үед үзүүлнэ)
+ const h='#'+link.split('#')[1];await g.goto(base+'404.html'+h);await g.waitForURL(u=>!/404\.html/.test(String(u)),{timeout:10000}).catch(()=>{});
+ ok(g.url()===base+h.slice(0)||g.url()===new URL(base).origin+'/'+h,'404.html → нүүр хуудас + hash: '+g.url().slice(0,50)+'…');
+ await b.close();
+ const e2=errs.filter(e=>!/baihgui-huudas|404 \(File not found\)|status of 404/.test(e));
+ ok(e2.length===0,'console алдаагүй'+(e2.length?':\n  '+e2.join('\n  '):''));
+ process.exit(fails?1:0);
+})();
