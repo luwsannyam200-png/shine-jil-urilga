@@ -39,6 +39,7 @@ header .count{margin:0;font-weight:600;font-size:15px;line-height:1.3;padding:9p
 h2{font:800 clamp(22px,2.4vw,28px)/1.15 Rubik,Montserrat,sans-serif;margin:0 0 8px}
 h3{font-size:15px;line-height:1.3;margin:22px 0 10px}
 .hint{color:var(--mut);margin:0 0 18px;font-size:15px}
+.ctc{margin-top:14px;padding:12px 14px;border:1.5px dashed var(--line);border-radius:14px;font-size:14px;color:var(--mut)}.ctc a{color:inherit;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
 .thumbs{grid-template-columns:repeat(auto-fill,minmax(min(100%,118px),1fr))}
 .opt{display:grid;gap:3px;align-content:start;text-align:left;padding:12px 14px;min-height:44px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
@@ -202,9 +203,11 @@ html.viewing .vw{display:block}html.viewing body>header,html.viewing main,html.v
       <div id="secw" hidden>
         <h3>Ямар салбарынх вэ?</h3>
         <div class="chips" id="secs" data-k="sec"></div>
+        <p class="ctc" data-ctc hidden style="margin-top:10px">Таны салбар алга уу? Өөрийн салбарын загварыг хийлгэхийг хүсвэл холбогдоорой: <a data-ctm href="#"></a></p>
         <p class="hint" style="margin-top:10px">Сонгосон салбарын 3D дүрслэл урилгын доод хэсэгт хөдөлнө, текст дээд хэсэгт багтана.</p>
       </div>
       <div class="chips" style="margin-top:12px"><button type="button" class="chip" id="mix2">Өөр хувилбар</button></div>
+      <p class="ctc" data-ctc hidden>Хүссэн загвараа олсонгүй юу? Өөрийн хэлбэрээр хийлгэхийг хүсвэл холбогдоорой: <a data-ctm href="#"></a></p>
       <h3>Хэмжээ</h3>
       <div class="chips" id="fms" data-k="fm"></div>
       <p class="hint" style="margin-top:10px">Story нь утсанд бүтэн дэлгэцээр, пост нь Facebook, Instagram-ийн нийтлэлд тохиромжтой. Дөрвөлжин хэмжээнд текст жижгэрнэ.</p>
@@ -320,7 +323,7 @@ html.viewing .vw{display:block}html.viewing body>header,html.viewing main,html.v
   </section>
 </main>
 
-<footer><p>Урилга таны төхөөрөмж дээр зурагдана. Бөглөсөн мэдээлэл энэ хөтөч дээр хадгалагдаж, 3D урилгын мэдээлэл зөвхөн QR код, холбоос дотроо л явна.</p></footer>
+<footer><p class="ctf" data-ctc hidden>Өөрийн хүссэн хэлбэрээр загвар хийлгэх бол: <a data-ctm href="#"></a></p><p>Урилга таны төхөөрөмж дээр зурагдана. Бөглөсөн мэдээлэл энэ хөтөч дээр хадгалагдаж, 3D урилгын мэдээлэл зөвхөн QR код, холбоос дотроо л явна.</p></footer>
 
 <section class="vw" id="vw" aria-label="3D урилга">
   <canvas id="v3" aria-hidden="true"></canvas>
@@ -379,6 +382,8 @@ const SCN=[{id:'carry',n:'Мод ачсан'},{id:'orbit',n:'Модоо тойр
 const SEC=[{id:'edu',n:'Боловсрол'},{id:'med',n:'Эрүүл мэнд'},{id:'build',n:'Барилга'},{id:'mine',n:'Уул уурхай'}];
 const is3=st=>st==='trans'||st==='prof';
 const PROF_ON=false;
+const CONTACT='';
+if(CONTACT){document.querySelectorAll('[data-ctc]').forEach(e=>e.hidden=false);document.querySelectorAll('[data-ctm]').forEach(a=>{a.textContent=CONTACT;a.href='mailto:'+CONTACT+'?subject='+encodeURIComponent('Шинэ жилийн урилга — захиалга')})}
 const vmOk=(veh,vm)=>{const L=VMS[veh]||VMS.truck;return(L.find(m=>m.id===vm)||L[0]).id};
 const PAL=[
  {id:'cherry',n:'Интоор',bg:'#b0102c',b2:'#ffd3dc',ac:'#3ef0bd',ink:'#fff6f3',sh:'#5e0313',fl:'#ffffff',ui:'#b0102c',nt:'#3a0410',dc:['#3ef0bd','#ffd3dc','#ffffff','#ff8a9a']},
@@ -3377,6 +3382,191 @@ function vBox(P,o={}){
   const rail=v==='train';return sc_==='orbit'?sRingG(P,m,rail,seed):sLineG(P,m,rail,sc_==='go',seed)}
  /* ---------- professions ---------- */
  /* @@prof-begin */
+ /* ---- med.js ---- */
+/* ===== Мэргэжил: Эрүүл мэнд (health) — ECG trace that becomes a beating 3D heart ===== */
+function md_m(k,f){const key='md_'+k;return M[key]||(M[key]=f())}
+function md_t(k,f){const key='md_'+k;return TX[key]||(TX[key]=f())}
+// classic heart curve, width 2 (x in [-1,1]), bbox-centred in y
+function md_h2(t){const s=Math.sin(t);return [s*s*s,(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/16+.158]}
+// n points equally spaced by arc length, starting at parameter t0 (increasing t = clockwise seen from +z)
+function md_hpts(n,t0){
+ const N=4000,Q=[],L=[0];for(let i=0;i<=N;i++){Q.push(md_h2(t0+PI2*i/N));if(i)L.push(L[i-1]+Math.hypot(Q[i][0]-Q[i-1][0],Q[i][1]-Q[i-1][1]))}
+ const tot=L[N],o=[];let k=0;for(let j=0;j<n;j++){const tl=tot*j/n;while(L[k+1]<tl)k++;const f=(tl-L[k])/((L[k+1]-L[k])||1);o.push([Q[k][0]+(Q[k+1][0]-Q[k][0])*f,Q[k][1]+(Q[k+1][1]-Q[k][1])*f])}
+ return o}
+// puffy 3D heart: heart-shaped sections scaled toward the centre along a super-ellipse depth profile
+function md_heartG(n,nz,D,ex){return gk(`mdH${n},${nz},${D},${ex}`,()=>{
+ const H=md_hpts(n,0),S=[];
+ for(let i=0;i<=nz;i++){const th=PI/2-PI*i/nz,c=Math.abs(Math.cos(th)),s=Math.sin(th),sc=Math.pow(c,ex),z=D*Math.sign(s)*Math.pow(Math.abs(s),ex),row=[];
+  for(let j=0;j<n;j++)row.push([H[j][0]*sc,H[j][1]*sc,z]);S.push(row)}
+ const g=loft(S),N=g.attributes.normal;for(let j=0;j<n;j++){N.setXYZ(j,0,0,1);N.setXYZ(nz*n+j,0,0,-1)}return g})}
+// ECG value (R peak = 1) at time t, R peaks at ph+k*pb
+function md_ecg(t,ph,pb){const k=Math.round((t-ph)/pb);let v=0;
+ for(let q=k-1;q<=k+1;q++){const d=t-(ph+q*pb);
+  v+=.12*Math.exp(-(((d+.16)/.032)**2))-.1*Math.exp(-(((d+.036)/.011)**2))+Math.exp(-((d/.0125)**2))-.27*Math.exp(-(((d-.032)/.012)**2))+.21*Math.exp(-(((d-.25)/(d<.25?.055:.042))**2))}
+ return v}
+// periodic gaussian bump
+function md_bump(t,c,w,p){const d=((t-c)%p+p*1.5)%p-p/2;return Math.exp(-((d/w)**2))}
+// whole trace: ECG baseline, fillet sweeping up, heart outline; tau = loop time at which the head passes each point
+function md_path(c){
+ const X=[],TA=[],st=.028;let acc=0,lx=0,ly=0;const push=(x,y,t)=>{X.push(x,y,0);TA.push(t)};
+ const N=Math.ceil(c.Tb/.0003);
+ for(let i=0;i<=N;i++){const t=c.Tb*i/N,x=c.x0+c.v*t,y=c.yb+c.A*md_ecg(t,c.ph,c.pb);
+  if(!i){push(x,y,t);lx=x;ly=y;continue}acc+=Math.hypot(x-lx,y-ly);lx=x;ly=y;if(acc>=st||i===N){push(x,y,t);acc=0}}
+ const cu=[];for(let i=1;i<=160;i++){const a=-PI/2+PI/2*i/160;cu.push([c.xF+c.rf*Math.cos(a),c.yb+c.rf+c.rf*Math.sin(a)])}
+ const nF=cu.length;for(let i=1;i<=6000;i++){const h=md_h2(PI*1.5+PI2*i/6000);cu.push([c.hx+c.RS*h[0],c.hy+c.RS*h[1]])}
+ let tau=c.Tb,lf=0,iO=-1;acc=0;
+ for(let i=0;i<cu.length;i++){const x=cu[i][0],y=cu[i][1],dl=Math.hypot(x-lx,y-ly);lx=x;ly=y;lf+=dl;
+  tau+=dl/(c.v+(c.vO-c.v)*sm(0,2,lf));acc+=dl;
+  if(acc>=st||i===cu.length-1){push(x,y,tau);acc=0;if(iO<0&&i>=nF)iO=TA.length-1}}
+ return {p:new Float32Array(X),tau:new Float32Array(TA),n:TA.length,iO,Sd:tau}}
+// neon tube (segment-major indices so drawRange reveals it) + soft glow points every gs-th point; two copies share buffers (two visible ranges)
+function md_trace(Pt,r,rs,gs){
+ const n=Pt.n,p=Pt.p,pos=new Float32Array(n*rs*3),nr=new Float32Array(n*rs*3),col=new Float32Array(n*rs*3),idx=new Uint32Array((n-1)*rs*6);
+ const ng=Math.ceil(n/gs),gp=new Float32Array(ng*3),gc=new Float32Array(ng*4);
+ for(let i=0;i<n;i++){const a=Math.max(0,i-1),b=Math.min(n-1,i+1);let tx=p[b*3]-p[a*3],ty=p[b*3+1]-p[a*3+1];const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;const nx=-ty,ny=tx;
+  for(let k=0;k<rs;k++){const q=k/rs*PI2,cq=Math.cos(q),sq=Math.sin(q),dx=nx*cq,dy=ny*cq,dz=sq,o=(i*rs+k)*3;pos[o]=p[i*3]+dx*r;pos[o+1]=p[i*3+1]+dy*r;pos[o+2]=dz*r;nr[o]=dx;nr[o+1]=dy;nr[o+2]=dz}
+  if(i%gs===0){const j=i/gs;gp[j*3]=p[i*3];gp[j*3+1]=p[i*3+1];gp[j*3+2]=-.05}}
+ for(let i=0;i<n-1;i++)for(let k=0;k<rs;k++){const a=i*rs+k,b=i*rs+(k+1)%rs,c=a+rs,d=b+rs,o=(i*rs+k)*6;idx[o]=a;idx[o+1]=c;idx[o+2]=b;idx[o+3]=b;idx[o+4]=c;idx[o+5]=d}
+ const PA=new T.BufferAttribute(pos,3),NA=new T.BufferAttribute(nr,3),CA=new T.BufferAttribute(col,3),IA=new T.BufferAttribute(idx,1),GA=new T.BufferAttribute(gp,3),GC=new T.BufferAttribute(gc,4);
+ const tg=[0,1].map(()=>{const g=new T.BufferGeometry();g.setAttribute('position',PA);g.setAttribute('normal',NA);g.setAttribute('color',CA);g.setIndex(IA);return g});
+ const gg=[0,1].map(()=>{const g=new T.BufferGeometry();g.setAttribute('position',GA);g.setAttribute('color',GC);return g});
+ return {tg,gg,col,gc,CA,GC,ng}}
+// first index with tau > s
+function md_ix(ta,s){let lo=0,hi=ta.length;while(lo<hi){const m=(lo+hi)>>1;if(ta[m]>s)hi=m;else lo=m+1}return lo}
+// stethoscope lying on the snow, chestpiece at the origin, tubing towards -x, headset towards -z
+function md_steth(){
+ const g=new T.Group(),tm=paint('#1b2638',.4),ch=M.chrome,dk=std2('#202329',.45);
+ const hd=new T.Group();
+ hd.add(mk(gk('mdCp',()=>lathe([[0,-.1],[.15,-.1],[.19,-.075],[.22,-.03],[.285,-.005],[.318,.03],[.325,.08],[.312,.118],[.288,.134],[0,.134]],48)),ch));
+ hd.add(mk(gk('mdDf',()=>lathe([[0,.155],[.15,.151],[.25,.143],[.284,.135],[.284,.12]],48)),dk));
+ hd.add(mk(gk('mdRg',()=>new T.TorusGeometry(.29,.02,10,56).rotateX(PI/2)),ch,[0,.136,0]));
+ hd.add(mk(gk('mdSt',()=>lathe([[0,0],[.052,0],[.052,.05],[.036,.07],[.036,.34],[.046,.36],[.046,.42],[0,.42]],16).rotateZ(PI/2)),ch,[-.27,.04,0]));
+ hd.position.set(0,.1,0);hd.rotation.set(.18,0,.06);g.add(hd);
+ const R=.064,tp=[[-.68,.14,.0],[-.92,.075,-.02],[-1.35,R,.12],[-1.95,R,.02],[-2.3,R,-.5],[-2.2,R,-1.15],[-1.92,R+.004,-1.55]];
+ g.add(mk(tube(tp,R,90,12),tm));
+ g.add(mk(gk('mdY',()=>lathe([[0,-.1],[.06,-.08],[.075,0],[.06,.08],[0,.1]],16).rotateX(PI/2)),M.chrome,[-1.9,.07,-1.6],[0,.6,0]));
+ const br=(pts,ep)=>{g.add(mk(tube(pts,.05,40,10),tm));g.add(mk(tube(ep,.03,48,8),ch));const e=ep[ep.length-1],d=V3(e[0]-ep[ep.length-2][0],0,e[2]-ep[ep.length-2][2]).normalize(),t=mk(SNG,std2('#c9ced6',.4),[e[0]+d.x*.05,e[1]+.005,e[2]+d.z*.05],[0,Math.atan2(d.x,d.z),0],[.07,.065,.095]);g.add(t)};
+ br([[-1.9,.06,-1.6],[-2.12,.05,-1.95],[-2.42,.05,-2.32]],[[-2.42,.05,-2.32],[-2.58,.055,-2.8],[-2.52,.07,-3.22],[-2.28,.09,-3.48]]);
+ br([[-1.9,.06,-1.6],[-1.7,.05,-1.95],[-1.46,.05,-2.32]],[[-1.46,.05,-2.32],[-1.32,.055,-2.8],[-1.38,.07,-3.22],[-1.62,.09,-3.48]]);
+ g.add(mk(tube([[-2.55,.06,-2.62],[-1.95,.09,-2.7],[-1.35,.06,-2.62]],.02,20,6),ch));
+ return g}
+// leather doctor's bag with brass frame and a festive bow, length along x, base at y=0
+function md_bag(){
+ const g=new T.Group(),lt=md_m('lth',()=>std({color:0x6a3219,roughness:.5,bumpMap:TX.snow,bumpScale:.4})),br_=M.brass;
+ const sh=Sh(),wb=.34,wt=.2,h=.52,c=.07;sh.moveTo(-wb+c,0);sh.lineTo(wb-c,0);sh.quadraticCurveTo(wb,0,wb-.005,c);sh.lineTo(wt+.01,h-c);sh.quadraticCurveTo(wt,h,wt-c,h);sh.lineTo(-wt+c,h);sh.quadraticCurveTo(-wt,h,-wt-.01,h-c);sh.lineTo(-wb+.005,c);sh.quadraticCurveTo(-wb,0,-wb+c,0);
+ g.add(mk(gk('mdBag',()=>ext(sh,1.0,.06,12).rotateY(PI/2)),lt));
+ for(const sz of[-1,1])g.add(mk(rbox(1.02,.05,.045,.02,2),br_,[0,h-.005,sz*(wt-.035)]));
+ g.add(mk(rbox(.12,.1,.05,.02,2),br_,[0,h-.07,wt+.0]));
+ const hd=gk('mdHd',()=>new T.TorusGeometry(.2,.035,10,24,PI));for(const sz of[-.04,.04])g.add(mk(hd,lt,[0,h+.02,sz]));
+ for(const sx of[-1,1])g.add(mk(rbox(.08,.06,.12,.02,1),br_,[sx*.2,h+.02,0]));
+ const rm=ribM('#c8102e'),lg=gk('bowloop',()=>new T.TorusGeometry(1,.24,10,28));
+ for(const sx of[-1,1]){const l=mk(lg,rm,[sx*.09,h+.25,.02],[0,0,sx*-.6]);l.scale.set(.1,.08,.06);g.add(l)}
+ g.add(mk(SNG,rm,[0,h+.22,.03],0,.045));
+ for(const sx of[-1,1])g.add(mk(rbox(.05,.22,.012,.006,1),rm,[sx*.05,h+.11,.04],[0,0,sx*.35]));
+ return g}
+// modern clinic with warm windows and a green rounded plus
+function md_clinic(B){
+ const fm=md_m('fac',()=>{const r=rn(77),wl=cvs(256,256,(c,w,h)=>{c.fillStyle='#e9edf2';c.fillRect(0,0,w,h)}),em=cvs(256,256,(c,w,h)=>{c.fillStyle='#000';c.fillRect(0,0,w,h)});
+  const cw=wl.getContext('2d'),ce=em.getContext('2d');
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++){const x=i*64+9,y=j*64+12,on=r()<.5;
+   const g=cw.createLinearGradient(0,y,0,y+40);if(on){g.addColorStop(0,'#ffe3a8');g.addColorStop(1,'#ffb55a')}else{g.addColorStop(0,'#6d8098');g.addColorStop(1,'#2f3e52')}cw.fillStyle=g;cw.fillRect(x,y,46,40);
+   cw.fillStyle='#d6dce3';cw.fillRect(x+22,y,2,40);cw.fillStyle='#c3cad3';cw.fillRect(x-3,y+40,52,4);
+   if(on){ce.fillStyle='#ffb35c';ce.fillRect(x,y,46,40);ce.fillStyle='#000';ce.fillRect(x+22,y,2,40)}}
+  return std({map:ctex(wl),emissive:C('#ffffff'),emissiveMap:ctex(em),emissiveIntensity:.9,roughness:.55})});
+ const g=new T.Group(),wall=std2('#eef1f4',.6);
+ const block=(w,h,d,x,z)=>{g.add(mk(rbox(w,h,d,.25,3),wall,[x,h/2,z]));
+  const fg=new T.PlaneGeometry(w-.5,h-.6),uv=fg.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*(w-.5)/4,uv.getY(i)*(h-.6)/3.2);
+  g.add(mk(fg,fm,[x,h/2+.05,z+d/2+.01],null,null,false));
+  g.add(mk(rbox(w+.25,.26,d+.25,.12,2),M.snow,[x,h+.1,z]))};
+ block(9,3.4,3.6,0,0);block(3.6,6.4,3.6,3.2,-.6);
+ g.add(mk(rbox(3.2,.16,1.6,.06,2),wall,[-1.2,2.2,2.4]),mk(rbox(2,2,.05,.02,1),M.warm,[-1.2,1.05,1.82],null,null,false));
+ const pm=md_m('plus',()=>std({color:0x2fd67a,emissive:0x19c45f,emissiveIntensity:1.3,roughness:.35}));
+ const pl=grp(mk(rbox(1.2,.38,.14,.16,3),pm),mk(rbox(.38,1.2,.14,.16,3),pm));pl.position.set(3.2,5.4,1.25);g.add(pl);
+ g.add(glows([V3(3.2,5.4,1.45)],[C('#58ff9c')],2.2));
+ return g}
+// snow height: flat in the middle, soft drifts around
+function md_gh(x,z){const d=Math.hypot(x*.8,z+1);return sm(7,14,d)*(.35*Math.sin(x*.27+z*.19)*Math.sin(z*.31-x*.13)+.18*Math.sin(x*.6+1)*Math.cos(z*.5))+sm(3,9,d)*.06*Math.sin(x*1.1+z*.7)}
+function md_rim(F,y){let b=0;for(const t of F.info)if(y<=t.ya&&y>=t.yb-F.h*.03){const tt=Math.max(0,Math.min(1,(t.ya-y)/t.th));b=Math.max(b,t.Rt*(.05+.95*tt))}return b}
+
+function sMed(P,o={}){
+ const seed=((o.seed|0)%997+997)%997,r=rn(seed*13+5);
+ const B=base(P,{fn:24,ff:76,gr:44,sun:[-7,13,9],sh:12,sf:60,ei:.85,gh:md_gh}),sc=B.sc;
+ /* ---- timing & layout ---- */
+ const HS=1.6,RS=HS*1.09,hx=1.7,hy=2.75,v=3,vO=9.5,A=1.2,rf=.75,PB=.75,G=.45,U0=.7;
+ const yL=hy+.408*RS,xL=hx-RS,yb=yL-rf,xF=xL-rf,Tb=2.9,ph=Tb-.47-PB*3,x0=xF-v*Tb;
+ const Pt=md_path({x0,v,vO,A,yb,ph,pb:PB,Tb,xF,rf,hx,hy,RS}),Sd=Pt.Sd,n=Pt.n,ta=Pt.tau,iO=Pt.iO;
+ /* ---- neon trace ---- */
+ const NE=C('#2dff80'),NC=C('#2dff80').lerp(C('#ffffff'),.06),RS_=8,GS=3,Tr=md_trace(Pt,.042,RS_,GS);
+ const coreM=md_m('core',()=>keep(new T.MeshBasicMaterial({vertexColors:true,toneMapped:false})));
+ const gpT=md_t('gp',()=>ctex(cvs(64,64,(c,w)=>{const g=c.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.55)');g.addColorStop(.55,'rgba(255,255,255,.14)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,w,w)})));
+ const glM=md_m('glp',()=>keep(new T.PointsMaterial({size:1,map:gpT,vertexColors:true,transparent:true,opacity:.36,depthWrite:false,toneMapped:false})));
+ Tr.tg.forEach(g=>{const m=new T.Mesh(g,coreM);m.frustumCulled=false;sc.add(m)});
+ Tr.gg.forEach(g=>{const m=new T.Points(g,glM);m.frustumCulled=false;m.renderOrder=3;m.userData.ws=.5;m.userData.still=1;B.tw.push(m);sc.add(m)});
+ const head=new T.Sprite(new T.SpriteMaterial({map:TX.glow,color:C('#3dff8a'),depthWrite:false,transparent:true,toneMapped:false,opacity:.75}));head.renderOrder=6;sc.add(head);
+ const hc=new T.Sprite(new T.SpriteMaterial({map:TX.glow,color:C('#d8ffe6'),blending:T.AdditiveBlending,depthWrite:false,transparent:true,toneMapped:false}));hc.renderOrder=7;sc.add(hc);
+ const hb=new T.Mesh(gk('mdHb',()=>new T.SphereGeometry(1,16,12)),md_m('hb',()=>keep(new T.MeshBasicMaterial({color:C('#e6fff0'),toneMapped:false}))));sc.add(hb);
+ const hL=new T.PointLight(NE,0,7,2);sc.add(hL);
+ /* ---- heart ---- */
+ const hM=new T.MeshPhysicalMaterial({color:C('#b0001a'),roughness:.3,metalness:0,clearcoat:1,clearcoatRoughness:.05,sheen:.6,sheenColor:C('#ff6b7d'),sheenRoughness:.45,emissive:C('#ff1030'),emissiveIntensity:.05});
+ const hG=new T.Group(),heart=mk(md_heartG(128,48,.5,.87),hM);hG.add(heart);hG.position.set(hx,hy,0);sc.add(hG);
+ const rL=new T.PointLight(C('#ff2a48'),0,6,2);rL.position.set(hx,1.05,.1);sc.add(rL);
+ const NB=26,bm=new T.InstancedMesh(md_heartG(32,12,.5,.87),md_m('ornH',()=>phy({color:0xffffff,metalness:.3,roughness:.2,clearcoat:1,clearcoatRoughness:.05})),NB),bd=new Float32Array(NB*8);
+ {const ol=md_hpts(NB,.3),bcs=[C('#e0102c'),C('#ff5f7e'),C('#f0c25e'),C('#c8001e'),C('#ff9db0')];
+  for(let i=0;i<NB;i++){const f=.35+.65*r(),x=ol[i][0]*f*HS,y=ol[i][1]*f*HS,L=Math.hypot(x,y)||1;bd.set([hx+x,hy+y,(r()-.5)*.8,x/L*(.9+.9*r()),y/L*(.6+.8*r())+.5,(r()-.5)*1.2,.1+.09*r(),r()*PI2],i*8);bm.setColorAt(i,bcs[i%5])}}
+ bm.frustumCulled=false;bm.castShadow=true;sc.add(bm);const bo=new T.Object3D();
+ /* ---- props ---- */
+ const bag=md_bag();bag.rotation.y=.55;bag.scale.setScalar(1.3);sc.add(bag);
+ const st=md_steth();st.position.set(.7,0,4.4);st.rotation.y=-.25;st.scale.setScalar(1.1);sc.add(st);
+ {const F=firGeo(4.8,1.75,40+seed%9,.45),f=mk(F.g,M.fir,[5.6,0,-5.2]);f.rotation.y=r()*PI2;sc.add(f);
+  const d=decor(F,seed+3,P,{tw:B.tw,orn:10,lights:70,gifts:0,gw:.2});d.position.copy(f.position);sc.add(d);
+  const nh=16,im=new T.InstancedMesh(md_heartG(28,10,.5,.87),md_m('ornH',()=>phy({color:0xffffff,metalness:.3,roughness:.2,clearcoat:1,clearcoatRoughness:.05})),nh),mt=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler(),cc=[C('#d0122c'),C('#e8b84a'),C('#ff6f8e'),C(P.dc[0])];
+  for(let i=0;i<nh;i++){const y=F.h*(.16+.68*((i+.5)/nh)),a=i*2.4+r(),rr=md_rim(F,y)*.96,s=.13+.05*r();e.set(0,PI/2-a,0);q.setFromEuler(e);mt.compose(V3(f.position.x+Math.cos(a)*rr,y-.1,f.position.z+Math.sin(a)*rr),q,V3(s,s,s));im.setMatrixAt(i,mt);im.setColorAt(i,cc[i%4])}
+  im.castShadow=true;sc.add(im);
+  [[.55,'#c8102e','#e8b84a',0],[.42,P.dc[0],'#f4f1e8',1],[.36,'#e8b84a','#c8102e',2],[.32,'#2e6bd8','#f4f1e8',0]].forEach(([w,a,b,k],i)=>{const gg=gift(w,w*(.8+.3*r()),w,a,b,k);gg.position.set(5.6+Math.cos(i*1.7+1)*(1.6+r()*.5),0,-5.2+Math.sin(i*1.7+1)*(1.4+r()*.4)+.6);gg.rotation.y=r()*PI;sc.add(gg)})}
+ {const F=firGeo(3.2,1.2,51+seed%7,.5),f=mk(F.g,M.fir,[-8.6,0,-5.2]);sc.add(f);const d=decor(F,seed+9,P,{tw:B.tw,orn:8,lights:40,star:false,gw:.18});d.position.copy(f.position);sc.add(d)}
+ const cl=md_clinic(B);cl.position.set(-6.5,0,-21);cl.rotation.y=.18;cl.scale.setScalar(.9);sc.add(cl);
+ {const gg=ger(2.3,1);gg.position.set(9.5,0,-12);gg.rotation.y=-.6;sc.add(gg)}
+ {const F=firGeo(6,2.1,61+seed%5,.55),n_=16,im=new T.InstancedMesh(F.g,M.fir,n_),mt=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler();
+  for(let i=0;i<n_;i++){const x=-30+i*3.9+r()*2,z=-25-r()*7-(Math.abs(x+6)<5?4:0),sc_=.7+r()*.55;e.set(0,r()*PI2,0);q.setFromEuler(e);mt.compose(V3(x,0,z),q,V3(sc_,sc_*(.9+.25*r()),sc_));im.setMatrixAt(i,mt)}im.castShadow=false;im.receiveShadow=true;sc.add(im)}
+ /* ---- falling snow ---- */
+ const NS_=260,sg=new T.BufferGeometry(),sp=new Float32Array(NS_*3),sb=new Float32Array(NS_*5),scol=new Float32Array(NS_*3);
+ for(let i=0;i<NS_;i++){sb[i*5]=(r()-.5)*26;sb[i*5+1]=r()*9;sb[i*5+2]=-10+r()*16;sb[i*5+3]=1+Math.floor(r()*2);sb[i*5+4]=r()*PI2;const k=.75+.25*r();scol[i*3]=scol[i*3+1]=scol[i*3+2]=k}
+ sg.setAttribute('position',new T.BufferAttribute(sp,3));sg.setAttribute('color',new T.BufferAttribute(scol,3));
+ const snow=new T.Points(sg,new T.PointsMaterial({size:1,map:TX.glow,vertexColors:true,transparent:true,depthWrite:false,opacity:.9}));snow.frustumCulled=false;snow.userData.ws=.12;snow.userData.still=1;B.tw.push(snow);sc.add(snow);
+ regG(B,sc);
+ const cP=V3(0,0,0),cT=V3(0,0,0),rng=(i,x,y)=>{const c=Math.max(0,y-1-x);Tr.tg[i].setDrawRange(x*RS_*6,c*RS_*6);const g0=Math.ceil(x/GS),g1=Math.ceil(y/GS);Tr.gg[i].setDrawRange(g0,Math.max(0,g1-g0))};
+ const hp=V3(0,0,0),bc=C('#000'),eob=x=>{const t=x-1;return 1+2.4*t*t*t+1.4*t*t};
+ return {scene:sc,cam:B.cam,dispose:()=>disp(sc),frame(u,asp){
+  const k1=sm(1.05,1.52,asp),k2=sm(1.52,2.15,asp),hh=4.5-.55*k1-.35*k2,fx=.6-.065*k1-.045*k2,tx=hx-(fx-.5)*2*hh*asp;
+  st.position.set(.5-.5*k2,0,4.1-.7*k1-.6*k2);bag.position.set(-2.6-.35*k1-1.2*k2,0,1.1+.7*k1-.2*k2);
+  cP.set(tx-.8,6.3,15.5);cT.set(tx,2.15-.1*k1,0);fit(B,asp,cP,cT,hh*asp,hh);
+  const s=6*(((u+U0)%1+1)%1);
+  /* trace visibility */
+  let a0=0,a1=md_ix(ta,s),b0=n,b1=n;
+  if(s+G<=6){b0=md_ix(ta,s+G);if(s>Tb-.05&&s<Sd)b1=Math.max(b0,iO)}else a0=md_ix(ta,s+G-6);
+  rng(0,a0,a1);rng(1,b0,b1);
+  const pop=sm(Sd-.15,Sd,s)*sm(Sd+.7,Sd+.05,s),lb0=md_bump(s-ph,.1,.06,PB),rp=.45*pop+.35*lb0;
+  for(let i=0;i<n;i++){const ag=((s-ta[i])%6+6)%6,c1=.82+.4*Math.exp(-ag/.4)+(i>=iO?rp:0);
+   bc.copy(NC).multiplyScalar(c1);for(let j=0;j<RS_;j++){const o=(i*RS_+j)*3;Tr.col[o]=bc.r;Tr.col[o+1]=bc.g;Tr.col[o+2]=bc.b}
+   if(i%GS===0){const o=i/GS*4;Tr.gc[o]=NE.r;Tr.gc[o+1]=NE.g;Tr.gc[o+2]=NE.b;Tr.gc[o+3]=.45+.75*Math.exp(-ag/.7)+(i>=iO?1.3*rp:0)}}
+  Tr.CA.needsUpdate=true;Tr.GC.needsUpdate=true;
+  /* head */
+  const on=s<Sd?sm(Sd,Sd-.12,s):0;head.visible=hc.visible=hb.visible=on>.01;
+  if(on>.01){const i=Math.max(1,Math.min(n-1,md_ix(ta,s))),f=(s-ta[i-1])/((ta[i]-ta[i-1])||1),p=Pt.p;hp.set(p[i*3-3]+(p[i*3]-p[i*3-3])*f,p[i*3-2]+(p[i*3+1]-p[i*3-2])*f,.02);
+   const sp_=1+.7*Math.max(0,Math.min(1,(hp.y-yb)/A))*(s<Tb?1:0);head.position.copy(hp);head.scale.setScalar(1.1*sp_*on);hc.position.copy(hp);hc.scale.setScalar(.55*sp_*on);hb.position.copy(hp);hb.scale.setScalar(.07*on);hL.position.set(hp.x,hp.y,.6);hL.intensity=14*on}else hL.intensity=0;
+  /* heart */
+  const out=s<Tb+.6,pr=out?1-sm(Tb-.14,Tb+.06,s):sm(Sd-.06,Sd+.4,s),ep=out?pr*pr*(3-2*pr):eob(pr);
+  const tb=s-ph,lub=md_bump(tb,.1,.045,PB),dub=md_bump(tb,.34,.05,PB),bt=1+.1*lub+.05*dub;
+  heart.visible=pr>.005;const sxy=HS*(out?ep:.86+.14*Math.min(1.1,ep))*bt;heart.scale.set(sxy,sxy,HS*Math.max(.002,ep)*bt);
+  hG.position.y=hy+.05*Math.sin(PI2*u*2);hG.rotation.set(0,.22*Math.sin(PI2*u)+(out?(1-pr)*1.2:0),.03*Math.sin(PI2*u*2+1));
+  hM.emissiveIntensity=.04+.42*lub+.2*dub+.22*pop;rL.intensity=pr*(1+3.5*lub+1.8*dub);
+  const te=s-(Tb-.06);bm.visible=te>0&&te<1;
+  if(bm.visible){const e=1-(1-te)*(1-te);for(let i=0;i<NB;i++){const o=i*8,k=bd[o+6]*sm(0,.1,te)*(1-sm(.45,1,te));bo.position.set(bd[o]+bd[o+3]*1.7*e,bd[o+1]+bd[o+4]*1.5*e-.5*te*te,bd[o+2]+bd[o+5]*e);bo.rotation.set(0,bd[o+7]+te*5,.3*Math.sin(bd[o+7]+te*4));bo.scale.setScalar(Math.max(.001,k));bo.updateMatrix();bm.setMatrixAt(i,bo.matrix)}bm.instanceMatrix.needsUpdate=true}
+  /* snow */
+  for(let i=0;i<NS_;i++){const o=i*5,y=((sb[o+1]-u*9*sb[o+3])%9+9)%9;sp[i*3]=sb[o]+.25*Math.sin(PI2*u*sb[o+3]+sb[o+4]);sp[i*3+1]=y;sp[i*3+2]=sb[o+2]+.2*Math.cos(PI2*u+sb[o+4])}
+  sg.attributes.position.needsUpdate=true;
+  post(B,u)}};
+}
  /* @@prof-end */
  function sProf0(P,o){const B=base(P,{fn:30,ff:120,gr:60,sun:[-9,14,6],sh:14,sf:90}),sc=B.sc;destTree(B,P,{h:9,rad:3,z:0,seed:o.seed|0,ls:1});regG(B,sc);
   return {scene:sc,cam:B.cam,dispose:()=>disp(sc),frame(u,asp){fit(B,asp,V3(0,4.5,18),V3(0,3.6,0),8,5.4);post(B,u)}}}
@@ -3447,6 +3637,14 @@ function drawQR(c,P){
  c.fillStyle=qdark(P);const cap=byId(QRT,S.qr).cap;let fs=22;do{c.font=`700 ${fs}px Montserrat, sans-serif`;fs--}while(c.measureText(cap).width>184&&fs>12);c.fillText(cap,0,98);
 }
 
+/* ---------- «АКУЛ» brand mark (small, bottom-left) ---------- */
+function brand(c,x,y,light){
+ c.save();c.globalAlpha=1;c.globalCompositeOperation='source-over';c.font='700 22px Montserrat, sans-serif';c.textBaseline='middle';c.textAlign='left';
+ const t='АКУЛ',h=40,w=c.measureText(t).width+h+12,cx=x+h/2,cy=y+h/2,r=11;
+ if(!light){c.fillStyle='rgba(0,0,0,.30)';rr(c,x,y,w,h,h/2);c.fill()}
+ c.beginPath();c.moveTo(cx,cy-r);c.quadraticCurveTo(cx,cy,cx+r,cy);c.quadraticCurveTo(cx,cy,cx,cy+r);c.quadraticCurveTo(cx,cy,cx-r,cy);c.quadraticCurveTo(cx,cy,cx,cy-r);c.fillStyle='#f2c14e';c.fill();
+ c.fillStyle=light?'#6b6878':'rgba(255,255,255,.94)';c.fillText(t,x+h-4,cy+1);c.restore()}
+
 /* ---------- compose ---------- */
 const base=document.createElement('canvas'),txt=document.createElement('canvas');let bkey='',tkey='',baseB={x:0,y:0,w:0,h:0};
 const curH=()=>byId(FMN,S.fm).h;
@@ -3478,6 +3676,7 @@ function compose(cv,t,o){
  c.globalAlpha=1;c.globalCompositeOperation='source-over';c.drawImage(txt,0,0);
  for(const f of S.fx)if(FX[f]&&FRONT.includes(f))FX[f](c,1080,H,P,fu(f));
  S.stk.forEach((it,i)=>drawItem(c,it,P,u,o.anim,i,H,o.exp));
+ brand(c,28,H-68);
  if(o.sel&&sel>=0&&S.stk[sel])outline(c,S.stk[sel],H);
 }
 
@@ -3626,12 +3825,12 @@ async function download(){
 async function qrDownload(){
  const q=qrGet();
  if(!q){toast(S.qr==='off'?'Эхлээд QR-ийн төрлөө сонгоорой':'QR-д оруулах мэдээлэл дутуу байна');go(5);return}
- const P=byId(PAL,S.pal),cell=Math.max(4,Math.floor(1000/(q.n+8))),sz=cell*(q.n+8),cv=document.createElement('canvas');cv.width=sz;cv.height=sz+140;
+ const P=byId(PAL,S.pal),cell=Math.max(4,Math.floor(1000/(q.n+8))),sz=cell*(q.n+8),cv=document.createElement('canvas');cv.width=sz;cv.height=sz+190;
  const c=cv.getContext('2d');c.fillStyle='#ffffff';c.fillRect(0,0,cv.width,cv.height);
  c.save();c.translate(cell*4,cell*4);c.scale(cell,cell);c.fillStyle=qdark(P);c.fill(q.path);c.restore();
  c.fillStyle=qdark(P);c.textAlign='center';c.textBaseline='middle';
  const t1=`${S.title} ${yearOf(S.date)}`.trim();let fs=46;do{c.font=`700 ${fs}px Montserrat, sans-serif`;fs-=2}while(c.measureText(t1).width>sz-60&&fs>20);
- c.fillText(t1,sz/2,sz+28);c.font='500 32px Montserrat, sans-serif';c.fillText(byId(QRT,S.qr).cap,sz/2,sz+88);
+ c.fillText(t1,sz/2,sz+28);c.font='500 32px Montserrat, sans-serif';c.fillText(byId(QRT,S.qr).cap,sz/2,sz+88);c.font='700 22px Montserrat, sans-serif';brand(c,(sz-c.measureText('АКУЛ').width-52)/2,sz+132,true);
  const b=await toBlob(cv);if(b&&await saveFile(`qr-${slug(curGuest()||S.name)}.png`,b))return;
  overlay('QR кодоо хадгалах','Зураг дээр удаан дарж (утсанд) эсвэл баруун товшоод (компьютерт) хадгална уу.',cv.toDataURL('image/png'));
 }
@@ -3851,7 +4050,7 @@ function cardLayers(V,k){
   x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(bg,0,0);x.setTransform(k,0,0,k,0,0);
   if(is3(V.st))scene(x,V,P,H,still?VU:u,k);
   for(const f of fx){x.save();FX[f](x,1080,H,P,still?(SU[f]??u):u,r.b);x.restore()}
-  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(tx,0,0)}};
+  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(tx,0,0);x.setTransform(k,0,0,k,0,0);brand(x,28,H-68);x.setTransform(1,0,0,1,0,0)}};
 }
 function faceCanvas(V){const L=cardLayers(V,1);L.draw(VU,true);return L.cv}
 function backCanvas(V){
