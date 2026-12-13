@@ -53,6 +53,11 @@ const GC=[];const stubGC=async c=>{await c.exposeFunction('__gcrec',x=>GC.push(x
  await p.screenshot({path:path.join(out,'trans.png')});
  [d]=await Promise.all([p.waitForEvent('download',{timeout:30000}),p.click('#dl')]);await d.saveAs(path.join(out,'trans-'+d.suggestedFilename()));
  ok(/\.png$/.test(d.suggestedFilename()),'Тээвэр загвартай PNG татагдлаа');
+ // Мэргэжил загвар (three.js): урилга + PNG
+ await p.click('#steps button[data-s="1"]');await p.click('#sts .opt:nth-child(8)');await p.waitForTimeout(3000);
+ await p.screenshot({path:path.join(out,'prof.png')});
+ [d]=await Promise.all([p.waitForEvent('download',{timeout:30000}),p.click('#dl')]);await d.saveAs(path.join(out,'prof-'+d.suggestedFilename()));
+ ok(/\.png$/.test(d.suggestedFilename()),'Мэргэжил загвартай PNG татагдлаа');
  // Хуучин (анхны хувилбараар үүсгэсэн) QR шинэ кодоор нээгдэх ёстой
  const OLD='#u000000000000513003302829981697096595288721653190940147787520186507572841472000767469396768194204222202001193708162097196049137271742752192080067769376194203673997998176476451020960000758609944754054070152082741000000003420978000000067240195062';
  await g.goto(base+OLD,{waitUntil:'networkidle'});await g.waitForTimeout(1500);
