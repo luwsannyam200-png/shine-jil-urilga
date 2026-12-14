@@ -138,7 +138,7 @@ def transform_ar(html):
     html = sub(html, r'<meta name="claude:search"[^>]*>\s*', '', 'ar claude:search', literal=False)
     html = re.sub(r'<meta name="claude:[^"]*"[^>]*>\s*', '', html)
     html = html.replace('<html>', '<html lang="mn">', 1)
-    html = html.replace('<meta charset=utf8>', '<meta charset="utf-8"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#b0102c">', 1)
+    html = html.replace('<meta charset=utf8>', '<meta charset="utf-8"><link rel="icon" href="favicon.svg" type="image/svg+xml"><script src="analytics.js" defer></script><meta name="theme-color" content="#b0102c">', 1)
     html = sub(html, r"const QRTXT='https://claude\.ai/artifact/[^']*';",
                "const QRTXT=new URL('./',location.href).href;", 'ar QRTXT', literal=False)
     html = sub(html, r"let dlx=null;\(async\(\)=>\{try\{dlx=await window\.claude[^\n]*?\}\)\(\);",

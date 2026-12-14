@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');const path=require('path');
 const base=process.argv[2]||'http://localhost:8765/',out=process.argv[3]||'/tmp/ar-test';require('fs').mkdirSync(out,{recursive:true});
 (async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
- const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];
+ const ctx=await b.newContext({viewport:{width:390,height:844}});await ctx.route('**/gc.zgo.at/count.js',r=>r.fulfill({contentType:'text/javascript',body:'window.goatcounter={count:function(){}}'}));const p=await ctx.newPage();const errs=[];
  p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});p.on('requestfailed',r=>errs.push('fail '+r.url()));
  await p.goto(base+'ar.html',{waitUntil:'networkidle'});await p.screenshot({path:path.join(out,'ar-home.png')});
  const OLDH='#u000000000000513003302829981697096595288721653190940147787520186507572841472000767469396768194204222202001193708162097196049137271742752192080067769376194203673997998176476451020960000758609944754054070152082741000000003420978000000067240195062';await p.goto('about:blank');await p.goto(base+'ar.html'+OLDH,{waitUntil:'networkidle'});await p.waitForTimeout(600);
