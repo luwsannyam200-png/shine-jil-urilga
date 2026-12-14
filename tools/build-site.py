@@ -133,6 +133,24 @@ def vendorize(html):
     return html
 
 
+def transform_ar(html):
+    """AR туршилтын хуудас (тусдаа artifact) -> site/ar.html"""
+    html = sub(html, r'<meta name="claude:search"[^>]*>\s*', '', 'ar claude:search', literal=False)
+    html = re.sub(r'<meta name="claude:[^"]*"[^>]*>\s*', '', html)
+    html = html.replace('<html>', '<html lang="mn">', 1)
+    html = html.replace('<meta charset=utf8>', '<meta charset="utf-8"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#b0102c">', 1)
+    html = sub(html, r"const QRTXT='https://claude\.ai/artifact/[^']*';",
+               "const QRTXT=new URL('./',location.href).href;", 'ar QRTXT', literal=False)
+    html = sub(html, r"let dlx=null;\(async\(\)=>\{try\{dlx=await window\.claude[^\n]*?\}\)\(\);",
+               'let dlx=null;', 'ar dlx', literal=False)
+    html = sub(html, 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js', 'vendor/qrcode-generator-1.4.4.js', 'ar qrcode')
+    html = sub(html, "'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'", "'./vendor/three-0.170.0.module.min.js'", 'ar three')
+    left = re.findall(r'.{30}(?:window\.claude|claude\.ai/artifact|cdn\.jsdelivr).{30}', html)
+    if left:
+        sys.exit('[build-site] ar.html-д үлдсэн: ' + ' | '.join(left))
+    return html
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('src', nargs='?', default=os.path.join(ROOT, 'src', 'artifact.html'))
@@ -153,6 +171,10 @@ def main():
         shutil.copytree(os.path.join(ROOT, 'vendor'), vdir)
     with open(os.path.join(a.out, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(html)
+    ar_src = os.path.join(ROOT, 'src', 'ar.html')
+    if os.path.exists(ar_src):
+        with open(os.path.join(a.out, 'ar.html'), 'w', encoding='utf-8') as f:
+            f.write(transform_ar(open(ar_src, encoding='utf-8').read()))
     static = os.path.join(ROOT, 'static')
     for name in os.listdir(static):
         shutil.copy2(os.path.join(static, name), os.path.join(a.out, name))

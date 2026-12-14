@@ -70,6 +70,7 @@ https://claude.ai/artifact/…#u0000…  →  https://<таны-нэр>.github.i
    ```bash
    (cd site && python3 -m http.server 8765) &
    NODE_PATH=$(npm root -g) node tools/test-site.js http://localhost:8765/
+   NODE_PATH=$(npm root -g) node tools/test-ar.js http://localhost:8765/   # ar.html (AR туршилт)
    ```
    Урилга зурах, PNG/QR/ZIP/видео татах, QR холбоосоор 3D урилга нээх, 404 шилжилт, console алдааг шалгана.
 
