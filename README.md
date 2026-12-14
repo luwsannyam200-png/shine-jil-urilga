@@ -85,6 +85,7 @@ https://claude.ai/artifact/…#u0000…  →  https://<таны-нэр>.github.i
 | `tatah-zurag`, `tatah-video`, `tatah-zip`, `tatah-qr`, `tatah-gif` | Татсан файл |
 | `zochin-irne`, `zochin-irehgui` | Зочин «Ирнэ» / «Ирэхгүй» дарсан |
 | `hotolbor-neeh`, `hotolbor-delgets`, `hotolbor-sufler`, `hotolbor-hevleh`, `hotolbor-gif` | «Хөтөлбөр» хэсэг: нээсэн, үдэшлэгийн дэлгэц, суфлер, хэвлэсэн, GIF татсан |
+| `togloom-nemeh` | Тоглоомын сангаас хөтөлбөрт тоглоом нэмсэн |
 | `holboos-huulah`, `tekst-huulah` | Холбоос, мессеж хуулсан |
 | `zagvar-…` | Татсан урилгын загвар (жишээ нь `zagvar-trans-truck`) |
 | `zochin-oorooo-hiih` | Зочин «Өөрөө урилга хийх» дарсан |

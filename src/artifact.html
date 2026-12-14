@@ -152,6 +152,7 @@ html.viewing .vw{display:block}html.viewing body>header,html.viewing main,html.v
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .adv summary{cursor:pointer;color:var(--mut);font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}
 @media(prefers-reduced-motion:reduce){.vopen,.vload{animation:none}}
+/* @@pgcss-begin */
 /* хөтөлбөр */
 .pmode{display:flex;gap:4px;padding:4px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--gi) 45%,transparent)}
 .pmode button{border:0;background:none;color:var(--gi);font-weight:700;font-size:14px;padding:8px 16px;min-height:40px;border-radius:999px}
@@ -209,6 +210,47 @@ input[aria-invalid=true]{border-color:#d1123f;box-shadow:0 0 0 1.5px #d1123f}
 @media (max-width:860px){.pgapp{grid-template-columns:minmax(0,1fr);padding:0 16px 32px}}
 @media (prefers-reduced-motion:reduce){.pgs-cd{transition:none}}
 @media(max-width:599px){.pmode{order:3;width:100%}.pmode button{flex:1}.pgtabs button{padding:10px 9px;font-size:13px}.pgbg td{height:64px;font-size:11px}}
+.pgapp select{font:16px/1.3 Montserrat,sans-serif;color:var(--ink);background:var(--soft);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-height:46px}
+.pgsum{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--soft);margin:10px 0 6px;font-size:14px}
+.pgsum b{font-weight:700}.pgsum .over,.pgsum.over>b:first-of-type{color:light-dark(#b00d33,#ff7a8f)}.pgsum.ok>b{color:light-dark(#0f7a43,#7fe0a8)}
+.pgsum .btn{min-height:40px;padding:7px 14px;font-size:14px}.pgsum .link{margin:0;min-height:40px}
+.pged li{display:block;padding:0}
+.pgrow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 6px}
+.pgsel{appearance:none;border:0;background:none;color:inherit;font:inherit;text-align:left;display:block;min-height:44px;cursor:pointer;border-radius:10px;padding:4px 6px;min-width:0}
+.pgsel:hover{background:var(--soft)}.pgsel .pgm{display:block}
+.pgit.open{background:var(--soft);border-radius:14px}.pgit.open .pgsel:hover{background:none}
+.pgit.off .pgsel,.pgit.off .pgt{opacity:.5}.pgit.off .pgti{text-decoration:line-through}
+.pgctl{display:flex;gap:4px;align-items:center}
+.pgib{min-width:38px;min-height:40px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-weight:800;font-size:15px;padding:0 8px;font-variant-numeric:tabular-nums}
+.pgib:disabled{opacity:.3;cursor:default}
+.pgsw{position:relative;display:inline-flex;align-items:center;margin:0 0 0 4px;min-height:44px;cursor:pointer;gap:0}
+.pgsw input{position:absolute;inset:auto;opacity:0;width:46px;height:28px;min-height:0;margin:0;padding:0;cursor:pointer}
+.pgsw span{width:46px;height:28px;border-radius:999px;background:color-mix(in srgb,var(--mut) 45%,transparent);position:relative;transition:background .2s}
+.pgsw span::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s}
+.pgsw input:checked+span{background:var(--sel)}.pgsw input:checked+span::after{transform:translateX(18px)}
+.pgsw input:focus-visible+span{outline:3px solid var(--sel);outline-offset:2px}
+.pgdet{display:grid;gap:12px;padding:4px 12px 16px 68px}.pgdet label{margin:0}
+.pgdet textarea,.pgout textarea{overflow:hidden;min-height:70px}
+.pgdur{display:flex;align-items:center;gap:8px}.pgdur output{min-width:70px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.pgpick{display:flex;gap:8px;align-items:flex-end}.pgpick label{flex:1;min-width:0}.pgdice{min-width:48px;padding:0 10px;font-size:20px}
+.pgwarn{margin:0;font-size:13px;font-weight:600;border-left:3px solid #e0a100;padding:2px 0 2px 8px}
+.pgtn{gap:6px}.chip.sm{min-height:38px;padding:6px 12px;font-size:13px}.chip.zero{opacity:.45}
+.pgadd{margin-top:14px}
+.pgaddf{display:grid;gap:10px;margin-top:14px;padding:14px;border:1.5px dashed var(--line);border-radius:14px}.pgaddf h4{margin:0}.pgaddf label{margin:0}
+.pgcat{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0}.pgcat input{flex:1 1 220px;min-width:0;width:auto}.pgcat .link{margin:0}
+.pgfa{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.pgfl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);min-width:92px}
+.pgn{font-size:11px;opacity:.75;font-variant-numeric:tabular-nums;margin-left:2px}
+.pgtags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.pgtags .pgtag{margin:0;font-weight:600}
+.pgg.in{border-color:var(--sel)}.pgg.hl{box-shadow:0 0 0 3px var(--sel)}.pgg:focus{outline:none}
+.pggb{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px}.pggb .btn{min-height:40px;padding:7px 14px;font-size:14px}.pggb .link{margin:0;min-height:40px}
+.pgin{font-weight:700;font-size:13px}
+.pgedl{border:0;background:none;color:var(--mut);text-decoration:underline;font:600 12px/1 Montserrat,sans-serif;letter-spacing:0;text-transform:none;padding:6px 4px;margin-left:6px;cursor:pointer}
+.pgcf{background:rgba(10,8,14,.62);align-items:center;justify-content:center;padding:16px;z-index:60}
+.pgcf-box{background:var(--card);color:var(--ink);border-radius:20px;padding:22px;max-width:440px;width:100%;box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}.pgcf-box h3{margin:0 0 8px;font-size:18px}.pgcf-box p{margin:0 0 18px;color:var(--mut)}
+.pgcf-box .pgbtns{justify-content:flex-end}
+@media(max-width:599px){.pgrow{grid-template-columns:44px minmax(0,1fr) auto;gap:4px;padding:6px 2px}.pgt{font-size:14px}.pgdet{padding:4px 8px 14px}.pgib{min-width:34px;padding:0 4px}.pgsw{margin-left:2px}.pgfl{min-width:100%}.pgsel{padding:4px 2px}}
+/* @@pgcss-end */
 </style>
 <script>if(/^#u\d{8,}$/.test(location.hash))document.documentElement.classList.add('viewing')</script>
 </head>
@@ -411,10 +453,11 @@ input[aria-invalid=true]{border-color:#d1123f;box-shadow:0 0 0 1.5px #d1123f}
   </section>
 </main>
 
+<!-- @@pghtml-begin -->
 <main class="pgapp" id="pg" hidden>
   <section class="panel" aria-labelledby="pgh2">
     <h2 id="pgh2">Үдэшлэгийн хөтөлбөр</h2>
-    <p class="hint">Хуваарь, хөтлөгчийн үг, тоглоом, бинго картыг урилгын мэдээллээс бэлдэнэ. Өөрчлөх бүрт шууд шинэчлэгдэнэ.</p>
+    <p class="hint">Хуваарь, хөтлөгчийн үг, тоглоом, бинго картыг урилгын мэдээллээс бэлдэнэ. Хуваарийн хэсэг бүрийг дарж хугацаа, тоглоом, үгийг нь засна. Бүх засвар энэ төхөөрөмжид хадгалагдана.</p>
     <h3>Ямар үдэшлэг вэ?</h3>
     <div class="grid" id="pgty"></div>
     <label style="margin-top:16px">Байгууллага, гэр бүлийн нэр<input id="pg-org" autocomplete="off" maxlength="80"></label>
@@ -435,6 +478,7 @@ input[aria-invalid=true]{border-color:#d1123f;box-shadow:0 0 0 1.5px #d1123f}
     <div class="pgbtns">
       <button type="button" class="btn" id="pg-mix">Өөр тоглоомууд</button>
       <button type="button" class="link" id="pg-sync">Урилгын мэдээллээс дахин бөглөх</button>
+      <button type="button" class="link" id="pg-reset">Бүгдийг анхны төлөвт оруулах</button>
     </div>
     <h3>Зочдоо уриалах GIF</h3>
     <div class="pgmm">
@@ -476,6 +520,10 @@ input[aria-invalid=true]{border-color:#d1123f;box-shadow:0 0 0 1.5px #d1123f}
   <div class="pgp-b" id="pgp-b"></div>
   <div class="pgp-bar"><button type="button" class="vb" id="pgp-prev">← Өмнөх</button><button type="button" class="vb" id="pgp-next">Дараах →</button></div>
 </div>
+<div class="pgov pgcf" id="pgcf" role="alertdialog" aria-modal="true" aria-labelledby="pgcf-t" aria-describedby="pgcf-m" hidden>
+  <div class="pgcf-box"><h3 id="pgcf-t"></h3><p id="pgcf-m"></p><div class="pgbtns"><button type="button" class="btn" id="pgcf-no">Болих</button><button type="button" class="btn primary" id="pgcf-ok">Тийм</button></div></div>
+</div>
+<!-- @@pghtml-end -->
 
 <footer><p class="ctf" data-ctc hidden>Өөрийн хүссэн хэлбэрээр загвар хийлгэх бол: <a data-ctm href="#"></a></p><p>Урилга таны төхөөрөмж дээр зурагдана. Бөглөсөн мэдээлэл энэ хөтөч дээр хадгалагдаж, 3D урилгын мэдээлэл зөвхөн QR код, холбоос дотроо л явна.</p></footer>
 
@@ -5283,12 +5331,12 @@ function mmWire(){
  window.__mm={MM,gif:mmGif,end:mmEnd};
 }
 /* @@pg-begin */
-/* ---------- үдэшлэгийн хөтөлбөр: хуваарь, хөтлөгчийн үг, Өвлийн өвгөн, тоглоом, бэлтгэл, бинго, үдэшлэгийн дэлгэц, суфлер ---------- */
+/* ---------- үдэшлэгийн хөтөлбөр: засварладаг хуваарь, хөтлөгчийн үг, Өвлийн өвгөн, 64 тоглоомын сан, бэлтгэл, бинго, үдэшлэгийн дэлгэц, суфлер ---------- */
 const PG=(()=>{
  const q=id=>document.getElementById(id);
  const TY=[{id:'corp',n:'Байгууллага',d:'Хамт олны хүлээн авалт'},{id:'family',n:'Гэр бүл',d:'Шинэ жилийн шөнө гэртээ'},{id:'school',n:'Сургууль, цэцэрлэг',d:'Хүүхдийн баяр, наадам'},{id:'friends',n:'Найз нөхөд',d:'Дотны хүмүүсийн үдэшлэг'}];
  const TN=[{id:'formal',n:'Албан'},{id:'fun',n:'Хөгжилтэй'},{id:'bold',n:'Зоримог'}];
- const FL=[{id:'santa',n:'Өвлийн өвгөн ирнэ'},{id:'kids',n:'Хүүхэд оролцоно'},{id:'elders',n:'Ахмад олон'},{id:'phones',n:'Утсаар тоглож болно'},{id:'screen',n:'Проектор / ТВ бий'},{id:'lottery',n:'Сугалаатай'}];
+ const FL=[{id:'santa',n:'Өвлийн өвгөн ирнэ'},{id:'kids',n:'Хүүхэд оролцоно'},{id:'elders',n:'Ахмад олон'},{id:'phones',n:'Утсаар тоглож болно'},{id:'screen',n:'Проектор / ТВ бий'},{id:'lottery',n:'Сугалаатай'},{id:'outdoor',n:'Гадаа тоглох боломжтой'},{id:'online',n:'Онлайн оролцогчтой'}];
  const TABS=[{id:'plan',n:'Хуваарь'},{id:'mc',n:'Хөтлөгчийн үг'},{id:'santa',n:'Өвлийн өвгөн'},{id:'games',n:'Тоглоом'},{id:'prep',n:'Бэлтгэл'},{id:'bingo',n:'Бинго карт'}];
  const DEF={corp:{s:'18:30',d:270,n:40},family:{s:'21:00',d:210,n:15},school:{s:'10:00',d:120,n:60},friends:{s:'20:00',d:360,n:12}};
  const EVT={fam:'family',work:'corp',friends:'friends',kids:'school',class:'friends'};
@@ -5297,34 +5345,93 @@ const PG=(()=>{
  const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
  const shuf=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
- /* ---- тоглоомын сан: mode phone|screen|none, aud: хэнд, min: минут ---- */
- const GAMES=[
-  {id:'quiz',n:'Шинэ жилийн күйз',mode:['screen','phone'],aud:['corp','friends','family','school'],min:25,kids:1,elders:1,props:'Дэлгэц, асуултын жагсаалт, баг бүрт цаас үзэг',rule:'4–6 баг. Дэлгэц дээр асуулт гарна, багууд хариултаа цаасан дээр бичнэ (утастай бол утсаар). Асуулт: «{prev} онд юу болсон бэ», «Монголын шинэ жилийн заншил», «Манай хамт олны түүх».'},
-  {id:'bingo',n:'Хамт олны бинго',mode:['none'],aud:['corp','friends'],min:20,kids:0,elders:1,props:'Хэвлэсэн бинго карт, үзэг',rule:'Нүд бүрт тохирох хүнийг олж гарын үсэг зуруулна. Эхэлж мөр бөглөсөн нь «Бинго!» гэж хашгирна. Танилцуулахад хамгийн сайн.'},
-  {id:'awards',n:'Оны шагнал',mode:['screen','none'],aud:['corp','friends'],min:15,kids:0,elders:1,props:'Номинацын жагсаалт, жижиг шагнал, өргөмжлөл',rule:'Хөгжилтэй номинацад урьдчилан санал авна: «Хамгийн их кофе уусан», «“Нэг минут” гэж хамгийн олон хэлсэн», «Оны эерэг хүн».'},
-  {id:'yeruul',n:'Ерөөлийн уралдаан',mode:['none'],aud:['corp','family','friends','school'],min:10,kids:1,elders:1,props:'Микрофон',rule:'Сайн дураараа 4–6 хүн шинэ оны ерөөл хэлнэ. Алга ташилтаар ялагчийг шалгаруулна. Монгол уламжлал.'},
-  {id:'shagai',n:'Шагайн мэрэг',mode:['none','screen'],aud:['family','friends','corp','school'],min:10,kids:1,elders:1,props:'4 шагай',rule:'Хүн бүр 4 шагай хаяна. Морь — аян зам, тэмээ — тэвчээр, хонь — амар амгалан, ямаа — сэргэлэн. Ирэх оныхоо «мэрэг»-ийг хошин байдлаар уншина.'},
-  {id:'shagai2',n:'Шагай харвах',mode:['none'],aud:['family','school','friends'],min:15,kids:1,elders:1,props:'Шагай, тэгш гадаргуу',rule:'Шагайгаа эгнүүлж, хуруугаар харвана. Ахмад, залуу хамтдаа тоглох уламжлалт тоглоом.'},
-  {id:'wish12',n:'12 хүсэл',mode:['none','screen'],aud:['family','friends','corp','school'],min:5,kids:1,elders:1,props:'Хүн бүрт 12 жимс эсвэл чихэр',rule:'00:00-ийн өмнө дэлгэц 12 удаа «цохино». Цохилт бүрт нэг жимс идээд ирэх оны сар бүрт нэг хүсэл бодно (Испанийн 12 усан үзмийн заншлын Монгол хувилбар).'},
-  {id:'snowball',n:'Цасан бөмбөг цаас',mode:['none'],aud:['corp','friends','school'],min:10,kids:1,elders:1,props:'Цагаан цаас, үзэг',rule:'Нэргүйгээр нэг хүсэл эсвэл сонин баримт бичээд цаасаа бөмбөг болгон шидэлцэнэ. Нэгийг аваад уншиж, хэнийх болохыг таана.'},
-  {id:'baby',n:'Хүүхэд насны зураг',mode:['screen'],aud:['corp'],min:10,kids:0,elders:1,props:'Урьдчилан цуглуулсан зургууд, дэлгэц',rule:'Дэлгэцэнд хүүхэд насны зураг гарна, хэн болохыг таана.'},
-  {id:'mime',n:'Мимик таавар',mode:['screen','none'],aud:['corp','family','friends','school'],min:15,kids:1,elders:1,props:'Дэлгэц эсвэл үгийн карт',rule:'Үдэшлэгийн дэлгэцийн «Мимик үг» товчоор санамсаргүй үг гарна. Нэг хүн үггүй дүрсэлж, баг нь 60 секундэд таана.'},
-  {id:'draw',n:'Хурдан зураг',mode:['screen','none'],aud:['family','friends','school'],min:15,kids:1,elders:0,props:'Самбар эсвэл том цаас',rule:'Нэг хүн мимик үгийг зурж, бусад нь таана. Үг бичих, дуугарахыг хориглоно.'},
-  {id:'songchain',n:'Дууны гинж',mode:['none'],aud:['corp','family','friends'],min:10,kids:1,elders:1,props:'—',rule:'Хөтлөгч нэг үг хэлнэ («цас», «ээж», «од»). Тэр үг орсон дууны мөрийг багууд ээлжлэн дуулна. Гацсан баг хасагдана.'},
-  {id:'lyrics',n:'Дууны үг шинээр зохиох',mode:['none'],aud:['corp','friends'],min:20,kids:0,elders:0,props:'Цаас, үзэг',rule:'Баг бүр мэддэг аяндаа хамт олныхоо тухай шинэ үг зохиож дуулна. Зөвхөн өөрсдийн шинэ үгийг ашиглана, бусдын бичлэгийг тоглуулахгүй.'},
-  {id:'lottery',n:'Сугалаа',mode:['screen'],aud:['corp','family','friends','school'],min:10,kids:1,elders:1,props:'Бэлгүүд, нэрсийн жагсаалт',rule:'Үдэшлэгийн дэлгэцийн «Сугалаа» дугуйг эргүүлнэ. Нэг хүн хоёр удаа таарахгүй.'},
-  {id:'chairs',n:'Цасан хүний сандал',mode:['none'],aud:['family','school'],min:10,kids:1,elders:0,props:'Сандал, хөгжим',rule:'Хөгжмийн сандал. Хөгжим зогсоход сандалд суугаад цасан хүн шиг «хөлдөнө». Хөдөлсөн нь хасагдана.'},
-  {id:'riddle',n:'Оньсого таавар',mode:['none','screen'],aud:['family','school'],min:10,kids:1,elders:1,props:'Оньсогоны жагсаалт',rule:'Ахмадууд оньсого хэлж, хүүхдүүд таана. Зөв таасанд чихэр.'},
-  {id:'story',n:'Үлгэрийн гинж',mode:['none'],aud:['family','school','friends'],min:10,kids:1,elders:1,props:'—',rule:'«{year} онд манайх...» гэж эхлээд хүн бүр нэг өгүүлбэр нэмнэ. Хамгийн хөгжилтэй үлгэрийг бичиж хадгална.'},
-  {id:'capsule',n:'Цаг хугацааны захидал',mode:['none','phone'],aud:['corp','family','friends','school'],min:5,kids:1,elders:1,props:'Дугтуй, цаас',rule:'Ирэх оны өөртөө захидал бичээд битүүмжилнэ. Дараа жилийн шинэ жилээр нээнэ.'},
-  {id:'farewell',n:'Оныг үдэх',mode:['none'],aud:['family','friends','corp'],min:10,kids:1,elders:1,props:'—',rule:'Шөнө дундаас өмнө тойрч суугаад хүн бүр энэ оны хамгийн сайхан мөчөө нэг өгүүлбэрээр хэлнэ.'},
-  {id:'karaoke',n:'Караоке, бүжиг',mode:['screen','none'],aud:['corp','friends','family'],min:30,kids:1,elders:1,props:'Чанга яригч, микрофон',rule:'Чөлөөт бүжиг, караоке. Хөтлөгч 10 минут тутамд хэмнэлийг өөрчилнө.'}
+ /* ---- тоглоомын сан (64): move, gear, group, goal, age, place — шүүлтүүрийн 6 тэнхлэг; p — хүний тоо [доод, дээд]; min — минут ---- */
+ const LIB=[
+  {id:'bingo',n:'Хамт олны бинго',move:'active',gear:['props'],group:['all'],goal:['ice'],age:['adult','elder'],place:['hall','table'],aud:['corp','friends'],p:[10,300],min:20,props:'Хэвлэсэн бинго карт, үзэг',rule:'Нүд бүрт тохирох хүнийг олж гарын үсэг зуруулна («Энэ жил гадаадад явсан», «Морь унаж чаддаг»). Эхэлж мөр бөглөсөн нь ялна.'},
+  {id:'twotruths',n:'Хоёр үнэн, нэг худал',move:'calm',gear:['none'],group:['all','team'],goal:['ice','laugh'],age:['adult','elder','kids'],place:['table','home','online'],aud:['corp','friends','family'],p:[4,30],min:15,props:'—',rule:'Хүн бүр өөрийнхөө тухай 3 зүйл хэлнэ: 2 нь үнэн, 1 нь худал. Бусад нь худлыг таана.'},
+  {id:'backname',n:'Нуруун дээрх нэр',move:'active',gear:['props'],group:['all'],goal:['ice','laugh'],age:['adult','kids'],place:['hall'],aud:['corp','friends','school'],p:[10,150],min:15,props:'Наалт цаас, үзэг',rule:'Хүн бүрийн нуруунд алдартай дүр, амьтан эсвэл шинэ жилийн зүйлийн нэр наана. Бусдаас зөвхөн «тийм/үгүй» асуулт асууж өөрийгөө таана.'},
+  {id:'silentline',n:'Дуугүй эгнээ',move:'active',gear:['none'],group:['all','team'],goal:['ice','team'],age:['adult','kids','elder'],place:['hall'],aud:['corp','school','friends'],p:[8,60],min:10,props:'—',rule:'Үг хэлэлгүйгээр төрсөн сар, өдрөөрөө (эсвэл гутлын хэмжээгээр) эгнэнэ. Дараа нь шалгана.'},
+  {id:'common5',n:'Нийтлэг 5 зүйл',move:'calm',gear:['props'],group:['team'],goal:['ice','team'],age:['adult','elder'],place:['table'],aud:['corp','friends'],p:[6,200],min:10,props:'Цаас, үзэг',rule:'Ширээ бүр гишүүдийнхээ дунд байгаа нийтлэг 5 зүйлийг олно («бүгд дүүтэй», «бүгд хонины мах дургүй»). Хамгийн сонин жагсаалт ялна.'},
+  {id:'oneword',n:'{prev} оныг нэг үгээр',move:'calm',gear:['phone','none'],group:['all'],goal:['heart','ice'],age:['adult','elder'],place:['hall','table','online'],aud:['corp','friends','family'],p:[4,300],min:10,props:'(сонголтоор) утас, дэлгэц',rule:'Хүн бүр өнгөрсөн оноо нэг үгээр дүгнэнэ. Утастай бол дэлгэц дээр үгийн үүл болж гарна, үгүй бол тойрч хэлнэ.'},
+  {id:'baby',n:'Хүүхэд насны зураг',move:'calm',gear:['screen'],group:['all','team'],goal:['ice','laugh'],age:['adult','elder'],place:['hall'],aud:['corp'],p:[10,200],min:10,props:'Урьдчилан цуглуулсан зургууд',rule:'Хүүхэд байхдаа авахуулсан зургуудыг дэлгэцэнд гаргаж, хэн болохыг таана.'},
+  {id:'snowmanwrap',n:'Цасан хүн ороох',move:'active',gear:['props'],group:['team'],goal:['compete','laugh','team'],age:['adult','kids'],place:['hall','home'],aud:['corp','friends','school','family'],p:[6,100],min:10,props:'Баг бүрт 2 боодол цаасан алчуур',rule:'Баг бүр нэг гишүүнээ 2 минутад цаасан алчуураар ороож «цасан хүн» болгоно. Хамгийн гоё, хамгийн бүрэн нь ялна.'},
+  {id:'shirtrace',n:'Хувцас өмсгөх уралдаан',move:'active',gear:['props'],group:['team'],goal:['compete','laugh'],age:['adult','kids'],place:['hall','home'],aud:['corp','friends','family'],p:[6,60],min:10,props:'Том хэмжээний цамц, ороолт, малгай',rule:'1 минутад нэг гишүүндээ аль болох олон цамц, ороолт, малгай өмсгөнө.'},
+  {id:'chopsticks',n:'Савхаар чихэр зөөх',move:'calm',gear:['props'],group:['solo','pair'],goal:['compete'],age:['adult','kids','elder'],place:['table'],aud:['corp','family','friends','school'],p:[2,40],min:5,props:'Хоолны савх, чихэр, 2 таваг',rule:'1 минутад савхаар нэг тавагнаас нөгөөд аль болох олон чихэр зөөнө.'},
+  {id:'antlers',n:'Цаа бугын эвэр',move:'active',gear:['props'],group:['team'],goal:['compete','laugh'],age:['adult','kids'],place:['hall','home'],aud:['corp','friends','school','family'],p:[6,60],min:10,props:'Хуучин оймс эсвэл нимгэн малгай, бөмбөлөг',rule:'Баг 1 минутад бөмбөлөг үлээж, нэг гишүүнийхээ толгой дээрх «эвэр»-ийг дүүргэнэ.'},
+  {id:'snowballhoop',n:'Цасан бөмбөг сагслах',move:'active',gear:['props'],group:['team','solo'],goal:['compete'],age:['kids','adult','elder'],place:['hall','home'],aud:['corp','family','school','friends'],p:[2,100],min:10,props:'Бөөрөнхийлсөн цагаан цаас, сав/сагс',rule:'2–3 метрийн зайнаас цаасан «цасан бөмбөг»-өө саванд шиднэ. 1 минутад хамгийн олон оруулсан баг ялна.'},
+  {id:'cuptower',n:'Цаасан аягын цамхаг',move:'calm',gear:['props'],group:['team','solo'],goal:['compete','team'],age:['adult','kids'],place:['table'],aud:['corp','school','friends'],p:[2,60],min:10,props:'Баг бүрт 21 цаасан аяга',rule:'1 минутад аягаар гурвалжин цамхаг босгоно (6-5-4-3-2-1). Унавал дахин эхэлнэ.'},
+  {id:'freezedance',n:'Хөлдөх бүжиг',move:'active',gear:['props'],group:['all'],goal:['laugh'],age:['kids','adult'],place:['hall','home'],aud:['school','family','friends'],p:[5,100],min:10,props:'Чанга яригч',rule:'Хөгжим тоглож байхад бүжиглэнэ. Хөгжим зогсоход цасан хүн шиг хөлдөнө. Хөдөлсөн нь хасагдана.'},
+  {id:'chairs',n:'Цасан хүний сандал',move:'active',gear:['props'],group:['all'],goal:['laugh','compete'],age:['kids'],place:['hall','home'],aud:['family','school'],p:[5,20],min:10,props:'Сандал, хөгжим',rule:'Хүнээс нэгээр цөөн сандал тавина. Хөгжим зогсоход суух ёстой. Сандалгүй үлдсэн нь хасагдана.'},
+  {id:'limbo',n:'Саваа доогуур',move:'active',gear:['props'],group:['all'],goal:['laugh'],age:['kids','adult'],place:['hall','home'],aud:['friends','school','family'],p:[5,60],min:10,props:'Урт саваа эсвэл тууз',rule:'Хоёр хүн барьсан саваа доогуур арагшаа бөхийж гарна. Тойрог бүрт саваа намсна.'},
+  {id:'tangerine',n:'Халбагатай мандарин',move:'active',gear:['props'],group:['team'],goal:['compete','team'],age:['kids','adult'],place:['hall'],aud:['school','corp','family'],p:[6,60],min:10,props:'Халбага, мандарин',rule:'Шүдэндээ халбага зуугаад мандарин тавиад эстафетаар гүйнэ. Унавал эхнээс нь эхэлнэ.'},
+  {id:'snowmanrelay',n:'Цасан хүний эстафет',move:'active',gear:['props'],group:['team'],goal:['compete','team','laugh'],age:['kids','adult'],place:['hall'],aud:['school','corp','family'],p:[8,60],min:10,props:'Баг бүрт малгай, ороолт, бээлий',rule:'Гишүүн бүр малгай, ороолт, бээлий өмсөөд гүйж очоод тайлж, дараагийн хүнд дамжуулна.'},
+  {id:'balloonguard',n:'Бөмбөлгөө хамгаал',move:'active',gear:['props'],group:['all'],goal:['laugh','compete'],age:['kids','adult'],place:['hall'],aud:['school','friends'],p:[6,40],min:5,props:'Бөмбөлөг, утас',rule:'Хүн бүр шагайндаа бөмбөлөг уяна. Бусдынхыг гишгэж хагалахын зэрэгцээ өөрийнхөө бөмбөлгийг хамгаална. Сүүлд үлдсэн нь ялна.'},
+  {id:'giftpass',n:'Бэлэг дамжуулах',move:'calm',gear:['props'],group:['all'],goal:['laugh'],age:['kids','adult','elder'],place:['hall','home','table'],aud:['family','school','friends','corp'],p:[6,40],min:10,props:'Олон давхар ороосон бэлэг, хөгжим',rule:'Хөгжим тоглож байхад бэлгийг тойруулан дамжуулна. Хөгжим зогсоход бэлэг барьж байсан хүн нэг давхар цаасыг задална. Сүүлийн давхрыг задалсан хүн бэлгийг авна.'},
+  {id:'shagai',n:'Шагай харвах',move:'calm',gear:['props'],group:['team','solo'],goal:['trad','compete'],age:['kids','adult','elder'],place:['table','home','hall'],aud:['family','school','friends','corp'],p:[2,30],min:15,props:'Шагай, тэгш гадаргуу',rule:'Шагайгаа эгнүүлж, хуруугаар харваж онож унагана. Ахмад, залуу хамтдаа тоглох уламжлалт тоглоом.'},
+  {id:'shagairace',n:'Шагайн морь уралдаан',move:'calm',gear:['props'],group:['all','solo'],goal:['trad','laugh'],age:['kids','adult','elder'],place:['table','home'],aud:['family','school','friends'],p:[2,8],min:15,props:'Шагай (морь болгох 1 ширхэг + 4 шагай хаях)',rule:'Хүн бүр «морь» шагайтай. 4 шагай хаяхад морь буусан тоогоор урагшилна. Барианд түрүүлж хүрсэн нь ялна.'},
+  {id:'shagaifortune',n:'Шагайн мэрэг',move:'calm',gear:['props','screen'],group:['solo','all'],goal:['trad','laugh','heart'],age:['kids','adult','elder'],place:['table','home','hall'],aud:['family','friends','corp','school'],p:[1,100],min:10,props:'4 шагай (дэлгэц дээр мөн хийж болно)',rule:'4 шагай хаяж, буусан байрлалаар ирэх оныг хошин байдлаар «мэрэглэнэ»: морь бол аян зам, тэмээ бол тэвчээр, хонь бол амар амгалан, ямаа бол сэргэлэн.'},
+  {id:'iceshagai',n:'Мөсөн шагай',move:'active',gear:['props'],group:['team'],goal:['trad','compete'],age:['adult','elder'],place:['outdoor'],aud:['family','friends','corp'],p:[4,30],min:30,props:'Мөсөн талбай, харвах шагай/хавтгай чулуу',rule:'Өвлийн уламжлал: мөсөн дээгүүр харвуулж зорилтот шагайг онож унагана. Баг ээлжлэн харвана.'},
+  {id:'yeruul',n:'Ерөөлийн уралдаан',move:'calm',gear:['none'],group:['all'],goal:['trad','heart','creative'],age:['adult','elder','kids'],place:['hall','table','home','online'],aud:['corp','family','friends','school'],p:[4,300],min:10,props:'Микрофон',rule:'4–6 хүн шинэ оны ерөөл хэлнэ. Хамгийн уран ерөөлийг алга ташилтаар шалгаруулна.'},
+  {id:'riddle',n:'Оньсого таавар',move:'calm',gear:['none','screen'],group:['all','team'],goal:['trad','brain'],age:['kids','elder','adult'],place:['table','home','hall','online'],aud:['family','school'],p:[3,60],min:10,props:'Оньсогоны жагсаалт',rule:'Ахмадууд оньсого хэлж, хүүхдүүд таана. Зөв таасан нь чихэр авна.'},
+  {id:'proverb',n:'Зүйр үг гүйцээх',move:'calm',gear:['none','screen'],group:['team','all'],goal:['trad','brain'],age:['adult','elder','kids'],place:['table','hall','online'],aud:['family','school','corp'],p:[4,100],min:10,props:'Зүйр цэцэн үгийн жагсаалт',rule:'Хөтлөгч зүйр үгийн эхнийг хэлж, багууд төгсгөлийг нь хурдан гүйцээнэ.'},
+  {id:'mongolpuzzle',n:'Монгол оньсого тоглоом',move:'calm',gear:['props'],group:['solo','pair'],goal:['trad','brain'],age:['kids','adult','elder'],place:['table','home'],aud:['family','school','friends'],p:[1,10],min:15,props:'Модон оньсого тоглоом (шийдвэрлэх оньсого)',rule:'Уламжлалт модон оньсогыг хэн хамгийн хурдан задалж, буцааж угсрахаар өрсөлдөнө. Ганцаараа ч тоглож болно.'},
+  {id:'daaluu',n:'Даалуу',move:'calm',gear:['props'],group:['pair','team'],goal:['trad','brain'],age:['adult','elder'],place:['table','home'],aud:['family','friends'],p:[2,4],min:30,props:'Даалууны иж бүрдэл',rule:'Ахмад үеийнхнээрээ дүрмийг заалгаж, үе дамжсан тоглоом болгоно.'},
+  {id:'stoneger',n:'Чулуун гэр барих',move:'calm',gear:['props'],group:['solo','pair'],goal:['trad','creative'],age:['kids'],place:['table','home'],aud:['family','school'],p:[1,20],min:15,props:'Өнгө өнгийн жижиг чулуу/товч',rule:'Уламжлалт хүүхдийн тоглоом: чулуугаар гэр, тавилга, мал, хүмүүсийг бүтээж, «нүүдлийн айл»-аа танилцуулна.'},
+  {id:'quiz',n:'Шинэ жилийн күйз',move:'calm',gear:['screen','phone'],group:['team'],goal:['brain','compete'],age:['adult','elder','kids'],place:['hall','table','online'],aud:['corp','friends','family','school'],p:[6,300],min:25,props:'Дэлгэц, асуултын жагсаалт, цаас',rule:'4–6 баг. Дэлгэц дээр асуулт гарна, хариултыг цаасан дээр эсвэл утсаар өгнө. Сэдэв: өнгөрсөн он, Монголын шинэ жилийн заншил, байгууллагын түүх.'},
+  {id:'songguess',n:'Дуу таах (5 секунд)',move:'calm',gear:['screen','props'],group:['team'],goal:['brain','laugh'],age:['adult','elder'],place:['hall','table','online'],aud:['corp','friends','family'],p:[6,200],min:15,props:'Чанга яригч, дууны жагсаалт',rule:'Дууны эхний 5 секундийг тоглуулна. Баг хамгийн түрүүнд зөв нэрлэвэл оноо авна.'},
+  {id:'emoji',n:'Эможи таавар',move:'calm',gear:['screen'],group:['team','all'],goal:['brain','laugh'],age:['adult','kids'],place:['hall','online'],aud:['corp','friends','school'],p:[4,200],min:10,props:'Дэлгэц',rule:'Монгол кино, дуу, зүйр үгийг эможигоор бичиж дэлгэцэнд гаргана. Багууд таана.'},
+  {id:'draw',n:'Хурдан зураг',move:'calm',gear:['screen','props'],group:['team'],goal:['laugh','creative'],age:['kids','adult'],place:['hall','home','online'],aud:['family','friends','school'],p:[4,40],min:15,props:'Самбар эсвэл том цаас',rule:'Нэг хүн өгсөн үгийг зурж, баг нь 60 секундэд таана. Үг бичих, дуугарахыг хориглоно.'},
+  {id:'mime',n:'Мимик таавар',move:'active',gear:['screen','none'],group:['team'],goal:['laugh'],age:['kids','adult','elder'],place:['hall','home','online'],aud:['corp','family','friends','school'],p:[4,100],min:15,props:'Дэлгэц эсвэл үгийн карт',rule:'Нэг хүн өгсөн үгийг үггүй дүрсэлж, баг нь 60 секундэд таана («бууз чимхэх», «цас хүрзэдэх»).'},
+  {id:'poll',n:'Хэн хамгийн...?',move:'calm',gear:['phone','none'],group:['all'],goal:['laugh','ice'],age:['adult'],place:['hall','table','online'],aud:['corp','friends'],p:[6,300],min:10,props:'(сонголтоор) утас',rule:'«Хэн хамгийн түрүүнд бүжиглэх вэ?», «Хэн хамгийн сүүлд ирэх вэ?» гэж асуухад бүгд нэг зэрэг тухайн хүн рүү заана, эсвэл утсаар санал өгнө.'},
+  {id:'photohunt',n:'Зургийн ан',move:'active',gear:['phone'],group:['team'],goal:['team','laugh','creative'],age:['adult','kids'],place:['hall','outdoor'],aud:['corp','friends','school'],p:[6,200],min:20,props:'Утас, даалгаврын жагсаалт',rule:'Багууд жагсаалтын дагуу зураг авна («бүх баг гацуурын дэргэд», «хамгийн өндөр цасан хүн», «удирдлагатай селфи»). Хамгийн олон даалгавар биелүүлсэн баг ялна.'},
+  {id:'lottery',n:'Сугалааны дугуй',move:'calm',gear:['screen'],group:['all'],goal:['laugh'],age:['kids','adult','elder'],place:['hall','home','online'],aud:['corp','family','friends','school'],p:[5,500],min:10,props:'Бэлэг, нэрсийн жагсаалт',rule:'Дэлгэц дээрх дугуйг эргүүлж азтанг тодруулна. Нэг хүн хоёр удаа таарахгүй.'},
+  {id:'wishwall',n:'Хүслийн хана',move:'calm',gear:['phone','props'],group:['all'],goal:['heart'],age:['adult','kids','elder'],place:['hall','online'],aud:['corp','school','friends','family'],p:[5,500],min:5,props:'Наалт цаас эсвэл утас',rule:'Хүн бүр ирэх оны хүслээ бичнэ. Дэлгэц эсвэл хана дээр цасан ширхэг шиг цугларна. Төгсгөлд хэд хэдийг нь уншина.'},
+  {id:'spotdiff',n:'Ялгааг ол',move:'calm',gear:['screen','props'],group:['solo','team'],goal:['brain'],age:['kids','adult','elder'],place:['hall','table','home'],aud:['family','school'],p:[1,100],min:5,props:'Дэлгэц эсвэл хэвлэсэн зураг',rule:'Хоёр бараг адилхан шинэ жилийн зургаас 7 ялгааг хамгийн түрүүнд олно.'},
+  {id:'taboo',n:'Хориотой үг',move:'calm',gear:['props','none'],group:['team'],goal:['laugh','brain'],age:['adult','elder'],place:['table','home','online'],aud:['friends','corp','family'],p:[4,20],min:15,props:'Үгийн карт',rule:'«Гацуур» гэдэг үгийг «мод», «шинэ жил», «чимэглэл» гэдэг 3 хориотой үгийг хэлэлгүйгээр тайлбарлана. Баг 1 минутад хэдийг таахыг тоолно.'},
+  {id:'whoami',n:'Би хэн бэ?',move:'calm',gear:['props'],group:['all','pair'],goal:['laugh','brain'],age:['adult','kids','elder'],place:['table','home'],aud:['family','friends','school'],p:[3,12],min:15,props:'Наалт цаас',rule:'Духан дээрээ бусдын бичсэн нэрийг наана. «Тийм/үгүй» асуултаар хэн болохоо таана.'},
+  {id:'mostlikely',n:'Хамгийн магадлалтай нь...',move:'calm',gear:['none'],group:['all'],goal:['laugh'],age:['adult'],place:['table','home','online'],aud:['friends','corp'],p:[4,30],min:10,props:'—',rule:'«Хэн нь хамгийн түрүүнд шинэ жилийн бэлгээ нээх вэ?» гэж асуухад 3 тоолоод бүгд тэр хүн рүү заана.'},
+  {id:'wouldyou',n:'Аль нь вэ?',move:'calm',gear:['none','screen'],group:['all'],goal:['laugh','ice'],age:['adult','kids','elder'],place:['table','hall','online'],aud:['friends','family','corp','school'],p:[2,300],min:10,props:'(сонголтоор) дэлгэц',rule:'Хоёр сонголт гаргана («Хасах 40 хэмд гадаа шинэ жил үү, 40 хэмд далайн эрэг үү?»). Хүн бүр сонгоод тайлбарлана.'},
+  {id:'story',n:'Үлгэрийн гинж',move:'calm',gear:['none'],group:['all'],goal:['creative','laugh'],age:['kids','adult','elder'],place:['table','home','online'],aud:['family','school','friends'],p:[3,20],min:10,props:'—',rule:'«{year} онд манайх...» гэж эхлээд хүн бүр нэг өгүүлбэр нэмнэ. Хамгийн хөгжилтэй үлгэрийг бичиж хадгална.'},
+  {id:'snowball',n:'Цасан бөмбөг цаас',move:'active',gear:['props'],group:['all'],goal:['ice','laugh'],age:['adult','kids','elder'],place:['hall'],aud:['corp','friends','school'],p:[8,200],min:10,props:'Цагаан цаас, үзэг',rule:'Нэргүйгээр нэг хүсэл эсвэл сонин баримт бичиж, цаасаа бөмбөлөг болгон шидэлцэнэ. Нэгийг нь авч уншаад хэнийх болохыг таана.'},
+  {id:'mystery',n:'Нууцлаг үдэшлэг',move:'calm',gear:['props'],group:['all'],goal:['brain','laugh','creative'],age:['adult'],place:['table','home'],aud:['friends','corp'],p:[6,16],min:60,props:'Дүрийн карт, сэжүүр',rule:'Зочин бүр дүр авна. «Шинэ жилийн бялууг хэн идсэн бэ?» гэсэн нууцыг асуулт, сэжүүрээр тайлна.'},
+  {id:'secretsanta',n:'Нууц Өвлийн өвгөн',move:'calm',gear:['phone','props'],group:['all'],goal:['heart','ice'],age:['adult','kids'],place:['hall','home','online'],aud:['corp','family','friends','school'],p:[4,200],min:15,props:'Бэлэг (үнийн дээд хязгаар тохиролцоно)',rule:'Хүн бүр урьдчилан нэг хүний нэр сугалж нууцаар бэлэг бэлдэнэ. Үдэшлэг дээр хэн бэлэг өгснийг таана.'},
+  {id:'giftswap',n:'Бэлэг булаацалдах',move:'calm',gear:['props'],group:['all'],goal:['laugh'],age:['adult'],place:['hall','home'],aud:['friends','corp','family'],p:[6,40],min:20,props:'Хүн бүр нэг ороосон бэлэг',rule:'Дугаараар дараалан бэлэг сонгоно. Дараагийн хүн шинэ бэлэг задлах эсвэл өмнөх хүний задалсан бэлгийг «булааж» авч болно. Нэг бэлгийг 3-аас олон удаа булаахгүй.'},
+  {id:'awards',n:'Оны шагнал',move:'calm',gear:['screen','none','phone'],group:['all'],goal:['laugh','heart'],age:['adult','elder'],place:['hall','table'],aud:['corp','friends'],p:[8,300],min:15,props:'Номинацын жагсаалт, өргөмжлөл',rule:'Хөгжилтэй номинацад урьдчилан санал авна («Хамгийн их кофе уусан», «Оны эерэг хүн»). Үдэшлэг дээр дүнг зарлана.'},
+  {id:'gratitude',n:'Талархлын тойрог',move:'calm',gear:['none'],group:['all'],goal:['heart'],age:['adult','elder','kids'],place:['table','home','online'],aud:['family','corp','friends'],p:[3,30],min:10,props:'—',rule:'Хүн бүр баруун талынхаа хүнд энэ жил юунд талархаж байгаагаа нэг өгүүлбэрээр хэлнэ.'},
+  {id:'farewell',n:'Оныг үдэх',move:'calm',gear:['none'],group:['all'],goal:['heart'],age:['adult','elder','kids'],place:['table','home','online'],aud:['family','friends','corp'],p:[3,40],min:10,props:'—',rule:'23:40 орчим тойрч суугаад хүн бүр «энэ оны хамгийн сайхан мөч»-өө хэлнэ.'},
+  {id:'wish12',n:'12 хүсэл',move:'calm',gear:['props','screen'],group:['all','solo'],goal:['heart','trad'],age:['kids','adult','elder'],place:['table','home','hall'],aud:['family','friends','corp','school'],p:[1,300],min:5,props:'Хүн бүрт 12 жимс эсвэл чихэр',rule:'00:00-ийн өмнөх 12 цохилт бүрт нэг жимс идээд, ирэх оны сар бүрт нэг хүсэл бодно.'},
+  {id:'capsule',n:'Цаг хугацааны захидал',move:'calm',gear:['props','phone'],group:['solo','all'],goal:['heart'],age:['adult','kids','elder'],place:['table','home','online'],aud:['corp','family','friends','school'],p:[1,300],min:10,props:'Дугтуй, цаас',rule:'Ирэх оны өөртөө захидал бичээд битүүмжилнэ. Дараа жилийн шинэ жилээр нээнэ.'},
+  {id:'list27',n:'{year} онд хийх {yy} зүйл',move:'calm',gear:['props'],group:['solo'],goal:['heart','creative'],age:['adult','kids'],place:['table','home'],aud:['family','friends'],p:[1,50],min:15,props:'Цаас, үзэг',rule:'Ганцаараа эсвэл хамтдаа суугаад ирэх онд хийх {yy} жижиг, том хүслээ жагсаана. Хамгийн сонин 3-аа бусдад уншиж өгнө.'},
+  {id:'songchain',n:'Дууны гинж',move:'calm',gear:['none'],group:['team'],goal:['laugh','brain'],age:['adult','elder','kids'],place:['table','hall','home'],aud:['corp','family','friends'],p:[4,100],min:10,props:'—',rule:'Хөтлөгч нэг үг хэлнэ («цас», «ээж», «од»). Багууд тэр үг орсон дууны мөрийг ээлжлэн дуулна. Гацсан баг хасагдана.'},
+  {id:'lyrics',n:'Дууны үг шинээр зохиох',move:'calm',gear:['props'],group:['team'],goal:['creative','laugh','team'],age:['adult'],place:['table','hall'],aud:['corp','friends'],p:[6,100],min:20,props:'Цаас, үзэг',rule:'Баг бүр мэддэг аяндаа хамт олныхоо тухай шинэ үг зохиож дуулна. Зөвхөн шинэ үг бичнэ, бусдын бичлэгийг ашиглахгүй.'},
+  {id:'karaokebattle',n:'Караоке тулаан',move:'active',gear:['screen','props'],group:['team'],goal:['laugh','compete'],age:['adult'],place:['hall','home'],aud:['corp','friends'],p:[6,200],min:30,props:'Чанга яригч, микрофон',rule:'Багууд ээлжлэн дуулна. Үзэгчид алга ташилтаар эсвэл утсаар оноо өгнө.'},
+  {id:'costume',n:'Хувцасны парад',move:'active',gear:['none'],group:['all','solo'],goal:['creative','laugh'],age:['kids','adult'],place:['hall','home'],aud:['school','friends','corp','family'],p:[5,300],min:15,props:'Сэдэвт хувцас (урилгад зарлана)',rule:'Урилгад хувцаслалтын сэдэв зарлана (жишээ нь «Монгол хээ», «Өвлийн үлгэр»). Үдэшлэг дээр парад хийж, шилдгүүдийг шалгаруулна.'},
+  {id:'ornament',n:'Чимэглэл урлах',move:'calm',gear:['props'],group:['solo','team'],goal:['creative'],age:['kids','adult','elder'],place:['table','home'],aud:['family','school','corp'],p:[1,100],min:20,props:'Өнгийн цаас, хайч, цавуу, утас',rule:'Гацуурын чимэглэл эсвэл хээтэй ил захидал урлана. Хамгийн гоёыг нь гацуур дээр өлгөнө. Ганцаараа ч хийж болно.'},
+  {id:'snowmanbuild',n:'Цасан хүн босгох уралдаан',move:'active',gear:['none'],group:['team'],goal:['team','creative','compete'],age:['kids','adult'],place:['outdoor'],aud:['family','school','friends'],p:[4,60],min:30,props:'Цас, малгай, ороолт',rule:'Баг бүр 20 минутад цасан хүн босгоно. Хамгийн өндөр, хамгийн инээдтэй, хамгийн Монгол хувцастай гэсэн номинацаар шалгаруулна.'},
+  {id:'sledrace',n:'Чаргын уралдаан',move:'active',gear:['props'],group:['pair','team'],goal:['compete','laugh'],age:['kids','adult'],place:['outdoor'],aud:['family','school','friends'],p:[4,40],min:30,props:'Чарга, налуу талбай',rule:'Хос болж нэг нь чаргатай суугаад нөгөө нь чирэх эстафет хийнэ. Аюулгүй байдлыг томчууд хянана.'},
+  {id:'homehunt',n:'Гэрийн ан (онлайн)',move:'active',gear:['phone'],group:['solo','all'],goal:['laugh','ice'],age:['adult','kids'],place:['online','home'],aud:['corp','friends','family'],p:[3,100],min:10,props:'Камертай утас эсвэл компьютер',rule:'Хөтлөгч хэлэхэд («шинэ жилийн чимэглэл», «хамгийн хуучин зураг») хүн бүр 30 секундэд гэрээсээ тухайн зүйлийг олж камерт үзүүлнэ.'},
+  {id:'onlinetoast',n:'Онлайн хундага',move:'calm',gear:['phone'],group:['all'],goal:['heart'],age:['adult','elder'],place:['online'],aud:['family','corp','friends'],p:[2,100],min:10,props:'Видео дуудлага',rule:'Алс газар байгаа гэр бүл, хамт олон 23:55-д видео дуудлагад нэгдэж, ээлжлэн нэг ерөөл хэлээд хамтдаа тоолно.'}
  ];
- const FIXED=['bingo','awards','yeruul','lottery','shagai','farewell','wish12','riddle','karaoke'];
- /* ---- хуваарийн загвар: w — харьцангуй жин, g — тоглоом (1 = сангаас) ---- */
+ LIB.forEach(function(g){
+  g.mode=[];if(g.gear.indexOf('phone')>=0)g.mode.push('phone');if(g.gear.indexOf('screen')>=0)g.mode.push('screen');if(g.gear.indexOf('props')>=0||g.gear.indexOf('none')>=0)g.mode.push('none');
+  g.kids=g.age.indexOf('kids')>=0?1:0;g.elders=g.age.indexOf('elder')>=0?1:0;
+ });
+ const FAC={
+  move:{active:'Хөдөлгөөнт',calm:'Хөдөлгөөн бага'},
+  gear:{phone:'Утсаар',screen:'Дэлгэцээр',props:'Хэрэгсэлтэй',none:'Юу ч хэрэггүй'},
+  group:{solo:'Ганцаараа',pair:'Хосоор',team:'Багаар',all:'Бүгд хамтдаа'},
+  goal:{ice:'Танилцах',team:'Баг бүрдүүлэх',compete:'Тэмцээн',laugh:'Инээд',heart:'Сэтгэл, дурсамж',brain:'Оюун',creative:'Бүтээлч',trad:'Монгол уламжлал'},
+  age:{kids:'Хүүхдэд',adult:'Насанд хүрэгчдэд',elder:'Ахмадад'},
+  place:{hall:'Танхим',table:'Ширээний ард',home:'Гэрт',outdoor:'Гадаа',online:'Онлайн'}
+ };
+ const FAN={move:'Хөдөлгөөн',gear:'Хэрэгсэл',group:'Хэлбэр',goal:'Зорилго',age:'Нас',place:'Байршил'},AX=Object.keys(FAN);
+ /* хуваарийн загварт тогтмол байрлалтай тул санамсаргүй сонголтод орохгүй */
+ const FIXED=['bingo','awards','yeruul','lottery','shagaifortune','farewell','wish12','riddle','karaokebattle'];
+ const KINDS=['arrive','open','lead','meal','game','awards','santa','dance','yeruul','lottery','close','shagai','farewell','wish','midnight','riddle','custom'];
+ /* ---- хуваарийн загвар: w — харьцангуй жин, g — тоглоом (1 = сангаас автоматаар) ---- */
  const TPL={
   corp:[{k:'arrive',t:'Угтах, зураг авах булан',w:1},{k:'open',t:'Нээлт',w:.5},{k:'lead',t:'Удирдлагын үг',w:.3},{k:'meal',t:'Оройн зоог, бинго',w:1.4,g:'bingo'},{k:'game',t:'Тоглоом',w:1,g:1},{k:'awards',t:'Оны шагнал',w:.8,g:'awards'},{k:'santa',t:'Өвлийн өвгөн ирлээ',w:.9},{k:'dance',t:'Бүжиг 1',w:1},{k:'game',t:'Тоглоом',w:.8,g:1},{k:'yeruul',t:'Ерөөлийн уралдаан',w:.5,g:'yeruul'},{k:'lottery',t:'Сугалаа',w:.6,g:'lottery'},{k:'dance',t:'Бүжиг 2, караоке',w:1.6},{k:'close',t:'Хаалт, хамтын зураг',w:.4}],
-  family:[{k:'arrive',t:'Ирж цуглах, ширээ засах',w:.8},{k:'open',t:'Гэрийн эзний хундага',w:.3},{k:'meal',t:'Шинэ жилийн зоог',w:1.6},{k:'game',t:'Тоглоом',w:.8,g:1},{k:'shagai',t:'Шагайн мэрэг',w:.6,g:'shagai'},{k:'santa',t:'Өвлийн өвгөн ирлээ',w:.8},{k:'game',t:'Тоглоом',w:.8,g:1},{k:'farewell',t:'Оныг үдэх',w:.5,g:'farewell'},{k:'wish',t:'12 хүсэл',w:.3,g:'wish12'},{k:'midnight',t:'Шинэ оны мэнд! Тоолол, салют',w:.3},{k:'yeruul',t:'Ерөөл, бэлэг нээх',w:.8,g:'yeruul'}],
+  family:[{k:'arrive',t:'Ирж цуглах, ширээ засах',w:.8},{k:'open',t:'Гэрийн эзний хундага',w:.3},{k:'meal',t:'Шинэ жилийн зоог',w:1.6},{k:'game',t:'Тоглоом',w:.8,g:1},{k:'shagai',t:'Шагайн мэрэг',w:.6,g:'shagaifortune'},{k:'santa',t:'Өвлийн өвгөн ирлээ',w:.8},{k:'game',t:'Тоглоом',w:.8,g:1},{k:'farewell',t:'Оныг үдэх',w:.5,g:'farewell'},{k:'wish',t:'12 хүсэл',w:.3,g:'wish12'},{k:'midnight',t:'Шинэ оны мэнд! Тоолол, салют',w:.3},{k:'yeruul',t:'Ерөөл, бэлэг нээх',w:.8,g:'yeruul'}],
   school:[{k:'arrive',t:'Цуглах, хувцаслалт',w:.6},{k:'open',t:'Нээлт, сурагчдын бүжиг',w:.8},{k:'game',t:'Тоглоом',w:.8,g:1},{k:'santa',t:'Өвлийн өвгөн, Цасан охин',w:1},{k:'game',t:'Тоглоом',w:.8,g:1},{k:'riddle',t:'Оньсого таавар',w:.5,g:'riddle'},{k:'dance',t:'Гацуурыг тойрч бүжиглэх',w:.8},{k:'close',t:'Бэлэг гардуулах, хаалт',w:.6}],
   friends:[{k:'arrive',t:'Цуглах, хөнгөн зууш',w:.8},{k:'game',t:'Тоглоом',w:.8,g:1},{k:'meal',t:'Хоол',w:1.2},{k:'game',t:'Тоглоом',w:.8,g:1},{k:'awards',t:'Найзуудын «Оны шагнал»',w:.6,g:'awards'},{k:'dance',t:'Бүжиг',w:1.2},{k:'farewell',t:'Оныг үдэх',w:.4,g:'farewell'},{k:'wish',t:'12 хүсэл',w:.3,g:'wish12'},{k:'midnight',t:'Шинэ оны мэнд! Тоолол, салют',w:.3},{k:'dance',t:'Шинэ оны бүжиг',w:1}]
  };
@@ -5364,17 +5471,35 @@ const PG=(()=>{
   family:'Хо-хо-хо! Энэ гэрээс айлд сонсогдохоор инээд гарч байна гэж сонссон! Ах дүү, аав ээж, ач гуч нар цугласан энэ сайхан шөнө шинэ онд хийморь сэргэж, хишиг дэлгэрэх болтугай! Хамгийн бага нь эхэлж бэлгээ аваарай!',
   friends:'Хо-хо! Найзууд аа, та нарын группын чатыг бүтэн жил уншсан — нууцыг чинь хадгална, санаа бүү зов! Энэ жил хамгийн олон удаа «хоцорлоо» гэж бичсэн хүнд тусгай бэлэг байгаа шүү!'
  };
+ const GIFT=['Хамгийн бага насныхнаас эхэлнэ.','Бэлэг бүрийн өмнө нэг шүлэг, дуу эсвэл ерөөл хүснэ.','Сүүлд нь хамт олон, гэр бүлийн хамтын бэлэг.','Өвлийн өвгөн гарахдаа: «Дараа жил дахиад ирнэ — гэхдээ шүдээ угааж байгаарай!»'];
  const BINGO=['Энэ жил гадаадад явсан','Хоёр ба түүнээс олон хүүхэдтэй','Морь унаж чаддаг','Энэ жил шинэ хобби эхэлсэн','Хоолоо өөрөө хийдэг','Бууз 30-аас олныг чимхэж чадна','Хонин жилтэй','Гитар тоглодог','Марафон гүйсэн','Шагай харвахдаа гаршсан','Нэг өдөр 3-аас олон кофе уудаг','Энэ жил нүүсэн','Хөдөө төрсөн','Гурван хэлээр ярьдаг','Хамгийн түрүүнд ажилдаа ирдэг','Энэ жил шинэ ур чадвар сурсан','Шүлэг цээжээр уншиж чадна','Найрын дуу 3-ыг мэднэ','Энэ жил 10-аас олон ном уншсан','Үс засуулаагүй 3 сар болсон','Нэрээ монгол бичгээр бичиж чадна','Тэмээ унаж үзсэн','Мөсөн дээр гулгаж чаддаг','Хүүхэд насны хочтой','Энэ жил анх удаа нэг зүйл хийсэн','Аав ээжтэйгээ өдөр бүр ярьдаг'];
  const MIME=['бууз чимхэх','цас хүрзэдэх','морь унах','шагай харвах','гацуур чимэглэх','цасан хүн босгох','бэлэг боох','хуушуур шарах','салют харах','тэмээ унах','мөсөн гулгуур','Өвлийн өвгөн шуудай үүрэх','цаа буга хөтлөх','хөлдсөн автобус хүлээх','гэрийн тооно цэвэрлэх','шинэ жилийн бүжиг','утсаар мэндчилгээ бичих','цагаан идээ өргөх','хонины мах тайлах','бөх барилдах'];
 
- /* ---- төлөв: S.pg-д хадгалагдана ---- */
+ /* ---- төлөв: S.pg-д хадгалагдана. plan — засварласан хуваарь (null бол загвараас автоматаар) ---- */
  function fromInv(){
   const type=EVT[S.ev]||'friends',D=DEF[type],s0=toMin(hhmm(S.time))??toMin(D.s);let e=s0+D.d;
   if((type==='family'||type==='friends')&&s0>=12*60)e=Math.max(e,1440+30);
   return {type,org:S.host.trim()||'Манай хамт олон',n:Math.max(D.n,guests().length),start:fmt(s0),end:fmt(e),tone:S.tone==='formal'?'formal':'fun',
-   host:'Хөтлөгч',lead:type==='corp'?'Захирал':'',santa:type!=='friends',kids:S.ev==='kids',elders:false,phones:false,screen:true,lottery:true,names:guests().join('\n'),seed:1+Math.floor(Math.random()*9999)};
+   host:'Хөтлөгч',lead:type==='corp'?'Захирал':'',santa:type!=='friends',kids:S.ev==='kids',elders:false,phones:false,screen:true,lottery:true,outdoor:false,online:false,names:guests().join('\n'),seed:1+Math.floor(Math.random()*9999),
+   plan:null,myGames:[],santaTx:null,giftTx:null};
  }
  const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+ const GID=/^[\w-]{1,24}$/,IID=/^\w{1,14}$/,MYID=/^my\w{1,12}$/;
+ const clamp5=(v,a,b)=>Math.min(b,Math.max(a,Math.round((+v||0)/5)*5));
+ function validMy(a){
+  if(!Array.isArray(a))return [];const seen=new Set();
+  return a.slice(0,30).filter(g=>g&&typeof g==='object'&&typeof g.id==='string'&&MYID.test(g.id)&&!seen.has(g.id)&&str(g.n,60).trim()&&seen.add(g.id))
+   .map(g=>({id:g.id,n:str(g.n,60).trim(),rule:str(g.rule,600),props:str(g.props,120)||'—',min:clamp5(g.min,5,120),my:1}));
+ }
+ function validPlan(a){
+  if(!Array.isArray(a))return null;const seen=new Set();
+  const r=a.slice(0,40).filter(x=>x&&typeof x==='object'&&KINDS.includes(x.k)).map((x,i)=>{
+   let id=typeof x.id==='string'&&IID.test(x.id)?x.id:'v'+i;while(seen.has(id))id='v'+i+'_'+seen.size;seen.add(id);
+   const it={id,k:x.k,t:str(x.t,80)||(x.k==='game'?'Тоглоом':'Хэсэг'),dur:clamp5(x.dur,5,600),on:x.on!==false,mc:typeof x.mc==='string'?x.mc.slice(0,1000):null,tone:TN.some(t=>t.id===x.tone)?x.tone:null};
+   if(typeof x.g==='string'&&GID.test(x.g))it.g=x.g;else if(x.k==='game')it.g=null;
+   if(x.x)it.x=1;return it});
+  return r.length?r:null;
+ }
  function valid(p){
   if(!p||typeof p!=='object')return null;
   const o=fromInv();
@@ -5385,75 +5510,203 @@ const PG=(()=>{
   if(Number.isFinite(+p.n)&&+p.n>=2)o.n=Math.min(2000,Math.round(+p.n));
   for(const f of FL)if(typeof p[f.id]==='boolean')o[f.id]=p[f.id];
   if(Number.isFinite(p.seed))o.seed=p.seed;
+  o.myGames=validMy(p.myGames);o.plan=validPlan(p.plan);
+  for(const k of ['santaTx','giftTx'])o[k]=typeof p[k]==='string'?p[k].slice(0,k==='santaTx'?1500:1000):null;
   return o;
  }
  const P=()=>S.pg||(S.pg=fromInv());
  const yr=()=>yearOf(S.date);
- const fill=(t,o,x)=>String(t).replace(/\{(\w+)\}/g,(_,k)=>x&&x[k]!=null?x[k]:k==='year'?yr():k==='prev'?yr()-1:o[k]!=null?o[k]:'');
+ const fill=(t,o,x)=>String(t).replace(/\{(\w+)\}/g,(_,k)=>x&&x[k]!=null?x[k]:k==='year'?yr():k==='prev'?yr()-1:k==='yy'?String(yr()%100).padStart(2,'0'):typeof o[k]==='string'?o[k]:'');
  const names=o=>String(o.names||'').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,200);
+ const myG=o=>o.myGames||[];
+ const gById=(id,o)=>id?myG(o).find(g=>g.id===id)||LIB.find(g=>g.id===id)||null:null;
+ const gN=(g,o)=>g.my?g.n:fill(g.n,o),gR=(g,o)=>g.my?g.rule:fill(g.rule,o);
  function gameOk(g,o){
+  if(g.my)return true;
   if(!g.aud.includes(o.type))return false;if(o.kids&&!g.kids)return false;if(o.elders&&!g.elders)return false;
+  if(o.n<g.p[0]||o.n>g.p[1])return false;
+  if(!g.place.some(p=>p==='outdoor'?o.outdoor:p==='online'?o.online:true))return false;
   return g.mode.some(m=>m==='none'||(m==='screen'&&o.screen)||(m==='phone'&&o.phones));
  }
- function generate(o){
-  let tpl=TPL[o.type].filter(s=>!(s.k==='santa'&&!o.santa)&&!(s.k==='lottery'&&!o.lottery)&&!(s.k==='lead'&&(o.type!=='corp'||!String(o.lead).trim())));
-  const s=toMin(o.start)??1140;let e=toMin(o.end)??(s+240);if(e<=s)e+=1440;
-  const crosses=e>=1440;if(!crosses)tpl=tpl.filter(x=>x.k!=='midnight'&&x.k!=='wish');
-  const r=rng(o.seed||1),pool=shuf(GAMES.filter(g=>gameOk(g,o)&&!FIXED.includes(g.id)),r),used={},segs=[];
-  function lay(items,from,to){
-   if(!items.length)return;
-   const W=items.reduce((a,b)=>a+b.w,0),span=to-from,ds=items.map(x=>Math.max(5,Math.round(span*x.w/W/5)*5));
-   let diff=span-ds.reduce((a,b)=>a+b,0),guard=0;
-   while(diff<0&&guard++<400){const mx=ds.indexOf(Math.max(...ds));if(ds[mx]<=5)break;ds[mx]-=5;diff+=5}
-   while(diff>=5&&guard++<800){let wi=0;items.forEach((x,i)=>{if(x.w>items[wi].w)wi=i});ds[wi]+=5;diff-=5}
-   ds[ds.length-1]+=Math.max(0,diff);
-   let t=from;
-   items.forEach((x,i)=>{let g=null;if(x.g===1){g=pool.find(p=>!used[p.id]);if(g)used[g.id]=1}else if(x.g)g=GAMES.find(p=>p.id===x.g);
-    if(x.k==='game'&&!g)return;
-    segs.push({k:x.k,t:x.k==='game'&&g?g.n:x.t,start:t,dur:ds[i],game:g});t+=ds[i]});
-   if(segs.length){const l=segs[segs.length-1];l.dur=Math.max(5,to-l.start)}
-  }
-  const mi=tpl.findIndex(x=>x.k==='midnight');
-  if(crosses&&mi>0){lay(tpl.slice(0,mi),s,1440);lay(tpl.slice(mi),1440,Math.max(e,1440+15))}else lay(tpl,s,e);
-  const games=[];segs.forEach(x=>{if(x.game&&!games.includes(x.game))games.push(x.game)});
-  return {o,segs,games};
+ const autoPool=o=>shuf(LIB.filter(g=>gameOk(g,o)&&!FIXED.includes(g.id)&&g.min<=40),rng(o.seed||1));
+ function span(o){const s=toMin(o.start)??1140;let e=toMin(o.end)??(s+240);if(e<=s)e+=1440;return {s,e}}
+ /* жинд пропорциональ, 5 минутын алхамтай, нийлбэр нь len-тэй тэнцүү (боломжтой бол) */
+ function fitDur(ws,len){
+  const W=ws.reduce((a,b)=>a+b,0)||1,ds=ws.map(w=>Math.max(5,Math.round(len*w/W/5)*5));
+  let diff=len-ds.reduce((a,b)=>a+b,0),guard=0;
+  while(diff<0&&guard++<600){const mx=ds.indexOf(Math.max(...ds));if(ds[mx]<=5)break;ds[mx]-=5;diff+=5}
+  while(diff>=5&&guard++<1200){let wi=0;ws.forEach((w,i)=>{if(w>ws[wi])wi=i});ds[wi]+=5;diff-=5}
+  if(diff>0&&ds.length)ds[ds.length-1]+=diff;
+  return ds;
  }
- const mcText=(k,o)=>{const b=(MCT[o.type]&&MCT[o.type][k])||MC[k];return b?b[o.tone]||b.fun:''};
- const mcLine=(x,o)=>{const t=mcText(x.k,o);if(!t)return '';return fill(t,o,{game:x.game?x.game.n:''})+(x.game&&x.k==='game'?' Дүрэм: '+fill(x.game.rule,o):'')};
- const MODE={phone:'утсаар',screen:'дэлгэцээр',none:'технологигүй'};
- const gameCard=(g,o)=>`<div class="pgg"><h4>${esc(g.n)}</h4><div class="pgm">${g.min} мин · ${g.mode.map(m=>MODE[m]).join(', ')}</div><p>${esc(fill(g.rule,o))}</p><div class="pgm">Хэрэгсэл: ${esc(g.props)}</div></div>`;
+ function tplItems(o){
+  const T=TPL[o.type];let tpl=T.filter(x=>!(x.k==='santa'&&!o.santa)&&!(x.k==='lottery'&&!o.lottery)&&!(x.k==='lead'&&(o.type!=='corp'||!String(o.lead).trim())));
+  const {s,e}=span(o),crosses=e>=1440;if(!crosses)tpl=tpl.filter(x=>x.k!=='midnight'&&x.k!=='wish');
+  let n=autoPool(o).length;tpl=tpl.filter(x=>x.g!==1||n-->0);
+  const it=tpl.map(x=>{const r={id:'t'+T.indexOf(x),k:x.k,t:x.t,dur:5,on:true,mc:null,tone:null};if(x.g===1)r.g=null;else if(x.g)r.g=x.g;return r});
+  const put=(a,b,len)=>{if(b<=a)return;fitDur(tpl.slice(a,b).map(x=>x.w),len).forEach((d,i)=>it[a+i].dur=d)};
+  const mi=tpl.findIndex(x=>x.k==='midnight');
+  if(crosses&&mi>0){put(0,mi,1440-s);put(mi,tpl.length,Math.max(e,1455)-1440)}else put(0,tpl.length,e-s);
+  return it;
+ }
+ /* эхлэх цагаас дараалан; шөнө дундын хэсэг (үдэшлэг 00:00-ийг давбал) 00:00-д түгжигдэнэ */
+ function times(o,items){
+  const {s,e}=span(o),lock=e>=1440;let t=s,mid=null;const st=[];
+  for(const it of items){if(!it.on){st.push(null);continue}if(it.k==='midnight'&&lock&&mid===null){mid=1440-t;t=1440}st.push(t);t+=it.dur}
+  return {s,e,starts:st,end:t,endDiff:e-t,midDiff:mid};
+ }
+ function generate(o){
+  const items=o.plan||tplItems(o),T=times(o,items),pool=autoPool(o),used=new Set();
+  items.forEach(it=>{if(it.on&&it.g&&gById(it.g,o))used.add(it.g)});
+  let pm=null;
+  const all=items.map((it,i)=>{
+   let game=it.g?gById(it.g,o):null,auto=false;
+   if(!game&&it.k==='game'&&it.on){game=pool.find(g=>!used.has(g.id)&&g.move!==pm)||pool.find(g=>!used.has(g.id))||null;if(game){used.add(game.id);auto=true}}
+   if(it.k==='game'&&it.on&&game)pm=game.move||null;
+   return {id:it.id,k:it.k,raw:it.t,t:it.k==='game'?(game?gN(game,o):'Тоглоом — сонгоно уу'):it.t,dur:it.dur,on:it.on,start:T.starts[i],game,auto,g:it.g,mc:it.mc,tone:it.tone,x:it.x};
+  });
+  const segs=all.filter(x=>x.on),games=[];segs.forEach(x=>{if(x.game&&!games.includes(x.game))games.push(x.game)});
+  return {o,all,segs,games,T,edited:!!o.plan};
+ }
+ const toneOf=(x,o)=>x.tone||o.tone;
+ function mcAuto(x,o){
+  if(x.k==='game'&&!x.game)return '';
+  const b=(MCT[o.type]&&MCT[o.type][x.k])||MC[x.k],tn=toneOf(x,o),t=b?b[tn]||b.fun:'';if(!t)return '';
+  return fill(t,o,{game:x.game?gN(x.game,o):''})+(x.game&&x.k==='game'?' Дүрэм: '+gR(x.game,o):'');
+ }
+ const mcLine=(x,o)=>x.mc!=null?x.mc:mcAuto(x,o);
+ const br=t=>esc(t).replace(/\n/g,'<br>');
+ const santaKey=o=>o.kids||o.type==='school'?'kids':o.type;
+ function santaAuto(o){const k=santaKey(o);let t=fill(SANTA[k]||SANTA.corp,o);if(k!=='kids'&&o.kids)t+='\n\nХүүхдүүдэд: '+SANTA.kids;return t}
+ const santaText=o=>o.santaTx!=null?o.santaTx:santaAuto(o);
+ const giftList=o=>(o.giftTx!=null?o.giftTx.split('\n'):GIFT).map(s=>s.trim()).filter(Boolean).slice(0,30);
+ const paras=t=>String(t).split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
+ const hm=m=>{m=Math.abs(Math.round(m));const h=Math.floor(m/60),r=m%60;return [h?h+' ц':'',r||!h?r+' мин':''].filter(Boolean).join(' ')};
+ /* ---- тоглоомын карт, шүүлтүүр ---- */
+ let flt={q:'',fit:false},hl=null;AX.forEach(a=>flt[a]=[]);
+ const vals=(g,a)=>Array.isArray(g[a])?g[a]:[g[a]];
+ const low=s=>String(s).toLowerCase();
+ function match(g,o,skip){
+  if(flt.fit&&skip!=='fit'&&!gameOk(g,o))return false;
+  for(const a of AX)if(a!==skip&&flt[a].length&&!vals(g,a).some(v=>flt[a].includes(v)))return false;
+  if(flt.q&&!low(gN(g,o)+' '+g.rule+' '+g.props).includes(low(flt.q.trim())))return false;
+  return true;
+ }
+ function gameCard(g,o,st,print){
+  const inPlan=!!st&&st.games.includes(g);
+  const meta=(g.my?['Миний тоглоом',g.min+' мин']:[g.p[0]+'–'+g.p[1]+' хүн',g.min+' мин',g.place.map(p=>FAC.place[p]).join(', ')]).join(' · ');
+  const tags=g.my?[]:[FAC.move[g.move]].concat(g.gear.map(v=>FAC.gear[v]),g.group.map(v=>FAC.group[v]),g.goal.map(v=>FAC.goal[v]));
+  return `<div class="pgg${inPlan&&!print?' in':''}${hl===g.id&&!print?' hl':''}" data-gid="${esc(g.id)}" tabindex="-1"><h4>${esc(gN(g,o))}</h4><div class="pgm">${esc(meta)}</div>`+
+   (print||!tags.length?'':`<div class="pgtags">${tags.map(t=>`<span class="pgtag">${esc(t)}</span>`).join('')}</div>`)+
+   (g.rule?`<p>${br(gR(g,o))}</p>`:'')+(g.props&&g.props!=='—'?`<div class="pgm">Хэрэгсэл: ${esc(g.props)}</div>`:'')+
+   (print?'':`<div class="pggb">${inPlan?'<span class="pgin">✓ Хөтөлбөрт байгаа</span>':`<button type="button" class="btn" data-ga="add" data-gid="${esc(g.id)}">Хөтөлбөрт нэмэх</button>`}${g.my?`<button type="button" class="link" data-ga="mydel" data-gid="${esc(g.id)}">Устгах</button>`:''}</div>`)+'</div>';
+ }
+ function facetsHtml(o){
+  const fc=LIB.filter(g=>match(g,o,'fit')&&gameOk(g,o)).length;
+  return `<div class="pgfa"><button type="button" class="chip sm" data-fa="fit" aria-pressed="${flt.fit}">Зөвхөн манай үдэшлэгт тохирох <span class="pgn">${fc}</span></button></div>`+
+   AX.map(a=>`<div class="pgfa" role="group" aria-label="${FAN[a]}"><span class="pgfl">${FAN[a]}</span>`+Object.entries(FAC[a]).map(([v,n])=>{
+    const c=LIB.filter(g=>match(g,o,a)&&vals(g,a).includes(v)).length,on=flt[a].includes(v);
+    return `<button type="button" class="chip sm${!c&&!on?' zero':''}" data-fa="${a}" data-fv="${v}" aria-pressed="${on}">${esc(n)} <span class="pgn">${c}</span></button>`}).join('')+'</div>').join('');
+ }
+ function renderCat(){
+  const el=q('pg-gl');if(!el)return;const st=state(),o=st.o,L=LIB.filter(g=>match(g,o));
+  q('pg-gfa').innerHTML=facetsHtml(o);q('pg-gn').textContent=`${L.length} тоглоом олдлоо`;
+  el.innerHTML=L.map(g=>gameCard(g,o,st)).join('')||'<p class="pgm">Тохирох тоглоом олдсонгүй. Шүүлтүүрээ цэвэрлээрэй.</p>';
+ }
  function bingoCard(n,o){
   const r=rng((o.seed||1)*31+n),cells=shuf(BINGO,r).slice(0,24);cells.splice(12,0,null);
   let h=`<div class="pgbg"><h4>Бинго №${n} — тохирох хүнээс гарын үсэг зуруулаарай</h4><table>`;
   for(let i=0;i<5;i++){h+='<tr>';for(let j=0;j<5;j++){const v=cells[i*5+j];h+=v===null?`<td class="fr">ШИНЭ ОН ${yr()}</td>`:`<td>${esc(v)}</td>`}h+='</tr>'}
   return h+'</table></div>';
  }
- const santaKey=o=>o.kids||o.type==='school'?'kids':o.type;
  function prepList(st){
   const o=st.o,items={};st.segs.forEach(x=>{if(x.game&&x.game.props&&x.game.props!=='—')items[x.game.props]=1});
   return ['Урилга илгээх — урилгаа «Урилга» хэсгээс татаж аваарай','Чанга яригч, микрофон, хөгжмийн жагсаалт','Зураг авах булангийн чимэглэл']
    .concat(o.screen?['Проектор, ТВ — «Үдэшлэгийн дэлгэц»-ийг урьдчилан туршиж үзэх']:[]).concat(o.santa?['Өвлийн өвгөний хувцас, шуудай, бэлгүүдийг нэрээр нь ангилах']:[])
    .concat(o.lottery?['Сугалааны бэлгүүд, нэрсийн жагсаалт']:[]).concat(Object.keys(items));
  }
+ /* ---- хуваарь: засварлах хэсэг ---- */
+ let openId=null,addOpen=false;
+ function sumHtml(st){
+  const T=st.T,d=T.endDiff,cls=d<0?'over':d>0?'under':'ok';
+  let h=`<div class="pgsum ${cls}" aria-live="polite"><span>Нийт ${hm(T.end-T.s)}</span><b>${d===0?'✓ Дуусах цагтаа яг таарч байна':d<0?`Дуусах цагаас ${hm(d)} хэтэрсэн`:`Дуусах цаг хүртэл ${hm(d)} үлдсэн`}</b>`;
+  if(T.midDiff)h+=`<b class="${T.midDiff<0?'over':''}">${T.midDiff<0?`Шөнө дундаас өмнөх хэсгүүд ${hm(T.midDiff)} хэтэрсэн`:`Шөнө дунд хүртэл ${hm(T.midDiff)} сул`}</b>`;
+  if(d||T.midDiff)h+='<button type="button" class="btn" data-act="fit">Дуусах цагт тааруулах</button>';
+  if(st.edited)h+='<button type="button" class="link" data-act="resetall">↺ Анхны хуваарь</button>';
+  return h+'</div>';
+ }
+ function pickHtml(x,st){
+  const o=st.o,cur=x.game&&!x.auto?x.game.id:(x.k==='game'?'@auto':'');
+  const ok=LIB.filter(g=>gameOk(g,o)),rest=LIB.filter(g=>!gameOk(g,o)),opt=g=>`<option value="${esc(g.id)}"${g.id===cur?' selected':''}>${esc(gN(g,o))} · ${g.min} мин</option>`;
+  let h=`<div class="pgpick"><label>Тоглоом<select data-act="game">`+(x.k==='game'?`<option value="@auto"${cur==='@auto'?' selected':''}>Автомат сонголт${x.auto&&x.game?': '+esc(gN(x.game,o)):''}</option>`:`<option value=""${cur===''?' selected':''}>— Тоглоомгүй —</option>`);
+  if(myG(o).length)h+=`<optgroup label="Миний тоглоом">${myG(o).map(opt).join('')}</optgroup>`;
+  h+=`<optgroup label="Танай үдэшлэгт тохирох · ${ok.length}">${ok.map(opt).join('')}</optgroup><optgroup label="Бусад · ${rest.length}">${rest.map(opt).join('')}</optgroup></select></label>`+
+   '<button type="button" class="btn pgdice" data-act="dice" aria-label="Тохирох тоглоомоос санамсаргүй сонгох" title="Санамсаргүй">🎲</button></div>';
+  if(x.game&&x.on&&st.segs.filter(s=>s.game===x.game).length>1)h+='<p class="pgwarn">Энэ тоглоом хөтөлбөрт давхардаж байна.</p>';
+  if(x.game&&!x.game.my&&!gameOk(x.game,o))h+='<p class="pgwarn">Энэ тоглоом танай үдэшлэгийн нөхцөлд (хүний тоо, нас, хэрэгсэл, байршил) тохирохгүй байж магадгүй.</p>';
+  return h;
+ }
+ function detHtml(x,st){
+  const o=st.o;let h=`<div class="pgdet" id="pgd-${x.id}">`;
+  h+=`<div class="pgdur" role="group" aria-label="Үргэлжлэх хугацаа"><button type="button" class="pgib" data-act="minus" aria-label="5 минут хасах"${x.dur<=5?' disabled':''}>−5</button><output>${x.dur} мин</output><button type="button" class="pgib" data-act="plus" aria-label="5 минут нэмэх"${x.dur>=600?' disabled':''}>+5</button></div>`;
+  if(x.k!=='game')h+=`<label>Хэсгийн нэр<input data-act="title" maxlength="80" value="${esc(x.raw)}" autocomplete="off"></label>`;
+  if(x.k==='game'||x.game)h+=pickHtml(x,st);
+  h+=`<label>Хөтлөгчийн үг<textarea data-act="mc" maxlength="1000" rows="3" placeholder="Энэ хэсэгт хөтлөгчийн хэлэх үгийг бичнэ үү">${esc(mcLine(x,o))}</textarea></label>`;
+  if(x.k!=='custom')h+=`<div class="chips pgtn" role="group" aria-label="Энэ хэсгийн өнгө аяс">${TN.map(t=>`<button type="button" class="chip sm" data-act="tone" data-tn="${t.id}" aria-pressed="${toneOf(x,o)===t.id}">${t.n}</button>`).join('')}</div>`;
+  h+=`<div class="pgbtns"><button type="button" class="link" data-act="reset"${x.mc==null&&!x.tone?' hidden':''}>↺ Анхны бичвэр</button>${x.x?'<button type="button" class="link" data-act="del">Хэсгийг устгах</button>':''}</div>`;
+  return h+'</div>';
+ }
+ function addHtml(){
+  if(!addOpen)return '<div class="pgadd"><button type="button" class="btn" data-act="addopen">+ Хэсэг нэмэх</button></div>';
+  return '<form class="pgaddf" id="pg-addf" novalidate><h4>Шинэ хэсэг</h4><label>Хэсгийн нэр<input id="pg-at" maxlength="80" autocomplete="off" placeholder="Жишээ нь: Дуучны тоглолт"></label>'+
+   '<label>Хугацаа, минут<input id="pg-ad" type="number" min="5" max="600" step="5" value="15" inputmode="numeric"></label><label>Хөтлөгчийн үг · заавал биш<textarea id="pg-am" rows="2" maxlength="1000"></textarea></label>'+
+   '<div class="pgbtns"><button type="submit" class="btn primary">Нэмэх</button><button type="button" class="link" data-act="addclose">Болих</button></div></form>';
+ }
+ function planTab(st){
+  const o=st.o,T=st.T,L=st.all.length;
+  let h=`<h3 class="pgh">${esc(o.org)} — шинэ жилийн хөтөлбөр</h3><p class="pgm">${fmt(T.s)}–${fmt(T.e)} · ${o.n} хүн · ${TN.find(t=>t.id===o.tone).n}</p>`+sumHtml(st)+
+   '<p class="pgm">Хэсгийг дарж хугацаа, тоглоом, хөтлөгчийн үгийг нь засна. ↑↓ — дараалал, унтраалга — хөтөлбөрт оруулах эсэх.</p><ol class="pgtl pged">';
+  st.all.forEach((x,i)=>{
+   const op=openId===x.id,mid=x.k==='midnight';
+   const tags=(x.game?'<span class="pgtag">тоглоом</span>':'')+(x.k==='santa'?'<span class="pgtag">Өвлийн өвгөн</span>':'')+(mid?'<span class="pgtag">00:00</span>':'')+(x.x?'<span class="pgtag">нэмсэн</span>':'');
+   h+=`<li class="pgit${x.on?'':' off'}${op?' open':''}" data-it="${x.id}"><div class="pgrow"><b class="pgt">${x.on?fmt(x.start):'—'}</b>`+
+    `<button type="button" class="pgsel" data-act="open" aria-expanded="${op}" aria-controls="pgd-${x.id}"><span class="pgti">${esc(x.t)}</span><span class="pgm">${x.dur} мин${x.game&&x.game.props&&x.game.props!=='—'?' · '+esc(x.game.props):''}${x.mc!=null?' · үг засварласан':''}${x.on?'':' · хасагдсан'}</span>${tags}</button>`+
+    `<span class="pgctl"><button type="button" class="pgib" data-act="up" aria-label="Дээш зөөх: ${esc(x.t)}"${i===0||mid?' disabled':''}>↑</button><button type="button" class="pgib" data-act="down" aria-label="Доош зөөх: ${esc(x.t)}"${i===L-1||mid?' disabled':''}>↓</button>`+
+    `<label class="pgsw" title="Хөтөлбөрт оруулах"><input type="checkbox" data-act="on"${x.on?' checked':''} aria-label="Хөтөлбөрт оруулах: ${esc(x.t)}"><span aria-hidden="true"></span></label></span></div>`+(op?detHtml(x,st):'')+'</li>';
+  });
+  return h+'</ol>'+addHtml();
+ }
+ function gamesTab(st){
+  const o=st.o;
+  let h='<h3 class="pgh">Хөтөлбөрт байгаа тоглоомууд</h3>'+(st.games.length?`<div class="pggs">${st.games.map(g=>gameCard(g,o,st)).join('')}</div>`:'<p class="pgm">Одоогоор тоглоом алга. Доорх сангаас нэмээрэй.</p>');
+  h+=`<h3 class="pgh">Тоглоомын сан · ${LIB.length}</h3><div class="pgcat"><input type="search" id="pg-gq" placeholder="Нэр, дүрмээр хайх" aria-label="Тоглоом хайх" maxlength="40" autocomplete="off" value="${esc(flt.q)}">`+
+   '<button type="button" class="btn" data-ga="rnd">🎲 Санамсаргүй</button><button type="button" class="link" data-ga="clr">Цэвэрлэх</button></div>'+
+   '<div id="pg-gfa"></div><p class="pgm" id="pg-gn" aria-live="polite"></p><div class="pggs" id="pg-gl"></div>';
+  h+='<h3 class="pgh">Миний тоглоом</h3>'+(myG(o).length?`<div class="pggs">${myG(o).map(g=>gameCard(g,o,st)).join('')}</div>`:'<p class="pgm">Өөрсдийн уламжлалт тоглоомоо нэмээд хөтөлбөртөө оруулаарай.</p>')+
+   '<form class="pgaddf" id="pg-myf" novalidate><h4>Өөрийн тоглоом нэмэх</h4><label>Тоглоомын нэр<input id="pg-myn" maxlength="60" autocomplete="off"></label><label>Дүрэм<textarea id="pg-myr" rows="3" maxlength="600"></textarea></label>'+
+   '<div class="row"><label>Хэрэгсэл<input id="pg-myp" maxlength="120" autocomplete="off"></label><label>Минут<input id="pg-mym" type="number" min="5" max="120" step="5" value="10" inputmode="numeric"></label></div>'+
+   '<div class="pgbtns"><button type="submit" class="btn">+ Тоглоом нэмэх</button></div></form>';
+  return h;
+ }
  function section(tab,st,print){
   const o=st.o;let h='';
   if(tab==='plan'){
-   h+=`<h3 class="pgh">${esc(o.org)} — шинэ жилийн хөтөлбөр</h3><p class="pgm">${fmt(toMin(o.start))}–${fmt(toMin(o.end))} · ${o.n} хүн · ${TN.find(t=>t.id===o.tone).n}</p><ol class="pgtl">`;
-   st.segs.forEach(x=>{h+=`<li><b class="pgt">${fmt(x.start)}</b><div><div class="pgti">${esc(x.t)}</div><div class="pgm">${x.dur} мин${x.game&&x.game.props!=='—'?' · '+esc(x.game.props):''}</div>${x.game?'<span class="pgtag">тоглоом</span>':''}${x.k==='santa'?'<span class="pgtag">Өвлийн өвгөн</span>':''}${x.k==='midnight'?'<span class="pgtag">00:00</span>':''}</div></li>`});
+   if(!print)return planTab(st);
+   h+=`<h3 class="pgh">${esc(o.org)} — шинэ жилийн хөтөлбөр</h3><p class="pgm">${fmt(st.T.s)}–${fmt(st.T.e)} · ${o.n} хүн · ${TN.find(t=>t.id===o.tone).n}</p><ol class="pgtl">`;
+   st.segs.forEach(x=>{h+=`<li><b class="pgt">${fmt(x.start)}</b><div><div class="pgti">${esc(x.t)}</div><div class="pgm">${x.dur} мин${x.game&&x.game.props&&x.game.props!=='—'?' · '+esc(x.game.props):''}</div>${x.game?'<span class="pgtag">тоглоом</span>':''}${x.k==='santa'?'<span class="pgtag">Өвлийн өвгөн</span>':''}${x.k==='midnight'?'<span class="pgtag">00:00</span>':''}</div></li>`});
    h+='</ol>';
   }else if(tab==='mc'){
-   h+=`<h3 class="pgh">Хөтлөгчийн үг</h3><p class="pgm">${esc(o.host)}${print?'':' · «Хөтлөгчийн суфлер» товчоор утсан дээр том үсгээр уншина.'}</p>`;
-   st.segs.forEach(x=>{const l=mcLine(x,o);if(l)h+=`<div class="pgwho">${fmt(x.start)} · ${esc(x.t)}</div><blockquote>${esc(l)}</blockquote>`});
+   h+=`<h3 class="pgh">Хөтлөгчийн үг</h3><p class="pgm">${esc(o.host)}${print?'':' · «Хөтлөгчийн суфлер» товчоор утсан дээр том үсгээр уншина. Бичвэрийг «Засах» дарж өөрчилнө.'}</p>`;
+   st.segs.forEach(x=>{const l=mcLine(x,o);if(l)h+=`<div class="pgwho">${fmt(x.start)} · ${esc(x.t)}${print?'':` <button type="button" class="pgedl" data-act="goedit" data-to="${x.id}">Засах</button>`}</div><blockquote>${br(l)}</blockquote>`});
   }else if(tab==='santa'){
    h+='<h3 class="pgh">Өвлийн өвгөний үг</h3>';
    if(!o.santa)h+='<p class="pgm">«Өвлийн өвгөн ирнэ» сонгоогүй байна — жишээ болгон харуулав.</p>';
-   const k=santaKey(o);h+=`<blockquote>${esc(fill(SANTA[k]||SANTA.corp,o))}</blockquote>`;
-   if(k!=='kids'&&o.kids)h+=`<h4>Хүүхдүүдэд</h4><blockquote>${esc(SANTA.kids)}</blockquote>`;
-   h+='<h4>Бэлэг гардуулах дараалал</h4><ol class="pgol"><li>Хамгийн бага насныхнаас эхэлнэ.</li><li>Бэлэг бүрийн өмнө нэг шүлэг, дуу эсвэл ерөөл хүснэ.</li><li>Сүүлд нь хамт олон, гэр бүлийн хамтын бэлэг.</li><li>Өвлийн өвгөн гарахдаа: «Дараа жил дахиад ирнэ — гэхдээ шүдээ угааж байгаарай!»</li></ol>';
+   if(print)h+=paras(santaText(o)).map(p=>`<blockquote>${br(p)}</blockquote>`).join('')+'<h4>Бэлэг гардуулах дараалал</h4><ol class="pgol">'+giftList(o).map(t=>`<li>${esc(t)}</li>`).join('')+'</ol>';
+   else h+=`<label>Өвлийн өвгөний үг · засаж болно<textarea data-act="santa" maxlength="1500" rows="6">${esc(santaText(o))}</textarea></label><div class="pgbtns"><button type="button" class="link" data-act="santareset"${o.santaTx==null?' hidden':''}>↺ Анхны бичвэр</button></div>`+
+    `<h4>Бэлэг гардуулах дараалал</h4><label>Мөр бүрт нэг алхам<textarea data-act="gift" maxlength="1000" rows="5">${esc(giftList(o).join('\n'))}</textarea></label><div class="pgbtns"><button type="button" class="link" data-act="giftreset"${o.giftTx==null?' hidden':''}>↺ Анхны жагсаалт</button></div>`;
   }else if(tab==='games'){
-   h+='<h3 class="pgh">Сонгогдсон тоглоомууд</h3><div class="pggs">'+st.games.map(g=>gameCard(g,o)).join('')+'</div>';
-   const spare=GAMES.filter(g=>gameOk(g,o)&&!st.games.includes(g)).slice(0,6);
-   if(spare.length)h+='<h3 class="pgh">Нөөц тоглоом</h3><div class="pggs">'+spare.map(g=>gameCard(g,o)).join('')+'</div>';
+   if(!print)return gamesTab(st);
+   h+='<h3 class="pgh">Сонгогдсон тоглоомууд</h3><div class="pggs">'+st.games.map(g=>gameCard(g,o,st,true)).join('')+'</div>';
   }else if(tab==='prep'){
    h+='<h3 class="pgh">Бэлтгэлийн жагсаалт</h3><ul class="pgck">'+prepList(st).map(t=>print?`<li>☐ ${esc(t)}</li>`:`<li><label><input type="checkbox"> ${esc(t)}</label></li>`).join('')+'</ul>';
   }else if(tab==='bingo'){
@@ -5462,10 +5715,53 @@ const PG=(()=>{
   }
   return h;
  }
- let tab='plan',cur=null;
+ let tab='plan',cur=null,svT=0;
  const state=()=>cur||(cur=generate(P()));
- function render(){q('pg-out').innerHTML=section(tab,state(),false);for(const b of q('pgtabs').children)b.setAttribute('aria-selected',String(b.dataset.tab===tab))}
- function changed(){cur=null;save();render()}
+ const grow=t=>{t.style.height='auto';t.style.height=Math.min(640,t.scrollHeight+3)+'px'};
+ function render(){
+  const out=q('pg-out'),ae=document.activeElement;let fk=null;
+  if(ae&&out.contains(ae)){const li=ae.closest('[data-it]');fk={it:li&&li.dataset.it,act:ae.dataset.act,tn:ae.dataset.tn,ga:ae.dataset.ga,gid:ae.dataset.gid,fa:ae.dataset.fa,fv:ae.dataset.fv,id:ae.id}}
+  out.innerHTML=section(tab,state(),false);if(tab==='games')renderCat();
+  for(const b of q('pgtabs').children)b.setAttribute('aria-selected',String(b.dataset.tab===tab));
+  for(const t of out.querySelectorAll('textarea[data-act]'))grow(t);
+  if(fk)refocus(fk);
+ }
+ function refocus(k){
+  const out=q('pg-out');let el=null;
+  if(k.id)el=q(k.id);
+  else if(k.act){const sc=k.it?out.querySelector(`[data-it="${k.it}"]`):out;if(sc){el=sc.querySelector(`[data-act="${k.act}"]${k.tn?`[data-tn="${k.tn}"]`:''}`);if((!el||el.disabled)&&k.it)el=sc.querySelector('[data-act="open"]')}}
+  else if(k.ga)el=out.querySelector(`[data-ga="${k.ga}"]${k.gid?`[data-gid="${k.gid}"]`:''}`)||(k.gid&&out.querySelector(`.pgg[data-gid="${k.gid}"]`));
+  else if(k.fa)el=out.querySelector(`[data-fa="${k.fa}"]${k.fv?`[data-fv="${k.fv}"]`:''}`);
+  if(el&&el.focus)el.focus({preventScroll:true});
+ }
+ function changed(){cur=null;clearTimeout(svT);save();render()}
+ const saveSoon=()=>{cur=null;clearTimeout(svT);svT=setTimeout(save,300)};
+ const edited=o=>!!(o.plan||o.santaTx!=null||o.giftTx!=null);
+ function ensurePlan(){const o=P();if(!o.plan)o.plan=tplItems(o);return o.plan}
+ const newId=p=>p+Math.random().toString(36).slice(2,9);
+ function fitEnd(){
+  const o=P(),on=ensurePlan().filter(it=>it.on);if(!on.length)return;
+  const {s,e}=span(o),mi=on.findIndex(it=>it.k==='midnight'),lock=e>=1440&&mi>=0;
+  const put=(arr,len)=>{if(!arr.length)return true;const ds=fitDur(arr.map(it=>it.dur),len);arr.forEach((it,i)=>it.dur=ds[i]);return ds.reduce((a,b)=>a+b,0)<=len};
+  const ok=lock?[put(on.slice(0,mi),1440-s),put(on.slice(mi),Math.max(e,1455)-1440)].every(Boolean):put(on,e-s);
+  changed();toast(ok?'Хуваарийг дуусах цагт тааруулав':'Хугацаа хүрэлцэхгүй байна — зарим хэсгийг унтраагаарай');
+ }
+ function resetAll(){
+  const o=P();if(!edited(o)){toast('Хөтөлбөр анхны төлөвтөө байна');return}
+  ask('Бүгдийг анхны төлөвт оруулах уу?','Хэсгүүдийн дараалал, хугацаа, сонгосон тоглоом, засварласан хөтлөгчийн болон Өвлийн өвгөний үг анхны төлөвтөө орно. Таны нэмсэн тоглоомууд санд үлдэнэ.','Анхны төлөвт оруулах')
+   .then(y=>{if(!y)return;o.plan=null;o.santaTx=null;o.giftTx=null;openId=null;addOpen=false;changed();toast('Анхны төлөвт орлоо')});
+ }
+ /* ---- хуудсан доторх асуулт (confirm()-ийн оронд) ---- */
+ let askRes=null,askBack=null;
+ function ask(t,m,ok){return new Promise(res=>{if(askRes)askRes(false);askBack=document.activeElement;q('pgcf-t').textContent=t;q('pgcf-m').textContent=m;q('pgcf-ok').textContent=ok||'Тийм';q('pgcf').hidden=false;document.documentElement.classList.add('pgopen');askRes=res;q('pgcf-no').focus()})}
+ function askDone(v){if(q('pgcf').hidden)return;q('pgcf').hidden=true;document.documentElement.classList.remove('pgopen');const r=askRes;askRes=null;if(askBack&&askBack.isConnected)askBack.focus({preventScroll:true});r&&r(v)}
+ function addGame(id){
+  const o=P(),g=gById(id,o);if(!g)return;const pl=ensurePlan();
+  let at=-1;pl.forEach((it,i)=>{if(it.on&&it.k==='game')at=i});at=at>=0?at+1:Math.max(0,pl.length-1);
+  if(pl.length>=40){toast('Хэсгийн тоо хэт олон байна');return}
+  const it={id:newId('c'),k:'game',t:'Тоглоом',dur:clamp5(g.min,5,120),on:true,mc:null,tone:null,g:id,x:1};pl.splice(at,0,it);
+  changed();const x=state().all.find(s=>s.id===it.id);toast(`«${gN(g,o)}» хөтөлбөрт нэмэгдлээ${x&&x.start!=null?' · '+fmt(x.start):''}`);
+ }
  /* ---- асуулга ---- */
  function build(){
   q('pgty').innerHTML=TY.map(t=>`<button type="button" class="opt" data-pv="${t.id}"><b>${t.n}</b><span>${t.d}</span></button>`).join('');
@@ -5591,7 +5887,7 @@ const PG=(()=>{
  function closeP(){if(q('pgp').hidden)return;q('pgp').hidden=true;document.documentElement.classList.remove('pgopen');clearInterval(pTimer);gifKick();lastFocus&&lastFocus.focus&&lastFocus.focus()}
  function showP(){const L=pLines();if(!L.length)return;pi=Math.max(0,Math.min(L.length-1,pi));const c=L[pi],n=L[pi+1];pStart=Date.now();
   q('pgp-pos').textContent=`${pi+1} / ${L.length} · ${fmt(c.seg.start)} ${c.seg.t}`;
-  q('pgp-b').innerHTML=`<p>${esc(c.line)}</p>`+(n?`<p class="pgp-nx">Дараа нь: ${esc(n.seg.t)} (${fmt(n.seg.start)})</p>`:'');tickP()}
+  q('pgp-b').innerHTML=`<p>${br(c.line)}</p>`+(n?`<p class="pgp-nx">Дараа нь: ${esc(n.seg.t)} (${fmt(n.seg.start)})</p>`:'');tickP()}
  function tickP(){const L=pLines(),c=L[pi];if(!c)return;const left=c.seg.dur*60-Math.floor((Date.now()-pStart)/1000),a=Math.abs(left);
   const e=q('pgp-tm');e.textContent=(left<0?'+':'')+Math.floor(a/60)+':'+String(a%60).padStart(2,'0');e.classList.toggle('low',left<60)}
  /* ---- горим солих: урилга / хөтөлбөр ---- */
@@ -5602,20 +5898,99 @@ const PG=(()=>{
   document.querySelector('main.app').hidden=S.pm==='pg';q('pg').hidden=S.pm!=='pg';
   if(S.pm==='pg')show();else{sync();draw()}
  }
+ function itemOf(el){const li=el.closest('[data-it]');if(!li)return null;const pl=ensurePlan(),i=pl.findIndex(it=>it.id===li.dataset.it);return i<0?null:{pl,i,it:pl[i],li}}
+ function onClick(e){
+  const b=e.target.closest('[data-act],[data-ga],[data-fa]');if(!b||!q('pg-out').contains(b))return;
+  const o=P();
+  if(b.dataset.fa){const a=b.dataset.fa;if(a==='fit')flt.fit=!flt.fit;else{const v=b.dataset.fv,L=flt[a];flt[a]=L.includes(v)?L.filter(x=>x!==v):L.concat(v)}hl=null;renderCat();refocus({fa:a,fv:b.dataset.fv});return}
+  if(b.dataset.ga){
+   const a=b.dataset.ga,id=b.dataset.gid;
+   if(a==='add'){addGame(id);return}
+   if(a==='mydel'){const g=gById(id,o);ask('Тоглоомыг устгах уу?',`«${g?g.n:''}» таны тоглоомын жагсаалтаас хасагдана. Хөтөлбөрт байгаа бол тэр хэсэг автомат сонголт руу шилжинэ.`,'Устгах').then(y=>{if(!y)return;o.myGames=myG(o).filter(x=>x.id!==id);if(o.plan)o.plan.forEach(it=>{if(it.g===id){if(it.k==='game')it.g=null;else delete it.g}});changed()});return}
+   if(a==='clr'){flt={q:'',fit:false};AX.forEach(x=>flt[x]=[]);hl=null;const s=q('pg-gq');if(s)s.value='';renderCat();return}
+   if(a==='rnd'){const L=LIB.filter(g=>match(g,o));if(!L.length){toast('Шүүлтүүрт тохирох тоглоом алга');return}hl=L[Math.floor(Math.random()*L.length)].id;renderCat();const c=q('pg-gl').querySelector(`[data-gid="${hl}"]`);if(c){c.scrollIntoView({block:'center',behavior:RM.matches?'auto':'smooth'});c.focus({preventScroll:true})}return}
+   return;
+  }
+  const a=b.dataset.act;
+  if(a==='on'||a==='title'||a==='mc'||a==='game'||a==='santa'||a==='gift')return;
+  if(a==='open'){const id=b.closest('[data-it]').dataset.it;openId=openId===id?null:id;render();return}
+  if(a==='addopen'){addOpen=true;render();q('pg-at').focus();return}
+  if(a==='addclose'){addOpen=false;render();const x=q('pg-out').querySelector('[data-act="addopen"]');x&&x.focus();return}
+  if(a==='fit'){fitEnd();return}
+  if(a==='resetall'){resetAll();return}
+  if(a==='santareset'){o.santaTx=null;changed();return}
+  if(a==='giftreset'){o.giftTx=null;changed();return}
+  if(a==='goedit'){tab='plan';openId=b.dataset.to;render();const li=q('pg-out').querySelector(`[data-it="${openId}"]`);if(li){li.scrollIntoView({block:'center'});const t=li.querySelector('textarea');t&&t.focus({preventScroll:true})}return}
+  const r=itemOf(b);if(!r)return;const {pl,i,it}=r;
+  if(a==='up'&&i>0)[pl[i-1],pl[i]]=[pl[i],pl[i-1]];
+  else if(a==='down'&&i<pl.length-1)[pl[i+1],pl[i]]=[pl[i],pl[i+1]];
+  else if(a==='minus')it.dur=Math.max(5,it.dur-5);
+  else if(a==='plus')it.dur=Math.min(600,it.dur+5);
+  else if(a==='dice'){const st=state(),used=new Set(st.segs.filter(x=>x.game).map(x=>x.game.id)),c=LIB.filter(g=>gameOk(g,o)&&!used.has(g.id));
+   if(!c.length){toast('Тохирох өөр тоглоом алга');return}const g=c[Math.floor(Math.random()*c.length)];it.g=g.id;toast(`«${gN(g,o)}» сонгогдлоо`)}
+  else if(a==='tone'){const v=b.dataset.tn;if(toneOf(it,o)===v&&it.tone)return;
+   if(it.mc!=null){ask('Өнгө аясыг солих уу?','Таны засварласан бичвэр сонгосон өнгө аясын бэлэн бичвэрээр солигдоно.','Солих').then(y=>{if(y){it.mc=null;it.tone=v;changed()}});return}
+   it.tone=v}
+  else if(a==='reset'){it.mc=null;it.tone=null}
+  else if(a==='del'){pl.splice(i,1);if(openId===it.id)openId=null;changed();const x=q('pg-out').querySelector('[data-act="addopen"]');x&&x.focus();toast('Хэсэг устгагдлаа');return}
+  else return;
+  changed();
+ }
+ function onInput(e){
+  const el=e.target;
+  if(el.id==='pg-gq'){flt.q=el.value.slice(0,40);hl=null;renderCat();return}
+  const a=el.dataset.act;if(!a)return;const o=P();
+  if(a==='santa'||a==='gift'){o[a==='santa'?'santaTx':'giftTx']=el.value.slice(0,a==='santa'?1500:1000);grow(el);const rb=q('pg-out').querySelector(`[data-act="${a}reset"]`);if(rb)rb.hidden=false;saveSoon();return}
+  if(a!=='title'&&a!=='mc')return;
+  const r=itemOf(el);if(!r)return;
+  if(a==='title'){r.it.t=el.value.slice(0,80);const t=r.li.querySelector('.pgti');if(t)t.textContent=r.it.t;saveSoon();return}
+  r.it.mc=el.value.slice(0,1000);grow(el);const rb=r.li.querySelector('[data-act="reset"]');if(rb)rb.hidden=false;saveSoon();
+ }
+ function onChange(e){
+  const el=e.target,a=el.dataset.act;if(a!=='on'&&a!=='game')return;
+  const r=itemOf(el);if(!r)return;
+  if(a==='on')r.it.on=el.checked;
+  else{const v=el.value;if(v==='@auto')r.it.g=null;else if(v==='')delete r.it.g;else r.it.g=v}
+  changed();
+ }
+ function onSubmit(e){
+  const f=e.target;if(f.id!=='pg-addf'&&f.id!=='pg-myf')return;e.preventDefault();const o=P();
+  if(f.id==='pg-addf'){
+   const t=q('pg-at').value.trim().slice(0,80);if(!t){q('pg-at').setAttribute('aria-invalid','true');q('pg-at').focus();toast('Хэсгийн нэрийг бичнэ үү');return}
+   const pl=ensurePlan();if(pl.length>=40){toast('Хэсгийн тоо хэт олон байна');return}
+   const mc=q('pg-am').value.trim().slice(0,1000),it={id:newId('c'),k:'custom',t,dur:clamp5(q('pg-ad').value||15,5,600),on:true,mc:mc||null,tone:null,x:1};
+   pl.splice(Math.max(0,pl.length-1),0,it);addOpen=false;openId=it.id;changed();
+   const li=q('pg-out').querySelector(`[data-it="${it.id}"]`);if(li){li.scrollIntoView({block:'center'});li.querySelector('[data-act="open"]').focus({preventScroll:true})}
+   toast('Хэсэг нэмэгдлээ — ↑↓ сумаар байрыг нь өөрчилнө');return;
+  }
+  const n=q('pg-myn').value.trim().slice(0,60);if(!n){q('pg-myn').setAttribute('aria-invalid','true');q('pg-myn').focus();toast('Тоглоомын нэрийг бичнэ үү');return}
+  if(myG(o).length>=30){toast('30-аас олон тоглоом нэмэх боломжгүй');return}
+  o.myGames=myG(o).concat({id:newId('my'),n,rule:q('pg-myr').value.trim().slice(0,600),props:q('pg-myp').value.trim().slice(0,120)||'—',min:clamp5(q('pg-mym').value||10,5,120),my:1});
+  changed();toast(`«${n}» нэмэгдлээ — «Хөтөлбөрт нэмэх» дарж оруулна`);
+ }
  function wire(){
   build();
   document.addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if(b){setPm(b.dataset.pm);if(b.dataset.pm==='pg')q('pg').scrollIntoView({block:'start'})}});
-  q('pgty').addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(!b)return;const o=P(),D=DEF[b.dataset.pv];o.type=b.dataset.pv;
-   o.start=D.s;let e2=toMin(D.s)+D.d;if((o.type==='family'||o.type==='friends'))e2=Math.max(e2,1470);o.end=fmt(e2);o.kids=o.type==='school'||o.kids&&o.type!=='corp';o.santa=o.type!=='friends';if(o.type==='corp'&&!o.lead)o.lead='Захирал';form();changed()});
+  q('pgty').addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(!b)return;const o=P(),v=b.dataset.pv;
+   const go=()=>{const D=DEF[v];if(v!==o.type){o.plan=null;openId=null}o.type=v;o.start=D.s;let e2=toMin(D.s)+D.d;if(v==='family'||v==='friends')e2=Math.max(e2,1470);o.end=fmt(e2);
+    o.kids=v==='school'||o.kids&&v!=='corp';o.santa=v!=='friends';if(v==='corp'&&!o.lead)o.lead='Захирал';if(o.plan)o.plan.forEach(it=>{if(it.k==='santa')it.on=o.santa});form();changed()};
+   if(o.plan&&v!==o.type)ask('Үдэшлэгийн төрлийг солих уу?','Хөтөлбөрийн хэсгүүд шинэ төрлийн загвараар солигдож, хуваарьт хийсэн засвар арилна. Өвлийн өвгөний үг, таны нэмсэн тоглоомууд хэвээр үлдэнэ.','Солих').then(y=>y&&go());else go()});
   q('pgto').addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(!b)return;P().tone=b.dataset.pv;form();changed()});
-  q('pgfl').addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(!b)return;const o=P();o[b.dataset.pf]=!o[b.dataset.pf];form();changed()});
+  q('pgfl').addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(!b)return;const o=P(),f=b.dataset.pf;o[f]=!o[f];if(o.plan&&(f==='santa'||f==='lottery'))o.plan.forEach(it=>{if(it.k===f)it.on=o[f]});form();changed()});
   for(const k of ['org','n','start','end','host','lead','names'])q('pg-'+k).addEventListener('input',e=>{const o=P(),v=e.target.value;
    if(k==='n'){if(+v>=2)o.n=Math.min(2000,Math.round(+v))}else if(k==='start'||k==='end'){const t=hhmm(v);if(!t)return;o[k]=t}else o[k]=v.slice(0,k==='names'?3000:80);
+   if(k==='lead'&&o.plan)o.plan.forEach(it=>{if(it.k==='lead')it.on=!!o.lead.trim()});
    if(k==='names'){drawn=[];save();return}changed()});
   q('pgtabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;render()});
   q('pgtabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=TABS.findIndex(t=>t.id===tab),n=TABS[(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length];tab=n.id;render();q('pgtabs').querySelector(`[data-tab="${tab}"]`).focus();e.preventDefault()});
-  q('pg-mix').addEventListener('click',()=>{P().seed=1+Math.floor(Math.random()*99999);changed();toast('Өөр тоглоомууд сонгогдлоо')});
-  q('pg-sync').addEventListener('click',()=>{const s=P().seed;S.pg=fromInv();S.pg.seed=s;drawn=[];form();changed();toast('Урилгын мэдээллээс бөглөлөө')});
+  const out=q('pg-out');out.addEventListener('click',onClick);out.addEventListener('input',onInput);out.addEventListener('change',onChange);out.addEventListener('submit',onSubmit);
+  q('pg-mix').addEventListener('click',()=>{P().seed=1+Math.floor(Math.random()*99999);cur=null;const any=state().all.some(x=>x.auto);changed();toast(any?'Автомат сонголттой тоглоомууд солигдлоо':'Бүх тоглоомыг та өөрөө сонгосон байна')});
+  q('pg-reset').addEventListener('click',resetAll);
+  q('pg-sync').addEventListener('click',()=>{const old=P(),nw=fromInv();nw.seed=old.seed;nw.myGames=old.myGames;nw.santaTx=old.santaTx;nw.giftTx=old.giftTx;
+   const go=keep=>{if(keep)nw.plan=old.plan;else openId=null;S.pg=nw;drawn=[];form();changed();toast('Урилгын мэдээллээс бөглөлөө')};
+   if(old.plan&&nw.type!==old.type)ask('Урилгын мэдээллээс дахин бөглөх үү?','Урилгын төрөл өөр тул хуваарь шинэ загвараар солигдож, хуваарьт хийсэн засвар арилна.','Бөглөх').then(y=>y&&go(false));else go(true)});
+  q('pgcf-ok').addEventListener('click',()=>askDone(true));q('pgcf-no').addEventListener('click',()=>askDone(false));
+  q('pgcf').addEventListener('click',e=>{if(e.target===q('pgcf'))askDone(false)});
   q('pg-print').addEventListener('click',doPrint);
   q('pg-gif').addEventListener('click',e=>mmDownload('buttons',e.currentTarget));
   for(const k of ['start','end'])q('pg-'+k).addEventListener('change',e=>{const t=hhmm(e.target.value);if(t){e.target.value=t;e.target.removeAttribute('aria-invalid')}else{e.target.setAttribute('aria-invalid','true');toast('Цагийг 24 цагаар бичнэ үү, жишээ нь 19:30')}});
@@ -5626,11 +6001,12 @@ const PG=(()=>{
   q('pg-prompt').addEventListener('click',openP);q('pgp-x').addEventListener('click',closeP);
   q('pgp-next').addEventListener('click',()=>{pi++;showP()});q('pgp-prev').addEventListener('click',()=>{pi--;showP()});q('pgp-b').addEventListener('click',()=>{pi++;showP()});
   document.addEventListener('keydown',e=>{
+   if(!q('pgcf').hidden){if(e.key==='Escape'){askDone(false);e.preventDefault()}else if(e.key==='Tab'){const a=q('pgcf-no'),b=q('pgcf-ok');e.preventDefault();(document.activeElement===a?b:a).focus()}return}
    if(!q('pgp').hidden){if(e.key==='Escape')closeP();else if(e.key==='ArrowRight'||e.key===' '){pi++;showP();e.preventDefault()}else if(e.key==='ArrowLeft'){pi--;showP();e.preventDefault()}return}
    if(!q('pgs').hidden&&e.key==='Escape')closeScreen();
   });
   addEventListener('resize',()=>{if(!q('pgs').hidden)sizeFx()});
-  window.__pg={generate,state:()=>state(),P,setPm,printHtml,openScreen,closeScreen,openP,closeP,setMode,TY};
+  window.__pg={generate,state:()=>state(),P,setPm,printHtml,openScreen,closeScreen,openP,closeP,setMode,TY,LIB,FAC,ensurePlan,fitEnd,tplItems,mcLine,gameOk,ask,askDone,render,get flt(){return flt}};
  }
  return {wire,setPm,valid,show};
 })();
