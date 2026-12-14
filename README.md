@@ -87,7 +87,11 @@ https://claude.ai/artifact/…#u0000…  →  https://<таны-нэр>.github.i
 | `zochin-irne`, `zochin-irehgui` | Зочин «Ирнэ» / «Ирэхгүй» дарсан |
 | `hotolbor-neeh`, `hotolbor-delgets`, `hotolbor-sufler`, `hotolbor-hevleh`, `hotolbor-gif` | «Хөтөлбөр» хэсэг: нээсэн, үдэшлэгийн дэлгэц, суфлер, хэвлэсэн, GIF татсан |
 | `togloom-nemeh` | Тоглоомын сангаас хөтөлбөрт тоглоом нэмсэн |
-| `/ar`, `ar-qr`, `ar-kamer`, `ar-kamergui` | AR хуудас нээсэн, QR-ийн AR горим дарсан, AR-д камер асаасан / камергүй үзсэн |
+| `/ar`, `ar-qr`, `ar-kamer`, `ar-kamergui` | AR хуудас нээсэн, QR-ийн AR горимыг асаасан (унтраахыг тоолохгүй), AR-д камер асаасан / камергүй үзсэн |
+| `/ar-urilga` | Зочин урилгын холбоосоор (#u…) AR хуудас нээсэн (hash-ийн агуулга илгээгдэхгүй) |
+| `ar-marker-tatah`, `ar-dahin` | AR маркер татсан, AR дахин тоглуулсан |
+| `ar-kamer-aldaa/NotAllowedError`, `/NoApi`, `/busad` | AR: камер нээгдсэнгүй (зөвшөөрөл өгөөгүй / хөтөч дэмжихгүй / бусад) |
+| `tatah-qr-ar` | AR горим асаалттай QR татсан (`tatah-qr`-ээс гадна тусад нь) |
 | `hamtran-holboos`, `hamtran-holboos-huulah`, `hamtran-kod-huulah`, `hamtran-shine-kod`, `hamtran-neesen` | Хамтран зохион байгуулах: холбоос үүсгэсэн, холбоос / нууц код хуулсан, шинэ код үүсгэсэн, ирсэн хөтөлбөрийг нээсэн |
 | `holboos-huulah`, `tekst-huulah` | Холбоос, мессеж хуулсан |
 | `zagvar-…` | Татсан урилгын загвар (жишээ нь `zagvar-trans-truck`) |
