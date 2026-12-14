@@ -181,6 +181,8 @@ html.viewing .vw{display:block}html.viewing body>header,html.viewing main,html.v
 .pgbg td{border:1.5px solid var(--line);height:74px;padding:4px;text-align:center;font-size:12px;line-height:1.25;overflow-wrap:anywhere}
 .pgbg td.fr{background:var(--sel);color:var(--on);font-weight:800}
 html.pgopen{overflow:hidden}
+.pgmm{display:flex;gap:14px;align-items:center}.pgmm canvas{width:120px;height:120px;flex:none;border-radius:14px;border:1px solid var(--line)}.pgmm .hint{margin:0 0 10px;font-size:14px}
+input[aria-invalid=true]{border-color:#d1123f;box-shadow:0 0 0 1.5px #d1123f}
 .pgov{position:fixed;inset:0;z-index:40;color:#fff;display:flex;flex-direction:column}
 .pgs{background:radial-gradient(120% 90% at 50% 20%,var(--p1,#5a0a1c),var(--p2,#3a0410) 60%,var(--p3,#170107))}
 #pgfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -295,7 +297,7 @@ html.pgopen{overflow:hidden}
       <p class="hint">Жишээ мэдээлэл бөглөсөн байгаа — өөрийнхөөрөө солиорой. Хоосон үлдээсэн мөр урилга дээр гарахгүй.</p>
       <div class="row">
         <label>Огноо<input type="date" id="date"></label>
-        <label>Эхлэх цаг<input type="time" id="time"></label>
+        <label>Эхлэх цаг<input id="time" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="19:00" title="24 цагаар, жишээ нь 19:00"></label>
       </div>
       <label>Газар<input id="place" autocomplete="off"></label>
       <label>Хаяг, нэмэлт тайлбар<input id="addr" autocomplete="off"></label>
@@ -417,8 +419,8 @@ html.pgopen{overflow:hidden}
     <div class="grid" id="pgty"></div>
     <label style="margin-top:16px">Байгууллага, гэр бүлийн нэр<input id="pg-org" autocomplete="off" maxlength="80"></label>
     <div class="row">
-      <label>Эхлэх цаг<input id="pg-start" type="time"></label>
-      <label>Дуусах цаг<input id="pg-end" type="time"></label>
+      <label>Эхлэх цаг<input id="pg-start" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="18:30" title="24 цагаар, жишээ нь 18:30"></label>
+      <label>Дуусах цаг<input id="pg-end" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="23:00" title="24 цагаар, жишээ нь 23:00"></label>
       <label>Хүний тоо<input id="pg-n" type="number" min="2" max="2000" inputmode="numeric"></label>
     </div>
     <h3>Өнгө аяс</h3>
@@ -434,6 +436,15 @@ html.pgopen{overflow:hidden}
       <button type="button" class="btn" id="pg-mix">Өөр тоглоомууд</button>
       <button type="button" class="link" id="pg-sync">Урилгын мэдээллээс дахин бөглөх</button>
     </div>
+    <h3>Зочдоо уриалах GIF</h3>
+    <div class="pgmm">
+      <canvas id="pgmmc" width="240" height="240" role="img" aria-label="«Ирнэ / Ирэхгүй» хөдөлгөөнт зураг: «Ирэхгүй» товч зугтаж, «Ирнэ» дарагдана"></canvas>
+      <div>
+        <p class="hint">Хариугаа өгөөгүй зочдод чатаар илгээгээрэй: «Ирэхгүй» товч зугтаад, эцэст нь «Ирнэ» дарагдана.</p>
+        <button type="button" class="btn" id="pg-gif">GIF татах</button>
+      </div>
+    </div>
+    <p class="ctc" data-ctc hidden>Үдэшлэгээ өөрийн хэлбэрээр зохион байгуулахад тусламж, загвар хэрэгтэй бол холбогдоорой: <a data-ctm href="#"></a></p>
   </section>
   <section class="panel" aria-label="Бэлэн хөтөлбөр">
     <div class="pgact">
@@ -595,6 +606,8 @@ const fresh=()=>{const y=new Date().getFullYear();return{ev:'friends',st:'fire',
 const msgFor=s=>byId(EV,s.ev).m[s.tone].split('{year}').join(yearOf(s.date));
 const msgOf=()=>msgFor(S);
 const guests=()=>S.guests.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,80);
+/* 24 цагийн ЦЦ:ММ — «1930», «19.30», «19» гэж бичсэнийг ч ойлгоно */
+const hhmm=v=>{const t=String(v||'').trim().replace(/[.,;\s\-]/,':'),m=/^(\d{1,2}):(\d{2})$/.exec(t)||/^(\d{1,2})(\d{2})$/.exec(t)||/^(\d{1,2})$/.exec(t);if(!m)return '';const h=+m[1],n=m[2]==null?0:+m[2];return h>23||n>59?'':String(h).padStart(2,'0')+':'+String(n).padStart(2,'0')};
 const curGuest=()=>S.gi>=0?guests()[S.gi]:undefined;
 const toLine=(s,g)=>{const n=String(g??s.name??'').trim();if(!n)return '';return s.pre?`${s.pre} ${n} ${s.pre==='Хайрт'?'минь':'танаа'}`:`${n} танаа`};
 
@@ -4691,11 +4704,11 @@ if(QRL&&qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs['UTF-8'])qrcode.str
 const p2=n=>String(n).padStart(2,'0');
 const icsEsc=s=>s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
 const locOf=()=>[S.place,S.addr].filter(x=>x.trim()).join(', ');
-const whenOf=()=>{const d=pd(S.date);return [d?md(d)+', '+WD[d.getDay()]+' гараг':'',S.time?S.time+' цагаас':''].filter(Boolean).join(', ')};
+const whenOf=()=>{const d=pd(S.date);return [d?md(d)+', '+WD[d.getDay()]+' гараг':'',hhmm(S.time)?hhmm(S.time)+' цагаас':''].filter(Boolean).join(', ')};
 const smsMsg=g=>`Сайн байна уу! Урилгыг тань хүлээн авлаа. ${g?g+' ирнэ ээ.':'Би ирнэ ээ.'}`;
 function vevent(){
  const d=pd(S.date);if(!d)return '';
- const ds=x=>`${x.getFullYear()}${p2(x.getMonth()+1)}${p2(x.getDate())}`,L=['BEGIN:VEVENT','SUMMARY:'+icsEsc(`${S.title} ${yearOf(S.date)}`.trim())],tm=/^(\d{1,2}):(\d{2})/.exec(S.time||'');
+ const ds=x=>`${x.getFullYear()}${p2(x.getMonth()+1)}${p2(x.getDate())}`,L=['BEGIN:VEVENT','SUMMARY:'+icsEsc(`${S.title} ${yearOf(S.date)}`.trim())],tm=/^(\d{1,2}):(\d{2})/.exec(hhmm(S.time));
  if(tm){const a=new Date(d.getFullYear(),d.getMonth(),d.getDate(),+tm[1],+tm[2]),b=new Date(a.getTime()+4*36e5),f=x=>`${ds(x)}T${p2(x.getHours())}${p2(x.getMinutes())}00`;L.push('DTSTART:'+f(a),'DTEND:'+f(b))}
  else{const b=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);L.push('DTSTART;VALUE=DATE:'+ds(d),'DTEND;VALUE=DATE:'+ds(b))}
  if(locOf())L.push('LOCATION:'+icsEsc(locOf()));
@@ -4717,8 +4730,8 @@ function qrData(g){
 }
 function qrHuman(g){
  if(S.qr==='view'){const q=qc.q;return `Уншуулахад дугтуй нээгдэж, урилга 3D-ээр гарч ирээд хөгжим эгшиглэнэ. Ар талд нь огноо, газар, хөтөлбөр бичигдсэн.\nХөгжим: ${byId(MUS,S.mus).n}${safeUrl(S.voice)?' · дуут мэндчилгээтэй':''}${q&&q.n>69?'\nQR нягт байгаа тул урилга дээрээ томоор байрлуулаарай эсвэл мэндчилгээгээ товчлоорой.':''}`}
- if(S.qr==='cal'){const tm=/^(\d{1,2}):(\d{2})/.exec(S.time||'');const end=tm?p2((+tm[1]+4)%24)+':'+tm[2]:'';const d=pd(S.date);
-  return ['Утасны календарт нэмэгдэнэ:',`${S.title} ${yearOf(S.date)}`.trim(),[d?md(d):'',tm?`${S.time}–${end}`:''].filter(Boolean).join(', '),locOf()].filter(Boolean).join('\n')}
+ if(S.qr==='cal'){const tm=/^(\d{1,2}):(\d{2})/.exec(hhmm(S.time));const end=tm?p2((+tm[1]+4)%24)+':'+tm[2]:'';const d=pd(S.date);
+  return ['Утасны календарт нэмэгдэнэ:',`${S.title} ${yearOf(S.date)}`.trim(),[d?md(d):'',tm?`${hhmm(S.time)}–${end}`:''].filter(Boolean).join(', '),locOf()].filter(Boolean).join('\n')}
  if(S.qr==='sms')return `Уншуулахад мессеж бэлэн болно:\nДугаар: ${S.phone}\n${smsMsg(g)}`;
  return 'Уншуулахад гарах зүйл:\n'+qrData(g);
 }
@@ -5286,7 +5299,7 @@ const PG=(()=>{
 
  /* ---- тоглоомын сан: mode phone|screen|none, aud: хэнд, min: минут ---- */
  const GAMES=[
-  {id:'quiz',n:'Шинэ жилийн квиз',mode:['screen','phone'],aud:['corp','friends','family','school'],min:25,kids:1,elders:1,props:'Дэлгэц, асуултын жагсаалт, баг бүрт цаас үзэг',rule:'4–6 баг. Дэлгэц дээр асуулт гарна, багууд хариултаа цаасан дээр бичнэ (утастай бол утсаар). Асуулт: «{prev} онд юу болсон бэ», «Монголын шинэ жилийн заншил», «Манай хамт олны түүх».'},
+  {id:'quiz',n:'Шинэ жилийн күйз',mode:['screen','phone'],aud:['corp','friends','family','school'],min:25,kids:1,elders:1,props:'Дэлгэц, асуултын жагсаалт, баг бүрт цаас үзэг',rule:'4–6 баг. Дэлгэц дээр асуулт гарна, багууд хариултаа цаасан дээр бичнэ (утастай бол утсаар). Асуулт: «{prev} онд юу болсон бэ», «Монголын шинэ жилийн заншил», «Манай хамт олны түүх».'},
   {id:'bingo',n:'Хамт олны бинго',mode:['none'],aud:['corp','friends'],min:20,kids:0,elders:1,props:'Хэвлэсэн бинго карт, үзэг',rule:'Нүд бүрт тохирох хүнийг олж гарын үсэг зуруулна. Эхэлж мөр бөглөсөн нь «Бинго!» гэж хашгирна. Танилцуулахад хамгийн сайн.'},
   {id:'awards',n:'Оны шагнал',mode:['screen','none'],aud:['corp','friends'],min:15,kids:0,elders:1,props:'Номинацын жагсаалт, жижиг шагнал, өргөмжлөл',rule:'Хөгжилтэй номинацад урьдчилан санал авна: «Хамгийн их кофе уусан», «“Нэг минут” гэж хамгийн олон хэлсэн», «Оны эерэг хүн».'},
   {id:'yeruul',n:'Ерөөлийн уралдаан',mode:['none'],aud:['corp','family','friends','school'],min:10,kids:1,elders:1,props:'Микрофон',rule:'Сайн дураараа 4–6 хүн шинэ оны ерөөл хэлнэ. Алга ташилтаар ялагчийг шалгаруулна. Монгол уламжлал.'},
@@ -5356,7 +5369,7 @@ const PG=(()=>{
 
  /* ---- төлөв: S.pg-д хадгалагдана ---- */
  function fromInv(){
-  const type=EVT[S.ev]||'friends',D=DEF[type],s0=toMin(S.time)??toMin(D.s);let e=s0+D.d;
+  const type=EVT[S.ev]||'friends',D=DEF[type],s0=toMin(hhmm(S.time))??toMin(D.s);let e=s0+D.d;
   if((type==='family'||type==='friends')&&s0>=12*60)e=Math.max(e,1440+30);
   return {type,org:S.host.trim()||'Манай хамт олон',n:Math.max(D.n,guests().length),start:fmt(s0),end:fmt(e),tone:S.tone==='formal'?'formal':'fun',
    host:'Хөтлөгч',lead:type==='corp'?'Захирал':'',santa:type!=='friends',kids:S.ev==='kids',elders:false,phones:false,screen:true,lottery:true,names:guests().join('\n'),seed:1+Math.floor(Math.random()*9999)};
@@ -5368,7 +5381,7 @@ const PG=(()=>{
   o.type=TY.some(t=>t.id===p.type)?p.type:o.type;o.tone=TN.some(t=>t.id===p.tone)?p.tone:o.tone;
   for(const k of ['org','host','lead'])if(typeof p[k]==='string')o[k]=str(p[k],80);
   if(typeof p.names==='string')o.names=str(p.names,3000);
-  for(const k of ['start','end'])if(toMin(p[k])!=null)o[k]=p[k];
+  for(const k of ['start','end'])if(hhmm(p[k]))o[k]=hhmm(p[k]);
   if(Number.isFinite(+p.n)&&+p.n>=2)o.n=Math.min(2000,Math.round(+p.n));
   for(const f of FL)if(typeof p[f.id]==='boolean')o[f.id]=p[f.id];
   if(Number.isFinite(p.seed))o.seed=p.seed;
@@ -5468,7 +5481,12 @@ const PG=(()=>{
   for(const k of ['org','n','start','end','host','lead','names']){const el=q('pg-'+k);if(el!==document.activeElement&&el.value!==String(o[k]))el.value=String(o[k])}
   q('pg-leadl').hidden=o.type!=='corp';
  }
- function show(){if(!S.pg){S.pg=fromInv();save()}cur=null;form();render()}
+ function show(){if(!S.pg){S.pg=fromInv();save()}cur=null;form();render();gifKick()}
+ /* «Ирнэ / Ирэхгүй» GIF-ийн жижиг хөдөлгөөнт харагдац */
+ let gRaf=0,gLast=0;const gT0=performance.now();
+ function gifDraw(){const cv=q('pgmmc');if(!cv)return;const m=MM.by.buttons,c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);MM.draw(c,240,RM.matches?m.tu:((performance.now()-gT0)/3000)%1,'buttons',mmT('buttons'))}
+ function gifLoop(now){gRaf=0;if(S.pm!=='pg'||VW.on||!q('pgs').hidden||!q('pgp').hidden||document.hidden)return;if(RM.matches||now-gLast>=62){gLast=now;gifDraw()}if(!RM.matches)gRaf=requestAnimationFrame(gifLoop)}
+ function gifKick(){if(!gRaf)gRaf=requestAnimationFrame(gifLoop)}
  /* ---- хэвлэх: хүрээнд (claude.ai) байвал хэвлэх HTML файл татна ---- */
  function printHtml(){
   const st=state(),o=st.o,ttl=`${o.org} — шинэ жилийн хөтөлбөр ${yr()}`;
@@ -5496,7 +5514,7 @@ const PG=(()=>{
   sizeFx();cancelAnimationFrame(raf);loop();setMode('now');q('pgs-x').focus();
   try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>0)}catch(e){}
  }
- function closeScreen(){if(q('pgs').hidden)return;q('pgs').hidden=true;document.documentElement.classList.remove('pgopen');cancelAnimationFrame(raf);raf=0;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}lastFocus&&lastFocus.focus&&lastFocus.focus()}
+ function closeScreen(){if(q('pgs').hidden)return;q('pgs').hidden=true;document.documentElement.classList.remove('pgopen');cancelAnimationFrame(raf);raf=0;gifKick();try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}lastFocus&&lastFocus.focus&&lastFocus.focus()}
  function setMode(m){
   scm=m;const el=q('pgs-m');el._h=null;
   for(const b of document.querySelectorAll('#pgs [data-scm]'))b.setAttribute('aria-pressed',String(b.dataset.scm===m));
@@ -5522,13 +5540,29 @@ const PG=(()=>{
   if(wSpin<.002){wSpin=0;const N=drawWheel(),a=((-wAng)%TAU+TAU)%TAU,w=N[Math.floor(a/TAU*N.length)%N.length];q('pgwin').textContent='🎉 '+w;if(w!=='Бүгд таарсан!')drawn.push(w);burst(100);return}
   drawWheel();
  }
- function sizeFx(){const cv=q('pgfx'),d=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*d;cv.height=innerHeight*d}
+ function sizeFx(){const cv=q('pgfx'),d=Math.min(2,devicePixelRatio||1),w=Math.max(1,innerWidth),h=Math.max(1,innerHeight);cv.width=Math.round(w*d);cv.height=Math.round(h*d);
+  if(w>=h){LH=1080;LW=Math.round(1080*w/h)}else{LW=1080;LH=Math.round(1080*h/w)}bgKey=''}
+ /* урилгын дэвсгэр (Салют, Монгол хээ, гацуурт ой…) дэлгэцийн харьцаагаар зурагдаж, бичиг уншигдахаар бараан бүрхүүлтэй */
+ let bgc=null,bgKey='',LW=1920,LH=1080;
+ function scBg(){
+  const Pl=byId(PAL,S.pal),k=[S.st,S.pal,S.seed,LW,LH].join();if(bgc&&k===bgKey)return bgc;bgKey=k;
+  bgc=bgc||document.createElement('canvas');bgc.width=LW;bgc.height=LH;const c=bgc.getContext('2d');c.setTransform(1,0,0,1,0,0);
+  c.fillStyle=Pl.bg;c.fillRect(0,0,LW,LH);try{(DRAW[S.st]||DRAW.fire)(c,LW,LH,Pl,rng((S.seed+1)*7919+LH))}catch(e){}
+  c.fillStyle=rgba(Pl.nt,lum(Pl.bg)>150?.66:.4);c.fillRect(0,0,LW,LH);
+  const g=c.createRadialGradient(LW/2,LH/2,0,LW/2,LH/2,Math.max(LW,LH)*.6);g.addColorStop(0,'rgba(0,0,0,.34)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,LW,LH);
+  return bgc;
+ }
  function burst(n){const cv=q('pgfx'),W=cv.width,H=cv.height,d=W/innerWidth,cols=['#ffd166','#4fd1c5','#e05a6b','#ffffff','#9ad0ff'];
   for(let i=0;i<n;i++){const a=Math.random()*TAU,s=(4+Math.random()*10)*d;parts.push({x:W/2,y:H*.45,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6*d,c:cols[i%cols.length],l:1,r:Math.random()*6})}}
  function loop(){
   raf=requestAnimationFrame(loop);if(simOn)simOff+=.5;
-  const cv=q('pgfx'),c=cv.getContext('2d'),W=cv.width,H=cv.height,d=W/innerWidth,t=performance.now()/1000,rm=RM.matches;c.clearRect(0,0,W,H);
-  if(!rm){c.fillStyle='rgba(255,255,255,0.7)';for(let i=0;i<70;i++){const x=(i*137.5%100)/100*W+Math.sin(t+i)*10,y=((i*61.8%100)/100*H+t*30*d*(1+i%3))%H;c.beginPath();c.arc(x,y,(1+i%3)*d,0,TAU);c.fill()}}
+  const cv=q('pgfx'),c=cv.getContext('2d'),W=cv.width,H=cv.height,d=W/innerWidth,rm=RM.matches,u=(performance.now()/1000/LOOP)%1,Pl=byId(PAL,S.pal);
+  c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.drawImage(scBg(),0,0,W,H);
+  const fx=S.fx.filter(f=>FX[f]);if(!fx.length)fx.push('snow');if(scm==='count'&&!fx.includes('fw'))fx.push('fw');
+  const m0=meta;meta={b:{x:LW*.14,y:LH*.12,w:LW*.72,h:LH*.76},rects:[]};
+  c.setTransform(W/LW,0,0,H/LH,0,0);
+  for(const f of fx){c.save();try{FX[f](c,LW,LH,Pl,rm?(SU[f]??.25):u,meta.b)}catch(e){}c.restore()}
+  meta=m0;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;
   parts=parts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.25*d;p.l-=.012;c.globalAlpha=Math.max(0,p.l);c.fillStyle=p.c;c.save();c.translate(p.x,p.y);c.rotate(p.r+=.2);c.fillRect(-5*d,-2.5*d,10*d,5*d);c.restore();return p.l>0});c.globalAlpha=1;
   const m=nowM(),el=q('pgs-m'),st=state();
   if(scm==='now'){
@@ -5554,7 +5588,7 @@ const PG=(()=>{
  let pi=0,pStart=0,pTimer=0;
  const pLines=()=>{const st=state();return st.segs.map(x=>({seg:x,line:mcLine(x,st.o)})).filter(x=>x.line)};
  function openP(){lastFocus=document.activeElement;pi=0;q('pgp').hidden=false;document.documentElement.classList.add('pgopen');showP();clearInterval(pTimer);pTimer=setInterval(tickP,1000);q('pgp-next').focus()}
- function closeP(){if(q('pgp').hidden)return;q('pgp').hidden=true;document.documentElement.classList.remove('pgopen');clearInterval(pTimer);lastFocus&&lastFocus.focus&&lastFocus.focus()}
+ function closeP(){if(q('pgp').hidden)return;q('pgp').hidden=true;document.documentElement.classList.remove('pgopen');clearInterval(pTimer);gifKick();lastFocus&&lastFocus.focus&&lastFocus.focus()}
  function showP(){const L=pLines();if(!L.length)return;pi=Math.max(0,Math.min(L.length-1,pi));const c=L[pi],n=L[pi+1];pStart=Date.now();
   q('pgp-pos').textContent=`${pi+1} / ${L.length} · ${fmt(c.seg.start)} ${c.seg.t}`;
   q('pgp-b').innerHTML=`<p>${esc(c.line)}</p>`+(n?`<p class="pgp-nx">Дараа нь: ${esc(n.seg.t)} (${fmt(n.seg.start)})</p>`:'');tickP()}
@@ -5576,13 +5610,16 @@ const PG=(()=>{
   q('pgto').addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(!b)return;P().tone=b.dataset.pv;form();changed()});
   q('pgfl').addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(!b)return;const o=P();o[b.dataset.pf]=!o[b.dataset.pf];form();changed()});
   for(const k of ['org','n','start','end','host','lead','names'])q('pg-'+k).addEventListener('input',e=>{const o=P(),v=e.target.value;
-   if(k==='n'){if(+v>=2)o.n=Math.min(2000,Math.round(+v))}else if(k==='start'||k==='end'){if(toMin(v)!=null)o[k]=v}else o[k]=v.slice(0,k==='names'?3000:80);
+   if(k==='n'){if(+v>=2)o.n=Math.min(2000,Math.round(+v))}else if(k==='start'||k==='end'){const t=hhmm(v);if(!t)return;o[k]=t}else o[k]=v.slice(0,k==='names'?3000:80);
    if(k==='names'){drawn=[];save();return}changed()});
   q('pgtabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;render()});
   q('pgtabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=TABS.findIndex(t=>t.id===tab),n=TABS[(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length];tab=n.id;render();q('pgtabs').querySelector(`[data-tab="${tab}"]`).focus();e.preventDefault()});
   q('pg-mix').addEventListener('click',()=>{P().seed=1+Math.floor(Math.random()*99999);changed();toast('Өөр тоглоомууд сонгогдлоо')});
   q('pg-sync').addEventListener('click',()=>{const s=P().seed;S.pg=fromInv();S.pg.seed=s;drawn=[];form();changed();toast('Урилгын мэдээллээс бөглөлөө')});
   q('pg-print').addEventListener('click',doPrint);
+  q('pg-gif').addEventListener('click',e=>mmDownload('buttons',e.currentTarget));
+  for(const k of ['start','end'])q('pg-'+k).addEventListener('change',e=>{const t=hhmm(e.target.value);if(t){e.target.value=t;e.target.removeAttribute('aria-invalid')}else{e.target.setAttribute('aria-invalid','true');toast('Цагийг 24 цагаар бичнэ үү, жишээ нь 19:30')}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S&&S.pm==='pg')gifKick()});
   q('pg-screen').addEventListener('click',openScreen);q('pgs-x').addEventListener('click',closeScreen);
   for(const b of document.querySelectorAll('#pgs [data-scm]'))b.addEventListener('click',()=>setMode(b.dataset.scm));
   q('pgs-sim').addEventListener('click',e=>{simOn=!simOn;e.currentTarget.textContent=simOn?'Туршилт ⏸':'Туршилт ⏩'});
@@ -5828,7 +5865,7 @@ function pack(g){
  u(1);u(ix(EV,S.ev));u(ix(STYN,S.st));u(ix(FMN,S.fm));u(ix(PAL,S.pal));u(ix(FONTS,S.font));u(ix(TONES,S.tone));
  u(Math.max(0,PRE.indexOf(S.pre)));u(Math.max(0,DRESS.indexOf(S.dress)));u(ix(MUS,S.mus));
  u(FXN.reduce((a,f,i)=>a|(S.fx.includes(f.id)?1<<i:0),0));u(S.seed);
- const tm=/^(\d{1,2}):(\d{2})/.exec(S.time||'');u(tm?(+tm[1])*60+(+tm[2])+1:0);
+ const tm=/^(\d{1,2}):(\d{2})/.exec(hhmm(S.time));u(tm?(+tm[1])*60+(+tm[2])+1:0);
  u(dEnc(S.date));u(dEnc(S.rsvp));
  u((S.tEd?1:0)|(S.mEd?2:0));if(S.tEd)s(S.title);if(S.mEd)s(S.msg);
  s(g??S.name);for(const k of TXT)s(String(S[k]||'').trim());
@@ -6331,6 +6368,7 @@ for(const id of ['qcopy','lcopy'])$(id).addEventListener('click',copyLink);
 $('qview').addEventListener('click',preview);
 mmWire();
 PG.wire();
+$('time').addEventListener('change',e=>{const t=hhmm(e.target.value);if(t){e.target.removeAttribute('aria-invalid');if(t!==S.time){S.time=t;save();sync();draw()}e.target.value=t}else if(e.target.value.trim()){e.target.setAttribute('aria-invalid','true');toast('Цагийг 24 цагаар бичнэ үү, жишээ нь 19:30')}else e.target.removeAttribute('aria-invalid')});
 $('copy').addEventListener('click',()=>{
  const t=plain(curGuest()),fb=()=>overlay('Мессежийн текст','Доорх текстийг сонгоод хуулна уу.',null,t);
  try{navigator.clipboard.writeText(t).then(()=>toast('Текст хуулагдлаа'),fb)}catch(e){fb()}
@@ -6368,7 +6406,7 @@ function start(d){
  if(!PRE.includes(S.pre))S.pre='Хүндэт';
  if(!DRESS.includes(S.dress))S.dress='';
  for(const k of FIELDS)if(typeof S[k]!=='string')S[k]='';
- S.pm=S.pm==='pg'?'pg':'inv';S.pg=PG.valid(S.pg);
+ S.pm=S.pm==='pg'?'pg':'inv';S.pg=PG.valid(S.pg);S.time=hhmm(S.time)||S.time;
  S.fx=(Array.isArray(S.fx)?S.fx:['snow']).filter(f=>FXN.some(x=>x.id===f));
  S.stk=(Array.isArray(S.stk)?S.stk:[]).filter(i=>i&&(i.k==='qr'||STK.some(s=>s.id===i.k))&&[i.x,i.y,i.z].every(Number.isFinite)).map(i=>({k:i.k,x:i.x,y:i.y,z:i.z,r:+i.r||0}));
  if(!S.msg&&!S.mEd)S.msg=msgOf();
