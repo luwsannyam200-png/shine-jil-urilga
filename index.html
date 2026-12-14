@@ -171,6 +171,61 @@ html.viewing .vw{display:block}html.viewing body>header,html.viewing main,html.v
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .adv summary{cursor:pointer;color:var(--mut);font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}
 @media(prefers-reduced-motion:reduce){.vopen,.vload{animation:none}}
+/* хөтөлбөр */
+.pmode{display:flex;gap:4px;padding:4px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--gi) 45%,transparent)}
+.pmode button{border:0;background:none;color:var(--gi);font-weight:700;font-size:14px;padding:8px 16px;min-height:40px;border-radius:999px}
+.pmode button[aria-pressed=true]{background:var(--gi);color:var(--g)}
+.pgapp{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px}
+.pgbtns{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.pgact{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pgtabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.pgtabs button{border:0;background:none;color:var(--mut);font-weight:600;font-size:14px;padding:10px 12px;min-height:44px;border-radius:10px 10px 0 0}
+.pgtabs button[aria-selected=true]{color:var(--ink);background:var(--soft);box-shadow:inset 0 -3px 0 var(--sel)}
+.pgout .pgh{font-size:18px;margin:4px 0 6px}
+.pgout h4{margin:16px 0 6px;font-size:15px}
+.pgm{color:var(--mut);font-size:13px}
+.pgtl{list-style:none;padding:0;margin:12px 0 0}
+.pgtl li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.pgt{font-variant-numeric:tabular-nums;font-size:15px}
+.pgti{font-weight:700}
+.pgtag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;margin:4px 4px 0 0;background:var(--soft);color:var(--ink)}
+.pgwho{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-top:14px}
+.pgout blockquote{margin:4px 0 8px;padding:10px 14px;border-left:4px solid var(--sel);background:var(--soft);border-radius:0 12px 12px 0}
+.pggs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.pgg{border:1.5px solid var(--line);border-radius:14px;padding:12px}.pgg h4{margin:0 0 2px}.pgg p{margin:6px 0;font-size:14px}
+.pgck{list-style:none;padding:0;margin:0}.pgck label{display:flex;gap:10px;align-items:center;font-weight:500;margin:0 0 4px;min-height:40px}.pgck input{width:20px;height:20px;min-height:0;flex:none}
+.pgol{padding-left:20px}
+.pgbg{margin:16px 0}.pgbg h4{font-size:14px}
+.pgbg table{border-collapse:collapse;width:100%;table-layout:fixed}
+.pgbg td{border:1.5px solid var(--line);height:74px;padding:4px;text-align:center;font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+.pgbg td.fr{background:var(--sel);color:var(--on);font-weight:800}
+html.pgopen{overflow:hidden}
+.pgov{position:fixed;inset:0;z-index:40;color:#fff;display:flex;flex-direction:column}
+.pgs{background:radial-gradient(120% 90% at 50% 20%,var(--p1,#5a0a1c),var(--p2,#3a0410) 60%,var(--p3,#170107))}
+#pgfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pgs-top,.pgp-top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;font-weight:700}
+.pgs-m{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,20px);text-align:center;padding:12px 4vw;min-height:0}
+.pgs-now{font:800 clamp(34px,7vw,110px)/1.05 Unbounded,Montserrat,sans-serif;text-wrap:balance;max-width:18ch;overflow-wrap:anywhere}
+.pgs-nx{font-size:clamp(16px,2.4vw,32px);font-weight:600;opacity:.88}
+.pgs-tm{font-variant-numeric:tabular-nums}
+.pgs-big{font:800 clamp(34px,8vw,130px)/1.05 Unbounded,Montserrat,sans-serif;max-width:16ch;text-wrap:balance;overflow-wrap:anywhere}
+.pgs-cd{font-size:clamp(120px,30vw,420px);line-height:1;color:var(--pa,#ffd166)}
+.pgs-clk{font:800 clamp(56px,14vw,220px)/1 Unbounded,Montserrat,sans-serif;font-variant-numeric:tabular-nums;color:var(--pa,#ffd166)}
+.pgs-clk.low,.pgp-tm.low{color:#ff6b6b}
+#pgw{width:min(58vh,82vw);height:auto;aspect-ratio:1}
+.pgov .vb{white-space:nowrap}.pgs-top span,.pgp-top span{min-width:0}
+#pgwin{font:800 clamp(24px,4vw,56px)/1.15 Unbounded,Montserrat,sans-serif;opacity:1;min-height:1.15em}
+.pgs .pgs-go{font-size:18px;padding:12px 26px}
+.pgs-bar,.pgp-bar{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
+.pgs .vb[aria-pressed=true]{background:#fff;color:#14121a}
+.pgp{background:#0b0910}
+.pgp-b{flex:1;overflow:auto;padding:4vh 6vw;font:700 clamp(26px,4.4vw,64px)/1.3 Montserrat,sans-serif;cursor:pointer}
+.pgp-b p{margin:0 0 .6em;max-width:28ch}
+.pgp-b .pgp-nx{font-size:.45em;font-weight:600;opacity:.6}
+.pgp-tm{font:800 22px/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums;color:#8ff0cd}
+@media (max-width:860px){.pgapp{grid-template-columns:minmax(0,1fr);padding:0 16px 32px}}
+@media (prefers-reduced-motion:reduce){.pgs-cd{transition:none}}
+@media(max-width:599px){.pmode{order:3;width:100%}.pmode button{flex:1}.pgtabs button{padding:10px 9px;font-size:13px}.pgbg td{height:64px;font-size:11px}}
 </style>
 <script>if(/^#u\d{8,}$/.test(location.hash))document.documentElement.classList.add('viewing')</script>
 </head>
@@ -180,6 +235,7 @@ html.viewing .vw{display:block}html.viewing body>header,html.viewing main,html.v
     <h1>Шинэ жилийн урилга</h1>
     <p>Хэдэн асуултад хариулаад урилгаа зураг, видео эсвэл уншуулахад нээгддэг 3D QR болгоорой.</p>
   </div>
+  <nav class="pmode" aria-label="Хэрэгсэл"><button type="button" data-pm="inv" aria-pressed="true">Урилга</button><button type="button" data-pm="pg" aria-pressed="false">Хөтөлбөр</button></nav>
   <p class="count" id="count">Шинэ он ойртож байна</p>
 </header>
 
@@ -360,6 +416,7 @@ html.viewing .vw{display:block}html.viewing body>header,html.viewing main,html.v
         <button type="button" class="btn" id="qdl2">QR кодыг татах</button>
         <button type="button" class="btn" id="lcopy">3D урилгын холбоос хуулах</button>
         <button type="button" class="btn" id="copy">Мессежийн текст хуулах</button>
+        <button type="button" class="btn" data-pm="pg">Үдэшлэгийн хөтөлбөр гаргах →</button>
       </div>
       <button type="button" class="link" id="restart">Шинээр эхлэх</button>
     </section>
@@ -370,6 +427,63 @@ html.viewing .vw{display:block}html.viewing body>header,html.viewing main,html.v
     </div>
   </section>
 </main>
+
+<main class="pgapp" id="pg" hidden>
+  <section class="panel" aria-labelledby="pgh2">
+    <h2 id="pgh2">Үдэшлэгийн хөтөлбөр</h2>
+    <p class="hint">Хуваарь, хөтлөгчийн үг, тоглоом, бинго картыг урилгын мэдээллээс бэлдэнэ. Өөрчлөх бүрт шууд шинэчлэгдэнэ.</p>
+    <h3>Ямар үдэшлэг вэ?</h3>
+    <div class="grid" id="pgty"></div>
+    <label style="margin-top:16px">Байгууллага, гэр бүлийн нэр<input id="pg-org" autocomplete="off" maxlength="80"></label>
+    <div class="row">
+      <label>Эхлэх цаг<input id="pg-start" type="time"></label>
+      <label>Дуусах цаг<input id="pg-end" type="time"></label>
+      <label>Хүний тоо<input id="pg-n" type="number" min="2" max="2000" inputmode="numeric"></label>
+    </div>
+    <h3>Өнгө аяс</h3>
+    <div class="chips" id="pgto"></div>
+    <h3>Онцлог</h3>
+    <div class="chips" id="pgfl"></div>
+    <div class="row" style="margin-top:16px">
+      <label>Хөтлөгч<input id="pg-host" autocomplete="off" maxlength="80"></label>
+      <label id="pg-leadl">Үг хэлэх удирдлага<input id="pg-lead" autocomplete="off" maxlength="80"></label>
+    </div>
+    <label>Сугалааны нэрс · мөр бүрт нэг<textarea id="pg-names" rows="4"></textarea></label>
+    <div class="pgbtns">
+      <button type="button" class="btn" id="pg-mix">Өөр тоглоомууд</button>
+      <button type="button" class="link" id="pg-sync">Урилгын мэдээллээс дахин бөглөх</button>
+    </div>
+  </section>
+  <section class="panel" aria-label="Бэлэн хөтөлбөр">
+    <div class="pgact">
+      <button type="button" class="btn primary" id="pg-screen">Үдэшлэгийн дэлгэц</button>
+      <button type="button" class="btn" id="pg-prompt">Хөтлөгчийн суфлер</button>
+      <button type="button" class="btn" id="pg-print">Хэвлэх / PDF</button>
+    </div>
+    <div class="pgtabs" id="pgtabs" role="tablist" aria-label="Хөтөлбөрийн хэсгүүд"></div>
+    <div class="pgout" id="pg-out" role="tabpanel"></div>
+  </section>
+</main>
+
+<div class="pgov pgs" id="pgs" role="dialog" aria-modal="true" aria-label="Үдэшлэгийн дэлгэц" hidden>
+  <canvas id="pgfx" aria-hidden="true"></canvas>
+  <div class="pgs-top"><span id="pgs-t"></span><button type="button" class="vb" id="pgs-x">Хаах ✕</button></div>
+  <div class="pgs-m" id="pgs-m" aria-live="polite"></div>
+  <div class="pgs-bar">
+    <button type="button" class="vb" data-scm="now">Одоо</button>
+    <button type="button" class="vb" data-scm="clock">Шинэ он хүртэл</button>
+    <button type="button" class="vb" data-scm="wheel">Сугалаа</button>
+    <button type="button" class="vb" data-scm="mime">Мимик үг</button>
+    <button type="button" class="vb" data-scm="wish">12 хүсэл</button>
+    <button type="button" class="vb" data-scm="count">10 → 0</button>
+    <button type="button" class="vb" id="pgs-sim" title="Цагийг хурдан гүйлгэж хуваарийг шалгах">Туршилт ⏩</button>
+  </div>
+</div>
+<div class="pgov pgp" id="pgp" role="dialog" aria-modal="true" aria-label="Хөтлөгчийн суфлер" hidden>
+  <div class="pgp-top"><span id="pgp-pos"></span><b class="pgp-tm" id="pgp-tm" aria-label="Үлдсэн хугацаа"></b><button type="button" class="vb" id="pgp-x">Хаах ✕</button></div>
+  <div class="pgp-b" id="pgp-b"></div>
+  <div class="pgp-bar"><button type="button" class="vb" id="pgp-prev">← Өмнөх</button><button type="button" class="vb" id="pgp-next">Дараах →</button></div>
+</div>
 
 <footer><p class="ctf" data-ctc hidden>Өөрийн хүссэн хэлбэрээр загвар хийлгэх бол: <a data-ctm href="#"></a></p><p>Урилга таны төхөөрөмж дээр зурагдана. Бөглөсөн мэдээлэл энэ хөтөч дээр хадгалагдаж, 3D урилгын мэдээлэл зөвхөн QR код, холбоос дотроо л явна.</p></footer>
 
@@ -496,7 +610,7 @@ let S=null,undo='';
 const fresh=()=>{const y=new Date().getFullYear();return{ev:'friends',st:'fire',fm:'story',pal:'cherry',font:'unb',tone:'warm',tEd:false,mEd:false,
  title:'Шинэ жилийн үдэшлэг',msg:'',pre:'Хүндэт',name:'зочин',date:`${y}-12-31`,time:'19:00',place:'Манай гэрт',addr:'Сансар, 12-р байр, 45 тоот',
  host:'Сараа, Бат нар',dress:'Гоёлын хувцас',prog:['Оройн зоог','Бэлэг солилцоо','Караоке'],progX:[],rsvp:`${y}-12-26`,phone:'5550-1234',
- guests:'Болд\nСаруул\nТэмүүлэн',gi:-1,seed:3,step:0,touched:false,fx:['snow'],stk:[],qr:'view',qrMap:'',qrLink:'',mus:'bell',voice:'',site:'',veh:'truck',vm:'pickup',sc:'carry',ink:'',sec:'edu',mm:[],mmR:'ta',mmL:1,mmX:{},mmV:false,rb:false}};
+ guests:'Болд\nСаруул\nТэмүүлэн',gi:-1,seed:3,step:0,touched:false,fx:['snow'],stk:[],qr:'view',qrMap:'',qrLink:'',mus:'bell',voice:'',site:'',veh:'truck',vm:'pickup',sc:'carry',ink:'',sec:'edu',mm:[],mmR:'ta',mmL:1,mmX:{},mmV:false,rb:false,pm:'inv',pg:null}};
 const msgFor=s=>byId(EV,s.ev).m[s.tone].split('{year}').join(yearOf(s.date));
 const msgOf=()=>msgFor(S);
 const guests=()=>S.guests.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,80);
@@ -5081,7 +5195,7 @@ function mmDraw(){
  const rm=RM.matches,u=((performance.now()-mmT0)/3000)%1;
  for(const el of $('mmsel').children){const m=MM.by[el.dataset.id],c=el.querySelector('canvas').getContext('2d');c.setTransform(1,0,0,1,0,0);MM.draw(c,MMS,rm?m.tu:u,m.id,mmT(m.id))}
 }
-function mmLoop(now){mmRaf=0;if(S.step!==MMST||VW.on||!S.mm.length)return;if(RM.matches||now-mmLast>=62){mmLast=now;mmDraw()}if(!RM.matches)mmRaf=requestAnimationFrame(mmLoop)}
+function mmLoop(now){mmRaf=0;if(S.step!==MMST||VW.on||S.pm==='pg'||!S.mm.length)return;if(RM.matches||now-mmLast>=62){mmLast=now;mmDraw()}if(!RM.matches)mmRaf=requestAnimationFrame(mmLoop)}
 function mmKick(){if(!mmRaf)mmRaf=requestAnimationFrame(mmLoop)}
 /* фонт ачаалагдахаас өмнө measureText буруу хэмжинэ — зурахын өмнө хүлээнэ */
 function mmFontsReady(){
@@ -5174,6 +5288,336 @@ function mmWire(){
  });
  window.__mm={MM,gif:mmGif,end:mmEnd};
 }
+/* @@pg-begin */
+/* ---------- үдэшлэгийн хөтөлбөр: хуваарь, хөтлөгчийн үг, Өвлийн өвгөн, тоглоом, бэлтгэл, бинго, үдэшлэгийн дэлгэц, суфлер ---------- */
+const PG=(()=>{
+ const q=id=>document.getElementById(id);
+ const TY=[{id:'corp',n:'Байгууллага',d:'Хамт олны хүлээн авалт'},{id:'family',n:'Гэр бүл',d:'Шинэ жилийн шөнө гэртээ'},{id:'school',n:'Сургууль, цэцэрлэг',d:'Хүүхдийн баяр, наадам'},{id:'friends',n:'Найз нөхөд',d:'Дотны хүмүүсийн үдэшлэг'}];
+ const TN=[{id:'formal',n:'Албан'},{id:'fun',n:'Хөгжилтэй'},{id:'bold',n:'Зоримог'}];
+ const FL=[{id:'santa',n:'Өвлийн өвгөн ирнэ'},{id:'kids',n:'Хүүхэд оролцоно'},{id:'elders',n:'Ахмад олон'},{id:'phones',n:'Утсаар тоглож болно'},{id:'screen',n:'Проектор / ТВ бий'},{id:'lottery',n:'Сугалаатай'}];
+ const TABS=[{id:'plan',n:'Хуваарь'},{id:'mc',n:'Хөтлөгчийн үг'},{id:'santa',n:'Өвлийн өвгөн'},{id:'games',n:'Тоглоом'},{id:'prep',n:'Бэлтгэл'},{id:'bingo',n:'Бинго карт'}];
+ const DEF={corp:{s:'18:30',d:270,n:40},family:{s:'21:00',d:210,n:15},school:{s:'10:00',d:120,n:60},friends:{s:'20:00',d:360,n:12}};
+ const EVT={fam:'family',work:'corp',friends:'friends',kids:'school',class:'friends'};
+ const toMin=t=>{const m=/^(\d{1,2}):(\d{2})/.exec(t||'');return m?(+m[1])*60+(+m[2]):null};
+ const fmt=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+ const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const shuf=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+ /* ---- тоглоомын сан: mode phone|screen|none, aud: хэнд, min: минут ---- */
+ const GAMES=[
+  {id:'quiz',n:'Шинэ жилийн квиз',mode:['screen','phone'],aud:['corp','friends','family','school'],min:25,kids:1,elders:1,props:'Дэлгэц, асуултын жагсаалт, баг бүрт цаас үзэг',rule:'4–6 баг. Дэлгэц дээр асуулт гарна, багууд хариултаа цаасан дээр бичнэ (утастай бол утсаар). Асуулт: «{prev} онд юу болсон бэ», «Монголын шинэ жилийн заншил», «Манай хамт олны түүх».'},
+  {id:'bingo',n:'Хамт олны бинго',mode:['none'],aud:['corp','friends'],min:20,kids:0,elders:1,props:'Хэвлэсэн бинго карт, үзэг',rule:'Нүд бүрт тохирох хүнийг олж гарын үсэг зуруулна. Эхэлж мөр бөглөсөн нь «Бинго!» гэж хашгирна. Танилцуулахад хамгийн сайн.'},
+  {id:'awards',n:'Оны шагнал',mode:['screen','none'],aud:['corp','friends'],min:15,kids:0,elders:1,props:'Номинацын жагсаалт, жижиг шагнал, өргөмжлөл',rule:'Хөгжилтэй номинацад урьдчилан санал авна: «Хамгийн их кофе уусан», «“Нэг минут” гэж хамгийн олон хэлсэн», «Оны эерэг хүн».'},
+  {id:'yeruul',n:'Ерөөлийн уралдаан',mode:['none'],aud:['corp','family','friends','school'],min:10,kids:1,elders:1,props:'Микрофон',rule:'Сайн дураараа 4–6 хүн шинэ оны ерөөл хэлнэ. Алга ташилтаар ялагчийг шалгаруулна. Монгол уламжлал.'},
+  {id:'shagai',n:'Шагайн мэрэг',mode:['none','screen'],aud:['family','friends','corp','school'],min:10,kids:1,elders:1,props:'4 шагай',rule:'Хүн бүр 4 шагай хаяна. Морь — аян зам, тэмээ — тэвчээр, хонь — амар амгалан, ямаа — сэргэлэн. Ирэх оныхоо «мэрэг»-ийг хошин байдлаар уншина.'},
+  {id:'shagai2',n:'Шагай харвах',mode:['none'],aud:['family','school','friends'],min:15,kids:1,elders:1,props:'Шагай, тэгш гадаргуу',rule:'Шагайгаа эгнүүлж, хуруугаар харвана. Ахмад, залуу хамтдаа тоглох уламжлалт тоглоом.'},
+  {id:'wish12',n:'12 хүсэл',mode:['none','screen'],aud:['family','friends','corp','school'],min:5,kids:1,elders:1,props:'Хүн бүрт 12 жимс эсвэл чихэр',rule:'00:00-ийн өмнө дэлгэц 12 удаа «цохино». Цохилт бүрт нэг жимс идээд ирэх оны сар бүрт нэг хүсэл бодно (Испанийн 12 усан үзмийн заншлын Монгол хувилбар).'},
+  {id:'snowball',n:'Цасан бөмбөг цаас',mode:['none'],aud:['corp','friends','school'],min:10,kids:1,elders:1,props:'Цагаан цаас, үзэг',rule:'Нэргүйгээр нэг хүсэл эсвэл сонин баримт бичээд цаасаа бөмбөг болгон шидэлцэнэ. Нэгийг аваад уншиж, хэнийх болохыг таана.'},
+  {id:'baby',n:'Хүүхэд насны зураг',mode:['screen'],aud:['corp'],min:10,kids:0,elders:1,props:'Урьдчилан цуглуулсан зургууд, дэлгэц',rule:'Дэлгэцэнд хүүхэд насны зураг гарна, хэн болохыг таана.'},
+  {id:'mime',n:'Мимик таавар',mode:['screen','none'],aud:['corp','family','friends','school'],min:15,kids:1,elders:1,props:'Дэлгэц эсвэл үгийн карт',rule:'Үдэшлэгийн дэлгэцийн «Мимик үг» товчоор санамсаргүй үг гарна. Нэг хүн үггүй дүрсэлж, баг нь 60 секундэд таана.'},
+  {id:'draw',n:'Хурдан зураг',mode:['screen','none'],aud:['family','friends','school'],min:15,kids:1,elders:0,props:'Самбар эсвэл том цаас',rule:'Нэг хүн мимик үгийг зурж, бусад нь таана. Үг бичих, дуугарахыг хориглоно.'},
+  {id:'songchain',n:'Дууны гинж',mode:['none'],aud:['corp','family','friends'],min:10,kids:1,elders:1,props:'—',rule:'Хөтлөгч нэг үг хэлнэ («цас», «ээж», «од»). Тэр үг орсон дууны мөрийг багууд ээлжлэн дуулна. Гацсан баг хасагдана.'},
+  {id:'lyrics',n:'Дууны үг шинээр зохиох',mode:['none'],aud:['corp','friends'],min:20,kids:0,elders:0,props:'Цаас, үзэг',rule:'Баг бүр мэддэг аяндаа хамт олныхоо тухай шинэ үг зохиож дуулна. Зөвхөн өөрсдийн шинэ үгийг ашиглана, бусдын бичлэгийг тоглуулахгүй.'},
+  {id:'lottery',n:'Сугалаа',mode:['screen'],aud:['corp','family','friends','school'],min:10,kids:1,elders:1,props:'Бэлгүүд, нэрсийн жагсаалт',rule:'Үдэшлэгийн дэлгэцийн «Сугалаа» дугуйг эргүүлнэ. Нэг хүн хоёр удаа таарахгүй.'},
+  {id:'chairs',n:'Цасан хүний сандал',mode:['none'],aud:['family','school'],min:10,kids:1,elders:0,props:'Сандал, хөгжим',rule:'Хөгжмийн сандал. Хөгжим зогсоход сандалд суугаад цасан хүн шиг «хөлдөнө». Хөдөлсөн нь хасагдана.'},
+  {id:'riddle',n:'Оньсого таавар',mode:['none','screen'],aud:['family','school'],min:10,kids:1,elders:1,props:'Оньсогоны жагсаалт',rule:'Ахмадууд оньсого хэлж, хүүхдүүд таана. Зөв таасанд чихэр.'},
+  {id:'story',n:'Үлгэрийн гинж',mode:['none'],aud:['family','school','friends'],min:10,kids:1,elders:1,props:'—',rule:'«{year} онд манайх...» гэж эхлээд хүн бүр нэг өгүүлбэр нэмнэ. Хамгийн хөгжилтэй үлгэрийг бичиж хадгална.'},
+  {id:'capsule',n:'Цаг хугацааны захидал',mode:['none','phone'],aud:['corp','family','friends','school'],min:5,kids:1,elders:1,props:'Дугтуй, цаас',rule:'Ирэх оны өөртөө захидал бичээд битүүмжилнэ. Дараа жилийн шинэ жилээр нээнэ.'},
+  {id:'farewell',n:'Оныг үдэх',mode:['none'],aud:['family','friends','corp'],min:10,kids:1,elders:1,props:'—',rule:'Шөнө дундаас өмнө тойрч суугаад хүн бүр энэ оны хамгийн сайхан мөчөө нэг өгүүлбэрээр хэлнэ.'},
+  {id:'karaoke',n:'Караоке, бүжиг',mode:['screen','none'],aud:['corp','friends','family'],min:30,kids:1,elders:1,props:'Чанга яригч, микрофон',rule:'Чөлөөт бүжиг, караоке. Хөтлөгч 10 минут тутамд хэмнэлийг өөрчилнө.'}
+ ];
+ const FIXED=['bingo','awards','yeruul','lottery','shagai','farewell','wish12','riddle','karaoke'];
+ /* ---- хуваарийн загвар: w — харьцангуй жин, g — тоглоом (1 = сангаас) ---- */
+ const TPL={
+  corp:[{k:'arrive',t:'Угтах, зураг авах булан',w:1},{k:'open',t:'Нээлт',w:.5},{k:'lead',t:'Удирдлагын үг',w:.3},{k:'meal',t:'Оройн зоог, бинго',w:1.4,g:'bingo'},{k:'game',t:'Тоглоом',w:1,g:1},{k:'awards',t:'Оны шагнал',w:.8,g:'awards'},{k:'santa',t:'Өвлийн өвгөн ирлээ',w:.9},{k:'dance',t:'Бүжиг 1',w:1},{k:'game',t:'Тоглоом',w:.8,g:1},{k:'yeruul',t:'Ерөөлийн уралдаан',w:.5,g:'yeruul'},{k:'lottery',t:'Сугалаа',w:.6,g:'lottery'},{k:'dance',t:'Бүжиг 2, караоке',w:1.6},{k:'close',t:'Хаалт, хамтын зураг',w:.4}],
+  family:[{k:'arrive',t:'Ирж цуглах, ширээ засах',w:.8},{k:'open',t:'Гэрийн эзний хундага',w:.3},{k:'meal',t:'Шинэ жилийн зоог',w:1.6},{k:'game',t:'Тоглоом',w:.8,g:1},{k:'shagai',t:'Шагайн мэрэг',w:.6,g:'shagai'},{k:'santa',t:'Өвлийн өвгөн ирлээ',w:.8},{k:'game',t:'Тоглоом',w:.8,g:1},{k:'farewell',t:'Оныг үдэх',w:.5,g:'farewell'},{k:'wish',t:'12 хүсэл',w:.3,g:'wish12'},{k:'midnight',t:'Шинэ оны мэнд! Тоолол, салют',w:.3},{k:'yeruul',t:'Ерөөл, бэлэг нээх',w:.8,g:'yeruul'}],
+  school:[{k:'arrive',t:'Цуглах, хувцаслалт',w:.6},{k:'open',t:'Нээлт, сурагчдын бүжиг',w:.8},{k:'game',t:'Тоглоом',w:.8,g:1},{k:'santa',t:'Өвлийн өвгөн, Цасан охин',w:1},{k:'game',t:'Тоглоом',w:.8,g:1},{k:'riddle',t:'Оньсого таавар',w:.5,g:'riddle'},{k:'dance',t:'Гацуурыг тойрч бүжиглэх',w:.8},{k:'close',t:'Бэлэг гардуулах, хаалт',w:.6}],
+  friends:[{k:'arrive',t:'Цуглах, хөнгөн зууш',w:.8},{k:'game',t:'Тоглоом',w:.8,g:1},{k:'meal',t:'Хоол',w:1.2},{k:'game',t:'Тоглоом',w:.8,g:1},{k:'awards',t:'Найзуудын «Оны шагнал»',w:.6,g:'awards'},{k:'dance',t:'Бүжиг',w:1.2},{k:'farewell',t:'Оныг үдэх',w:.4,g:'farewell'},{k:'wish',t:'12 хүсэл',w:.3,g:'wish12'},{k:'midnight',t:'Шинэ оны мэнд! Тоолол, салют',w:.3},{k:'dance',t:'Шинэ оны бүжиг',w:1}]
+ };
+ /* ---- хөтлөгчийн бичвэр: {org} {lead} {game} {year} {prev}; MCT — төрлөөс хамаарах хувилбар ---- */
+ const MC={
+  open:{formal:'Эрхэм хүндэт хамт олон, зочид оо, оройн мэнд хүргэе! {prev} оныг амжилттай үдэж, {year} оныг хамтдаа угтахаар цугласан та бүхэнд талархал илэрхийлье. Өнөө орой ажлын тухай биш, бие биеийнхээ тухай ярих болно.',fun:'Сайн байцгаана уу, {org}! {prev} он бидний хувьд ажил, инээд, бас нэлээн олон «яаралтай» уулзалтаар дүүрэн жил байлаа. Өнөө орой утсаа ширээн дээр дээш харуулан тавиарай — имэйл шалгахад биш, хөгжилдөхөд хэрэг болно!',bold:'Анхаар, анхаар! Оны хамгийн чухал хурал эхэллээ — хэлэлцэх асуудал ганцхан: хэн хамгийн сайн бүжиглэх вэ! Хурлын тэмдэглэл хөтлөхгүй, харин зураг их авна!'},
+  lead:{formal:'Одоо үг хэлэхээр {lead} тайзан дээр гарч байна. Халуун алга ташилтаар угтана уу!',fun:'Бүтэн жил биднийг удирдсан, өнөө орой ганцхан удаа «богинохон» үг хэлэхээ амласан {lead} тайзан дээр гарч байна!',bold:'Одоо {lead} үг хэлнэ. 3 минутаас хэтэрвэл хөгжим автоматаар эхэлнэ гэдгийг сануулъя!'},
+  meal:{formal:'Ширээ засагдлаа. Амттай зооглоорой. Ширээн дээрх бинго картыг ч бөглөж эхлээрэй.',fun:'Хоол халуун байхад нь! Хооллох зуураа бингогоо бөглөөд, хажуу ширээнийхэнтэйгээ танилцаарай — хамгийн түрүүнд бөглөсөн нь бэлэгтэй!',bold:'Хоолоо идэцгээ! Гэхдээ анхаар: бингогоо бөглөхгүй бол амттан байхгүй гэж тогооч хэлсэн шүү!'},
+  game:{formal:'Одоо бүгдээрээ хамтдаа «{game}» тоглоцгооё. Дүрмийг тайлбарлая.',fun:'Хоол сайхан байна уу? Гэхдээ та нарыг удаан суулгахгүй! «{game}» эхэлж байна — бэлэн үү?',bold:'Хэн хамгийн ухаантай, хэн хамгийн азтай вэ? «{game}» шийднэ! Ялагдсан баг дараагийн бүжгийг эхлүүлнэ!'},
+  awards:{formal:'Одоо оны турш онцлох хүмүүсээ хөгжилтэй номинациар тодруулъя.',fun:'Хамгийн их үнэ цэнтэй хүмүүсээ тодруулах цаг ирлээ — тийм ээ, «Оны шагнал»! Санал өгсөн та бүхэнд баярлалаа, дүнг нь задалъя!',bold:'Кино наадмын шагнал биш — гэхдээ илүү чухал шагнал! Нэр нь дуудагдсан хүн тайзан дээр гарч 10 секундийн талархлын үг хэлэх ёстой!'},
+  santa:{formal:'Хүндэт зочин маань ирж байна. Халуун алга ташилтаар Өвлийн өвгөнийг угтъя!',fun:'Хүүхдүүд ээ, томчууд аа — хонх дуугарч байна уу? Бүгдээрээ гурав тоолоод дуудъя: «Өвлийн өвгөөн!»',bold:'Өвлийн өвгөн бүх тайлангаа хүлээлгэн өгөөд ирлээ! Чанга дуудъя!'},
+  dance:{formal:'Одоо бүжгийн цаг. Бүжгийн талбай та бүхнийг урьж байна.',fun:'Бүжгийн талбай хоосон байна гэж бүү санаарай — эхний хос нь шагналтай!',bold:'Анхааруулга: дараагийн 20 минутад суусан хүнийг Өвлийн өвгөн «тэмдэглэнэ»!'},
+  yeruul:{formal:'Монгол ёсоор шинэ оны ерөөлөө өргөцгөөе. Хэн эхлэх вэ?',fun:'Ерөөлийн уралдаан! Хамгийн уран, хамгийн урт, хамгийн инээдтэй ерөөл шагналтай!',bold:'Ерөөлийн уралдаан — гэхдээ «мөнгөтэй, малтай» гэдэг үгийг хэрэглэлгүйгээр!'},
+  lottery:{formal:'Одоо сугалааны тохирол. Азтан хэн байх бол?',fun:'Дугуйг эргүүлье! Нэрээ сонсвол тайзан дээр гүйгээрэй!',bold:'Сугалаа! Азгүй хүмүүс бүү гомдоорой — дараа жил дахиад байгаа!'},
+  farewell:{formal:'Удахгүй шинэ он гарах гэж байна. Энэ оны хамгийн сайхан дурсамжаа нэг өгүүлбэрээр хуваалцъя.',fun:'Он солигдохоос өмнө — энэ жилийн хамгийн сайхан мөчөө нэг өгүүлбэрээр хэлцгээе!',bold:'Энэ жилийн хамгийн сайхан мөч... бас хамгийн эвгүй мөчөө ч хэлж болно шүү!'},
+  wish:{formal:'12 цохилт тутамд ирэх оны сар бүрт нэг хүсэл бодоорой.',fun:'Жимсээ бэлдээрэй! 12 цохилт — 12 хүсэл — 12 сайхан сар!',bold:'12 жимс, 12 хүсэл, 12 секунд — амжихгүй бол хүсэл нь дараа жил рүү шилжинэ!'},
+  midnight:{formal:'Арав... ес... найм... долоо... зургаа... тав... дөрөв... гурав... хоёр... нэг! {year} оны шинэ оны мэнд хүргэе!',fun:'Дэлгэц рүүгээ хараарай, хүслээ санаандаа бэлдээрэй! Арав... ес... ...нэг! ШИНЭ ОНЫ МЭНД!',bold:'Тоолж эхэлье — хэн хамгийн чанга тоолох вэ! АРАВ!... ...НЭГ! ШИНЭ ОНЫ МЭНД ХҮРГЭЕ!'},
+  close:{formal:'Өнөө орой хамт байсан та бүхэнд баярлалаа. Шинэ онд эрүүл энх, аз жаргалтай байхыг ерөөе. Гэр лүүгээ болгоомжтой харьцгаагаарай.',fun:'Өнөө орой хамт байсанд баярлалаа! Гэр лүүгээ болгоомжтой — жолооч нар маань зөвхөн ус уусан гэдэгт итгэлтэй байна!',bold:'Үдэшлэг дууслаа... гэж бодсон уу? Хамтын зураг үлдлээ! Бүгдээрээ урагшаа!'},
+  arrive:{formal:'Зочдоо угтан авч, зураг авах буланд урина.',fun:'Зураг авах булангаар заавал ороорой — шилдэг зураг шагналтай!',bold:'Хүрээ рүү зогсоод хамгийн «{year}» царайгаа гаргаарай!'},
+  riddle:{formal:'Одоо оньсого таацгаая.',fun:'Хэн хамгийн хурдан таах вэ? Оньсого эхэллээ!',bold:'Оньсого! Таагаагүй хүн бүжиглэнэ!'},
+  shagai:{formal:'Шагайн мэргээр ирэх оныхоо замыг харцгаая.',fun:'Шагай хаяцгаая — морь буувал аян замтай, хонь буувал амар амгалан!',bold:'Шагай хаяцгаая — ямаа буувал дараагийн хундагыг өргөнө!'}
+ };
+ const MCT={
+  family:{
+   open:{formal:'Хайрт аав ээж, ах дүү, үр хүүхдүүд минь! {prev} оныг амар амгалан үдэж, {year} оныг нэг дээвэр дор угтаж байгаадаа баяртай байна. Эхний хундагаа гэр бүлийнхээ эрүүл энхийн төлөө өргөе.',fun:'Бүгдээрээ ширээндээ сууцгаа! Гацуур гялалзаж, хоол бэлэн — {year} оныг угтах гэр бүлийн үдэшлэг маань эхэллээ. Эхний хундага: энэ жил биднийг тэвчсэн ээждээ!',bold:'Анхаар! Гэр бүлийн шинэ жилийн «хурал» эхэллээ. Хэлэлцэх асуудал: хэн хамгийн их идэх вэ, хэн хамгийн түрүүнд унтах вэ!'},
+   meal:{formal:'Ширээ засагдлаа. Шинэ жилийн зоогоо амтархан зооглоорой.',fun:'Хоол халуун байхад нь! Ээжийн хийсэн салатыг заавал амсаарай.',bold:'Хоолоо идэцгээ! Хамгийн олон бууз идсэн нь дараагийн тоглоомыг сонгоно!'}},
+  friends:{
+   open:{formal:'Найзууд аа, оройн мэнд! {prev} оныг хамт үдэж, {year} оныг хамтдаа угтахаар цугласан та бүхэндээ баярлалаа.',fun:'Сайн уу, бүгдээрээ! {prev} он ямар байв? Өнөө орой утсаа ширээн дээр дээш харуулан тавиарай — зөвхөн зураг авахад л авна!',bold:'Анхаар! Найзуудын оны хамгийн чухал хурал эхэллээ — хэлэлцэх асуудал ганцхан: хэн хамгийн сайн бүжиглэх вэ!'},
+   meal:{formal:'Хоол бэлэн боллоо. Амттай зооглоорой.',fun:'Хоол халуун байхад нь! Хамгийн сүүлд ирсэн хүн аяга тавгаа угаана шүү.',bold:'Хоолоо идэцгээ! Хамгийн удаан идсэн нь дараагийн тоглоомыг хөтөлнө!'}},
+  school:{
+   open:{formal:'Эрхэм эцэг эх, багш нар, хайрт сурагчид аа! {year} оны шинэ жилийн баярт тавтай морилно уу. Өнөөдөр бид дуулж, бүжиглэж, Өвлийн өвгөнтэй уулзана.',fun:'Сайн байцгаана уу, бяцхан найзууд аа! Шинэ жилийн баяр эхэллээ! Бүгдээрээ гараа өргөөд «Шинэ он!» гэж хашгирцгаая!',bold:'Бүгдээрээ чанга алга ташицгаа — хамгийн чанга ташсан анги Өвлийн өвгөнтэй хамгийн түрүүнд уулзана!'},
+   close:{formal:'Баярт хамт байсан та бүхэнд баярлалаа. Шинэ онд сайн сурч, эрүүл энх байгаарай!',fun:'Баяр дууслаа! Бэлгээ аваад, гацуураа тойрч сүүлийн удаа бүжиглэцгээе!',bold:'Баяр дууслаа! Гэхдээ гэртээ очоод шүдээ угаахаа мартаж болохгүй — Өвлийн өвгөн харж байгаа!'}}
+ };
+ const SANTA={
+  kids:'Хо-хо-хо! Сайн байцгаана уу, миний бяцхан найзууд аа! Би Хөвсгөлийн цастай уулсын цаанаас ирлээ. Замдаа цаа бугаа хоёр удаа төөрүүлчихлээ! Энэ жил хэн ээжийнхээ үгийг сонссон бэ? Хэн шүдээ угааж байсан бэ? Аа, бүгдээрээ юу? Тэгвэл миний шуудай хүрэхгүй нь ээ! За, нэг шүлэг уншсан хүнд нэг бэлэг!',
+  corp:'Сайн байцгаана уу, {org}! Эрхэм ажилчид аа, би бүх тайланг чинь уншлаа — биелсэн, бас биелээгүй төлөвлөгөөг ч харлаа. Гэхдээ Өвлийн өвгөн тайлангаар бэлэг өгдөггүй, сэтгэлээр нь өгдөг! Энэ жил хамгийн их хичээсэн, хамгийн их инээлгэсэн хүмүүст бэлэг авчирлаа. Нэрээ сонсвол наашаа ирээрэй!',
+  family:'Хо-хо-хо! Энэ гэрээс айлд сонсогдохоор инээд гарч байна гэж сонссон! Ах дүү, аав ээж, ач гуч нар цугласан энэ сайхан шөнө шинэ онд хийморь сэргэж, хишиг дэлгэрэх болтугай! Хамгийн бага нь эхэлж бэлгээ аваарай!',
+  friends:'Хо-хо! Найзууд аа, та нарын группын чатыг бүтэн жил уншсан — нууцыг чинь хадгална, санаа бүү зов! Энэ жил хамгийн олон удаа «хоцорлоо» гэж бичсэн хүнд тусгай бэлэг байгаа шүү!'
+ };
+ const BINGO=['Энэ жил гадаадад явсан','Хоёр ба түүнээс олон хүүхэдтэй','Морь унаж чаддаг','Энэ жил шинэ хобби эхэлсэн','Хоолоо өөрөө хийдэг','Бууз 30-аас олныг чимхэж чадна','Хонин жилтэй','Гитар тоглодог','Марафон гүйсэн','Шагай харвахдаа гаршсан','Нэг өдөр 3-аас олон кофе уудаг','Энэ жил нүүсэн','Хөдөө төрсөн','Гурван хэлээр ярьдаг','Хамгийн түрүүнд ажилдаа ирдэг','Энэ жил шинэ ур чадвар сурсан','Шүлэг цээжээр уншиж чадна','Найрын дуу 3-ыг мэднэ','Энэ жил 10-аас олон ном уншсан','Үс засуулаагүй 3 сар болсон','Нэрээ монгол бичгээр бичиж чадна','Тэмээ унаж үзсэн','Мөсөн дээр гулгаж чаддаг','Хүүхэд насны хочтой','Энэ жил анх удаа нэг зүйл хийсэн','Аав ээжтэйгээ өдөр бүр ярьдаг'];
+ const MIME=['бууз чимхэх','цас хүрзэдэх','морь унах','шагай харвах','гацуур чимэглэх','цасан хүн босгох','бэлэг боох','хуушуур шарах','салют харах','тэмээ унах','мөсөн гулгуур','Өвлийн өвгөн шуудай үүрэх','цаа буга хөтлөх','хөлдсөн автобус хүлээх','гэрийн тооно цэвэрлэх','шинэ жилийн бүжиг','утсаар мэндчилгээ бичих','цагаан идээ өргөх','хонины мах тайлах','бөх барилдах'];
+
+ /* ---- төлөв: S.pg-д хадгалагдана ---- */
+ function fromInv(){
+  const type=EVT[S.ev]||'friends',D=DEF[type],s0=toMin(S.time)??toMin(D.s);let e=s0+D.d;
+  if((type==='family'||type==='friends')&&s0>=12*60)e=Math.max(e,1440+30);
+  return {type,org:S.host.trim()||'Манай хамт олон',n:Math.max(D.n,guests().length),start:fmt(s0),end:fmt(e),tone:S.tone==='formal'?'formal':'fun',
+   host:'Хөтлөгч',lead:type==='corp'?'Захирал':'',santa:type!=='friends',kids:S.ev==='kids',elders:false,phones:false,screen:true,lottery:true,names:guests().join('\n'),seed:1+Math.floor(Math.random()*9999)};
+ }
+ const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+ function valid(p){
+  if(!p||typeof p!=='object')return null;
+  const o=fromInv();
+  o.type=TY.some(t=>t.id===p.type)?p.type:o.type;o.tone=TN.some(t=>t.id===p.tone)?p.tone:o.tone;
+  for(const k of ['org','host','lead'])if(typeof p[k]==='string')o[k]=str(p[k],80);
+  if(typeof p.names==='string')o.names=str(p.names,3000);
+  for(const k of ['start','end'])if(toMin(p[k])!=null)o[k]=p[k];
+  if(Number.isFinite(+p.n)&&+p.n>=2)o.n=Math.min(2000,Math.round(+p.n));
+  for(const f of FL)if(typeof p[f.id]==='boolean')o[f.id]=p[f.id];
+  if(Number.isFinite(p.seed))o.seed=p.seed;
+  return o;
+ }
+ const P=()=>S.pg||(S.pg=fromInv());
+ const yr=()=>yearOf(S.date);
+ const fill=(t,o,x)=>String(t).replace(/\{(\w+)\}/g,(_,k)=>x&&x[k]!=null?x[k]:k==='year'?yr():k==='prev'?yr()-1:o[k]!=null?o[k]:'');
+ const names=o=>String(o.names||'').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,200);
+ function gameOk(g,o){
+  if(!g.aud.includes(o.type))return false;if(o.kids&&!g.kids)return false;if(o.elders&&!g.elders)return false;
+  return g.mode.some(m=>m==='none'||(m==='screen'&&o.screen)||(m==='phone'&&o.phones));
+ }
+ function generate(o){
+  let tpl=TPL[o.type].filter(s=>!(s.k==='santa'&&!o.santa)&&!(s.k==='lottery'&&!o.lottery)&&!(s.k==='lead'&&(o.type!=='corp'||!String(o.lead).trim())));
+  const s=toMin(o.start)??1140;let e=toMin(o.end)??(s+240);if(e<=s)e+=1440;
+  const crosses=e>=1440;if(!crosses)tpl=tpl.filter(x=>x.k!=='midnight'&&x.k!=='wish');
+  const r=rng(o.seed||1),pool=shuf(GAMES.filter(g=>gameOk(g,o)&&!FIXED.includes(g.id)),r),used={},segs=[];
+  function lay(items,from,to){
+   if(!items.length)return;
+   const W=items.reduce((a,b)=>a+b.w,0),span=to-from,ds=items.map(x=>Math.max(5,Math.round(span*x.w/W/5)*5));
+   let diff=span-ds.reduce((a,b)=>a+b,0),guard=0;
+   while(diff<0&&guard++<400){const mx=ds.indexOf(Math.max(...ds));if(ds[mx]<=5)break;ds[mx]-=5;diff+=5}
+   while(diff>=5&&guard++<800){let wi=0;items.forEach((x,i)=>{if(x.w>items[wi].w)wi=i});ds[wi]+=5;diff-=5}
+   ds[ds.length-1]+=Math.max(0,diff);
+   let t=from;
+   items.forEach((x,i)=>{let g=null;if(x.g===1){g=pool.find(p=>!used[p.id]);if(g)used[g.id]=1}else if(x.g)g=GAMES.find(p=>p.id===x.g);
+    if(x.k==='game'&&!g)return;
+    segs.push({k:x.k,t:x.k==='game'&&g?g.n:x.t,start:t,dur:ds[i],game:g});t+=ds[i]});
+   if(segs.length){const l=segs[segs.length-1];l.dur=Math.max(5,to-l.start)}
+  }
+  const mi=tpl.findIndex(x=>x.k==='midnight');
+  if(crosses&&mi>0){lay(tpl.slice(0,mi),s,1440);lay(tpl.slice(mi),1440,Math.max(e,1440+15))}else lay(tpl,s,e);
+  const games=[];segs.forEach(x=>{if(x.game&&!games.includes(x.game))games.push(x.game)});
+  return {o,segs,games};
+ }
+ const mcText=(k,o)=>{const b=(MCT[o.type]&&MCT[o.type][k])||MC[k];return b?b[o.tone]||b.fun:''};
+ const mcLine=(x,o)=>{const t=mcText(x.k,o);if(!t)return '';return fill(t,o,{game:x.game?x.game.n:''})+(x.game&&x.k==='game'?' Дүрэм: '+fill(x.game.rule,o):'')};
+ const MODE={phone:'утсаар',screen:'дэлгэцээр',none:'технологигүй'};
+ const gameCard=(g,o)=>`<div class="pgg"><h4>${esc(g.n)}</h4><div class="pgm">${g.min} мин · ${g.mode.map(m=>MODE[m]).join(', ')}</div><p>${esc(fill(g.rule,o))}</p><div class="pgm">Хэрэгсэл: ${esc(g.props)}</div></div>`;
+ function bingoCard(n,o){
+  const r=rng((o.seed||1)*31+n),cells=shuf(BINGO,r).slice(0,24);cells.splice(12,0,null);
+  let h=`<div class="pgbg"><h4>Бинго №${n} — тохирох хүнээс гарын үсэг зуруулаарай</h4><table>`;
+  for(let i=0;i<5;i++){h+='<tr>';for(let j=0;j<5;j++){const v=cells[i*5+j];h+=v===null?`<td class="fr">ШИНЭ ОН ${yr()}</td>`:`<td>${esc(v)}</td>`}h+='</tr>'}
+  return h+'</table></div>';
+ }
+ const santaKey=o=>o.kids||o.type==='school'?'kids':o.type;
+ function prepList(st){
+  const o=st.o,items={};st.segs.forEach(x=>{if(x.game&&x.game.props&&x.game.props!=='—')items[x.game.props]=1});
+  return ['Урилга илгээх — урилгаа «Урилга» хэсгээс татаж аваарай','Чанга яригч, микрофон, хөгжмийн жагсаалт','Зураг авах булангийн чимэглэл']
+   .concat(o.screen?['Проектор, ТВ — «Үдэшлэгийн дэлгэц»-ийг урьдчилан туршиж үзэх']:[]).concat(o.santa?['Өвлийн өвгөний хувцас, шуудай, бэлгүүдийг нэрээр нь ангилах']:[])
+   .concat(o.lottery?['Сугалааны бэлгүүд, нэрсийн жагсаалт']:[]).concat(Object.keys(items));
+ }
+ function section(tab,st,print){
+  const o=st.o;let h='';
+  if(tab==='plan'){
+   h+=`<h3 class="pgh">${esc(o.org)} — шинэ жилийн хөтөлбөр</h3><p class="pgm">${fmt(toMin(o.start))}–${fmt(toMin(o.end))} · ${o.n} хүн · ${TN.find(t=>t.id===o.tone).n}</p><ol class="pgtl">`;
+   st.segs.forEach(x=>{h+=`<li><b class="pgt">${fmt(x.start)}</b><div><div class="pgti">${esc(x.t)}</div><div class="pgm">${x.dur} мин${x.game&&x.game.props!=='—'?' · '+esc(x.game.props):''}</div>${x.game?'<span class="pgtag">тоглоом</span>':''}${x.k==='santa'?'<span class="pgtag">Өвлийн өвгөн</span>':''}${x.k==='midnight'?'<span class="pgtag">00:00</span>':''}</div></li>`});
+   h+='</ol>';
+  }else if(tab==='mc'){
+   h+=`<h3 class="pgh">Хөтлөгчийн үг</h3><p class="pgm">${esc(o.host)}${print?'':' · «Хөтлөгчийн суфлер» товчоор утсан дээр том үсгээр уншина.'}</p>`;
+   st.segs.forEach(x=>{const l=mcLine(x,o);if(l)h+=`<div class="pgwho">${fmt(x.start)} · ${esc(x.t)}</div><blockquote>${esc(l)}</blockquote>`});
+  }else if(tab==='santa'){
+   h+='<h3 class="pgh">Өвлийн өвгөний үг</h3>';
+   if(!o.santa)h+='<p class="pgm">«Өвлийн өвгөн ирнэ» сонгоогүй байна — жишээ болгон харуулав.</p>';
+   const k=santaKey(o);h+=`<blockquote>${esc(fill(SANTA[k]||SANTA.corp,o))}</blockquote>`;
+   if(k!=='kids'&&o.kids)h+=`<h4>Хүүхдүүдэд</h4><blockquote>${esc(SANTA.kids)}</blockquote>`;
+   h+='<h4>Бэлэг гардуулах дараалал</h4><ol class="pgol"><li>Хамгийн бага насныхнаас эхэлнэ.</li><li>Бэлэг бүрийн өмнө нэг шүлэг, дуу эсвэл ерөөл хүснэ.</li><li>Сүүлд нь хамт олон, гэр бүлийн хамтын бэлэг.</li><li>Өвлийн өвгөн гарахдаа: «Дараа жил дахиад ирнэ — гэхдээ шүдээ угааж байгаарай!»</li></ol>';
+  }else if(tab==='games'){
+   h+='<h3 class="pgh">Сонгогдсон тоглоомууд</h3><div class="pggs">'+st.games.map(g=>gameCard(g,o)).join('')+'</div>';
+   const spare=GAMES.filter(g=>gameOk(g,o)&&!st.games.includes(g)).slice(0,6);
+   if(spare.length)h+='<h3 class="pgh">Нөөц тоглоом</h3><div class="pggs">'+spare.map(g=>gameCard(g,o)).join('')+'</div>';
+  }else if(tab==='prep'){
+   h+='<h3 class="pgh">Бэлтгэлийн жагсаалт</h3><ul class="pgck">'+prepList(st).map(t=>print?`<li>☐ ${esc(t)}</li>`:`<li><label><input type="checkbox"> ${esc(t)}</label></li>`).join('')+'</ul>';
+  }else if(tab==='bingo'){
+   if(!print)h+='<h3 class="pgh">Хамт олны бинго</h3><p class="pgm">Карт бүр өөр дараалалтай. «Хэвлэх / PDF» дарахад карт бүр тусдаа хуудсанд гарна.</p>';
+   for(let i=1;i<=3;i++)h+=bingoCard(i,o);
+  }
+  return h;
+ }
+ let tab='plan',cur=null;
+ const state=()=>cur||(cur=generate(P()));
+ function render(){q('pg-out').innerHTML=section(tab,state(),false);for(const b of q('pgtabs').children)b.setAttribute('aria-selected',String(b.dataset.tab===tab))}
+ function changed(){cur=null;save();render()}
+ /* ---- асуулга ---- */
+ function build(){
+  q('pgty').innerHTML=TY.map(t=>`<button type="button" class="opt" data-pv="${t.id}"><b>${t.n}</b><span>${t.d}</span></button>`).join('');
+  q('pgto').innerHTML=TN.map(t=>`<button type="button" class="chip" data-pv="${t.id}">${t.n}</button>`).join('');
+  q('pgfl').innerHTML=FL.map(t=>`<button type="button" class="chip" data-pf="${t.id}">${t.n}</button>`).join('');
+  q('pgtabs').innerHTML=TABS.map(t=>`<button type="button" role="tab" data-tab="${t.id}" aria-selected="false">${t.n}</button>`).join('');
+ }
+ function form(){
+  const o=P();
+  for(const b of q('pgty').children)b.setAttribute('aria-pressed',String(b.dataset.pv===o.type));
+  for(const b of q('pgto').children)b.setAttribute('aria-pressed',String(b.dataset.pv===o.tone));
+  for(const b of q('pgfl').children)b.setAttribute('aria-pressed',String(!!o[b.dataset.pf]));
+  for(const k of ['org','n','start','end','host','lead','names']){const el=q('pg-'+k);if(el!==document.activeElement&&el.value!==String(o[k]))el.value=String(o[k])}
+  q('pg-leadl').hidden=o.type!=='corp';
+ }
+ function show(){if(!S.pg){S.pg=fromInv();save()}cur=null;form();render()}
+ /* ---- хэвлэх: хүрээнд (claude.ai) байвал хэвлэх HTML файл татна ---- */
+ function printHtml(){
+  const st=state(),o=st.o,ttl=`${o.org} — шинэ жилийн хөтөлбөр ${yr()}`;
+  const css='body{font:14px/1.5 Montserrat,Arial,sans-serif;color:#111;margin:24px}h3{font-size:20px;margin:28px 0 6px}h4{margin:16px 0 6px}.pgm{color:#444;font-size:13px}ol.pgtl{list-style:none;padding:0}.pgtl li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid #ccc}.pgti{font-weight:700}.pgtag{display:inline-block;font-size:11px;border:1px solid #999;border-radius:9px;padding:0 6px;margin-right:4px}.pgwho{font-size:12px;font-weight:700;text-transform:uppercase;margin-top:12px}blockquote{margin:0 0 8px;padding:6px 12px;border-left:3px solid #000}.pggs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pgg{border:1px solid #999;border-radius:8px;padding:8px;break-inside:avoid}.pgg h4{margin:0}.pgg p{margin:4px 0}.pgck{list-style:none;padding:0}.pgbg{break-before:page}.pgbg table{border-collapse:collapse;width:100%;table-layout:fixed}.pgbg td{border:1.5px solid #000;height:110px;padding:6px;text-align:center;font-size:13px}.pgbg td.fr{background:#eee;font-weight:800}.brand{margin-top:24px;color:#999;font-size:11px}@media print{body{margin:0}}';
+  return `<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(ttl)}</title><style>${css}</style></head><body>`+
+   TABS.map(t=>section(t.id,st,true)).join('')+'<p class="brand">АКУЛ · Шинэ жилийн урилга</p></body></html>';
+ }
+ async function doPrint(){
+  let framed=true;try{framed=window.self!==window.top}catch(e){}
+  if(!framed){let f=q('pgpf');if(f)f.remove();f=document.createElement('iframe');f.id='pgpf';f.title='Хэвлэх хувилбар';f.setAttribute('aria-hidden','true');f.tabIndex=-1;
+   f.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';
+   f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){overlay('Хөтөлбөрөө хэвлэх','Хэвлэх цонх нээгдсэнгүй. Доорх бичвэрийг хуулж ашиглана уу.',null,st2text())}};
+   f.srcdoc=printHtml();document.body.appendChild(f);return}
+  const blob=new Blob([printHtml()],{type:'text/html'});
+  if(await saveFile(`hotolbor-${slug(P().org)}.html`,blob)){toast('Татсан файлаа нээгээд хэвлэх (Ctrl+P) цэснээс PDF болгоно');return}
+  overlay('Хөтөлбөрөө хэвлэх','Хуваарь, хөтлөгчийн үгийг доороос хуулж авна уу.',null,st2text());
+ }
+ const st2text=()=>{const st=state();return st.segs.map(x=>`${fmt(x.start)}  ${x.t} (${x.dur} мин)`).join('\n')+'\n\n'+st.segs.map(x=>{const l=mcLine(x,st.o);return l?`${fmt(x.start)} ${x.t}\n${l}`:''}).filter(Boolean).join('\n\n')};
+ /* ---- үдэшлэгийн дэлгэц ---- */
+ let scm='now',simOff=0,simOn=false,raf=0,parts=[],wAng=0,wSpin=0,countT=0,wishN=0,drawn=[],lastFocus=null;
+ const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()+d.getSeconds()/60+simOff};
+ function scColors(){const Pl=byId(PAL,S.pal),s=q('pgs').style;s.setProperty('--p1',mix(Pl.nt,Pl.bg,.55));s.setProperty('--p2',Pl.nt);s.setProperty('--p3',mix(Pl.nt,'#000000',.6));s.setProperty('--pa',lum(Pl.ac)>110?Pl.ac:'#ffd166')}
+ function openScreen(){
+  state();lastFocus=document.activeElement;scColors();q('pgs').hidden=false;document.documentElement.classList.add('pgopen');q('pgs-t').textContent=`${P().org} · Шинэ оны үдэшлэг ${yr()}`;
+  sizeFx();cancelAnimationFrame(raf);loop();setMode('now');q('pgs-x').focus();
+  try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>0)}catch(e){}
+ }
+ function closeScreen(){if(q('pgs').hidden)return;q('pgs').hidden=true;document.documentElement.classList.remove('pgopen');cancelAnimationFrame(raf);raf=0;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}lastFocus&&lastFocus.focus&&lastFocus.focus()}
+ function setMode(m){
+  scm=m;const el=q('pgs-m');el._h=null;
+  for(const b of document.querySelectorAll('#pgs [data-scm]'))b.setAttribute('aria-pressed',String(b.dataset.scm===m));
+  if(m==='wheel'){el.innerHTML='<canvas id="pgw" width="600" height="600" role="img" aria-label="Сугалааны дугуй"></canvas><div id="pgwin" class="pgs-nx" aria-live="polite"></div><button type="button" class="vb pgs-go" id="pgspin">Эргүүлэх</button>';q('pgspin').addEventListener('click',spin);drawWheel()}
+  else if(m==='mime'){el.innerHTML='<div class="pgs-nx">Үггүй дүрсэл — 60 секунд</div><div class="pgs-big" id="pgmw"></div><div class="pgs-clk" id="pgmt">60</div><button type="button" class="vb pgs-go" id="pgmn">Дараагийн үг</button>';q('pgmw').textContent=MIME[Math.floor(Math.random()*MIME.length)].toUpperCase();countT=performance.now();q('pgmn').addEventListener('click',()=>setMode('mime'))}
+  else if(m==='count'){countT=performance.now();el.innerHTML='<div class="pgs-big pgs-cd" id="pgcd">10</div>'}
+  else if(m==='wish'){wishN=0;el.innerHTML='<div class="pgs-nx">Цохилт бүрт нэг жимс — нэг хүсэл</div><div class="pgs-big" id="pgwn">0 / 12</div><button type="button" class="vb pgs-go" id="pgwb">Цохих</button>';
+   q('pgwb').addEventListener('click',()=>{wishN=Math.min(12,wishN+1);q('pgwn').textContent=wishN+' / 12';burst(14);if(wishN===12){q('pgwn').textContent='ШИНЭ ОНЫ МЭНД!';burst(120)}})}
+  else el.innerHTML='';
+ }
+ const wNames=()=>{const n=names(P());return n.length?n:['Азтан 1','Азтан 2','Азтан 3','Азтан 4','Азтан 5','Азтан 6']};
+ function drawWheel(){
+  const cv=q('pgw');if(!cv)return [];const c=cv.getContext('2d');let N=wNames().filter(x=>!drawn.includes(x));if(!N.length)N=['Бүгд таарсан!'];
+  const R=280,cx=300,cy=300,Pl=byId(PAL,S.pal),cols=[Pl.ac,'#ffd166',Pl.b2,'#4fd1c5','#ff8fab','#9ad0ff'];c.clearRect(0,0,600,600);
+  N.forEach((n,i)=>{const a0=wAng+i/N.length*TAU,a1=wAng+(i+1)/N.length*TAU;c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,R,a0,a1);c.closePath();c.fillStyle=cols[i%cols.length];c.fill();c.strokeStyle='rgba(0,0,0,.15)';c.lineWidth=2;c.stroke();
+   c.save();c.translate(cx,cy);c.rotate((a0+a1)/2);c.fillStyle='#14121a';c.font=`800 ${Math.max(14,Math.min(30,520/N.length))}px Montserrat, sans-serif`;c.textAlign='right';c.textBaseline='middle';c.fillText(n.slice(0,16),R-16,0);c.restore()});
+  c.beginPath();c.arc(cx,cy,34,0,TAU);c.fillStyle='#fff';c.fill();c.fillStyle='#e01e37';c.beginPath();c.moveTo(cx+R-8,cy);c.lineTo(cx+R+18,cy-15);c.lineTo(cx+R+18,cy+15);c.closePath();c.fill();
+  return N;
+ }
+ function spin(){if(wSpin>0)return;wSpin=.6+Math.random()*.4;q('pgwin').textContent=''}
+ function stepWheel(){
+  if(wSpin<=0)return;wAng+=wSpin;wSpin*=.975;
+  if(wSpin<.002){wSpin=0;const N=drawWheel(),a=((-wAng)%TAU+TAU)%TAU,w=N[Math.floor(a/TAU*N.length)%N.length];q('pgwin').textContent='🎉 '+w;if(w!=='Бүгд таарсан!')drawn.push(w);burst(100);return}
+  drawWheel();
+ }
+ function sizeFx(){const cv=q('pgfx'),d=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*d;cv.height=innerHeight*d}
+ function burst(n){const cv=q('pgfx'),W=cv.width,H=cv.height,d=W/innerWidth,cols=['#ffd166','#4fd1c5','#e05a6b','#ffffff','#9ad0ff'];
+  for(let i=0;i<n;i++){const a=Math.random()*TAU,s=(4+Math.random()*10)*d;parts.push({x:W/2,y:H*.45,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6*d,c:cols[i%cols.length],l:1,r:Math.random()*6})}}
+ function loop(){
+  raf=requestAnimationFrame(loop);if(simOn)simOff+=.5;
+  const cv=q('pgfx'),c=cv.getContext('2d'),W=cv.width,H=cv.height,d=W/innerWidth,t=performance.now()/1000,rm=RM.matches;c.clearRect(0,0,W,H);
+  if(!rm){c.fillStyle='rgba(255,255,255,0.7)';for(let i=0;i<70;i++){const x=(i*137.5%100)/100*W+Math.sin(t+i)*10,y=((i*61.8%100)/100*H+t*30*d*(1+i%3))%H;c.beginPath();c.arc(x,y,(1+i%3)*d,0,TAU);c.fill()}}
+  parts=parts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.25*d;p.l-=.012;c.globalAlpha=Math.max(0,p.l);c.fillStyle=p.c;c.save();c.translate(p.x,p.y);c.rotate(p.r+=.2);c.fillRect(-5*d,-2.5*d,10*d,5*d);c.restore();return p.l>0});c.globalAlpha=1;
+  const m=nowM(),el=q('pgs-m'),st=state();
+  if(scm==='now'){
+   let cu=null,nx=null;const segs=st.segs;
+   for(let k=0;k<segs.length;k++){const s0=segs[k].start,s1=s0+segs[k].dur;let mm=m%1440;if(s0>=1440&&mm<720)mm+=1440;if(mm>=s0&&mm<s1){cu=segs[k];nx=segs[k+1]}}
+   if(!cu)nx=segs.find(s=>s.start>m%1440)||segs[0];
+   const h=`<div class="pgs-nx">${cu?'Одоо · '+fmt(cu.start):'Удахгүй'}</div><div class="pgs-now">${esc(cu?cu.t:'Тавтай морилно уу!')}</div>${nx?`<div class="pgs-nx">Дараа нь ${fmt(nx.start)} — ${esc(nx.t)}</div>`:''}<div class="pgs-nx pgs-tm">${fmt(m)}</div>`;
+   if(el._h!==h){el.innerHTML=h;el._h=h}
+  }else if(scm==='clock'){
+   const now=Date.now()+simOff*60000,d=new Date(now),p2=v=>String(v).padStart(2,'0');let h;
+   if(d.getMonth()===0&&d.getDate()===1)h=`<div class="pgs-nx">${d.getFullYear()} он</div><div class="pgs-big">ШИНЭ ОНЫ МЭНД ХҮРГЭЕ!</div>`;
+   else{const left=Math.max(0,Math.floor((new Date(d.getFullYear()+1,0,1).getTime()-now)/1000)),days=Math.floor(left/86400),r=left%86400;
+    h=`<div class="pgs-nx">${d.getFullYear()+1} он хүртэл${days?` ${days} хоног`:''}</div><div class="pgs-clk">${p2(Math.floor(r/3600))}:${p2(Math.floor(r%3600/60))}:${p2(r%60)}</div>`}
+   if(el._h!==h){el.innerHTML=h;el._h=h}
+  }else if(scm==='count'){
+   const e=q('pgcd');if(e){const sec=(performance.now()-countT)/1000,n=10-Math.floor(sec);
+    if(n>0){if(e.textContent!==String(n))e.textContent=n;e.style.transform=rm?'':`scale(${1.3-.3*Math.min(1,(sec%1)*3)})`}
+    else if(!e._done){e._done=1;e.style.transform='';e.classList.remove('pgs-cd');e.textContent='ШИНЭ ОНЫ МЭНД ХҮРГЭЕ!';burst(220);setTimeout(()=>burst(160),600)}}
+  }else if(scm==='mime'){const e=q('pgmt');if(e){const l=Math.max(0,60-Math.floor((performance.now()-countT)/1000));e.textContent=l;e.classList.toggle('low',l<=10)}}
+  else if(scm==='wheel')stepWheel();
+ }
+ /* ---- суфлер ---- */
+ let pi=0,pStart=0,pTimer=0;
+ const pLines=()=>{const st=state();return st.segs.map(x=>({seg:x,line:mcLine(x,st.o)})).filter(x=>x.line)};
+ function openP(){lastFocus=document.activeElement;pi=0;q('pgp').hidden=false;document.documentElement.classList.add('pgopen');showP();clearInterval(pTimer);pTimer=setInterval(tickP,1000);q('pgp-next').focus()}
+ function closeP(){if(q('pgp').hidden)return;q('pgp').hidden=true;document.documentElement.classList.remove('pgopen');clearInterval(pTimer);lastFocus&&lastFocus.focus&&lastFocus.focus()}
+ function showP(){const L=pLines();if(!L.length)return;pi=Math.max(0,Math.min(L.length-1,pi));const c=L[pi],n=L[pi+1];pStart=Date.now();
+  q('pgp-pos').textContent=`${pi+1} / ${L.length} · ${fmt(c.seg.start)} ${c.seg.t}`;
+  q('pgp-b').innerHTML=`<p>${esc(c.line)}</p>`+(n?`<p class="pgp-nx">Дараа нь: ${esc(n.seg.t)} (${fmt(n.seg.start)})</p>`:'');tickP()}
+ function tickP(){const L=pLines(),c=L[pi];if(!c)return;const left=c.seg.dur*60-Math.floor((Date.now()-pStart)/1000),a=Math.abs(left);
+  const e=q('pgp-tm');e.textContent=(left<0?'+':'')+Math.floor(a/60)+':'+String(a%60).padStart(2,'0');e.classList.toggle('low',left<60)}
+ /* ---- горим солих: урилга / хөтөлбөр ---- */
+ function setPm(m){
+  if(m==='pg'&&rec){toast('Видео бичигдэж дуусахыг хүлээнэ үү');return}
+  S.pm=m==='pg'?'pg':'inv';save();
+  for(const b of document.querySelectorAll('[data-pm]'))b.setAttribute('aria-pressed',String(b.dataset.pm===S.pm));
+  document.querySelector('main.app').hidden=S.pm==='pg';q('pg').hidden=S.pm!=='pg';
+  if(S.pm==='pg')show();else{sync();draw()}
+ }
+ function wire(){
+  build();
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if(b){setPm(b.dataset.pm);if(b.dataset.pm==='pg')q('pg').scrollIntoView({block:'start'})}});
+  q('pgty').addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(!b)return;const o=P(),D=DEF[b.dataset.pv];o.type=b.dataset.pv;
+   o.start=D.s;let e2=toMin(D.s)+D.d;if((o.type==='family'||o.type==='friends'))e2=Math.max(e2,1470);o.end=fmt(e2);o.kids=o.type==='school'||o.kids&&o.type!=='corp';o.santa=o.type!=='friends';if(o.type==='corp'&&!o.lead)o.lead='Захирал';form();changed()});
+  q('pgto').addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(!b)return;P().tone=b.dataset.pv;form();changed()});
+  q('pgfl').addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(!b)return;const o=P();o[b.dataset.pf]=!o[b.dataset.pf];form();changed()});
+  for(const k of ['org','n','start','end','host','lead','names'])q('pg-'+k).addEventListener('input',e=>{const o=P(),v=e.target.value;
+   if(k==='n'){if(+v>=2)o.n=Math.min(2000,Math.round(+v))}else if(k==='start'||k==='end'){if(toMin(v)!=null)o[k]=v}else o[k]=v.slice(0,k==='names'?3000:80);
+   if(k==='names'){drawn=[];save();return}changed()});
+  q('pgtabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;render()});
+  q('pgtabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=TABS.findIndex(t=>t.id===tab),n=TABS[(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length];tab=n.id;render();q('pgtabs').querySelector(`[data-tab="${tab}"]`).focus();e.preventDefault()});
+  q('pg-mix').addEventListener('click',()=>{P().seed=1+Math.floor(Math.random()*99999);changed();toast('Өөр тоглоомууд сонгогдлоо')});
+  q('pg-sync').addEventListener('click',()=>{const s=P().seed;S.pg=fromInv();S.pg.seed=s;drawn=[];form();changed();toast('Урилгын мэдээллээс бөглөлөө')});
+  q('pg-print').addEventListener('click',doPrint);
+  q('pg-screen').addEventListener('click',openScreen);q('pgs-x').addEventListener('click',closeScreen);
+  for(const b of document.querySelectorAll('#pgs [data-scm]'))b.addEventListener('click',()=>setMode(b.dataset.scm));
+  q('pgs-sim').addEventListener('click',e=>{simOn=!simOn;e.currentTarget.textContent=simOn?'Туршилт ⏸':'Туршилт ⏩'});
+  q('pg-prompt').addEventListener('click',openP);q('pgp-x').addEventListener('click',closeP);
+  q('pgp-next').addEventListener('click',()=>{pi++;showP()});q('pgp-prev').addEventListener('click',()=>{pi--;showP()});q('pgp-b').addEventListener('click',()=>{pi++;showP()});
+  document.addEventListener('keydown',e=>{
+   if(!q('pgp').hidden){if(e.key==='Escape')closeP();else if(e.key==='ArrowRight'||e.key===' '){pi++;showP();e.preventDefault()}else if(e.key==='ArrowLeft'){pi--;showP();e.preventDefault()}return}
+   if(!q('pgs').hidden&&e.key==='Escape')closeScreen();
+  });
+  addEventListener('resize',()=>{if(!q('pgs').hidden)sizeFx()});
+  window.__pg={generate,state:()=>state(),P,setPm,printHtml,openScreen,closeScreen,openP,closeP,setMode,TY};
+ }
+ return {wire,setPm,valid,show};
+})();
+/* @@pg-end */
+
 function build(){
  $('evs').innerHTML=EV.map(e=>`<button type="button" class="opt" data-v="${e.id}"><b>${e.n}</b><span>${e.d}</span></button>`).join('');
  $('sts').innerHTML=STYN.filter(s=>PROF_ON||s.id!=='prof').map(s=>`<button type="button" class="opt" data-v="${s.id}"><canvas width="216" height="384" aria-hidden="true"></canvas><b>${s.n}</b></button>`).join('');
@@ -5269,7 +5713,7 @@ function fitHint(){const h=meta.b.h<800&&(!!S.dress||S.prog.length>0);document.q
 function kick(){if(!raf)raf=requestAnimationFrame(tick)}
 function draw(){dirty=true;kick()}
 function tick(now){
- raf=0;if(VW.on)return;const g=curGuest();
+ raf=0;if(VW.on||S.pm==='pg')return;const g=curGuest();
  if(dirty){dirty=false;ensureBase(g);ensureQR();if(S.step===1)thumbs();if(S.step===5)qrPanel();selUI();fitHint();$('cv').setAttribute('aria-label',plain(g).replace(/\n+/g,'. '));save()}
  if(!drag)ensureBase(g);
  const an=animOn();
@@ -5905,6 +6349,7 @@ for(const id of ['qdl','qdl2'])$(id).addEventListener('click',qrDownload);
 for(const id of ['qcopy','lcopy'])$(id).addEventListener('click',copyLink);
 $('qview').addEventListener('click',preview);
 mmWire();
+PG.wire();
 $('copy').addEventListener('click',()=>{
  const t=plain(curGuest()),fb=()=>overlay('Мессежийн текст','Доорх текстийг сонгоод хуулна уу.',null,t);
  try{navigator.clipboard.writeText(t).then(()=>toast('Текст хуулагдлаа'),fb)}catch(e){fb()}
@@ -5942,11 +6387,12 @@ function start(d){
  if(!PRE.includes(S.pre))S.pre='Хүндэт';
  if(!DRESS.includes(S.dress))S.dress='';
  for(const k of FIELDS)if(typeof S[k]!=='string')S[k]='';
+ S.pm=S.pm==='pg'?'pg':'inv';S.pg=PG.valid(S.pg);
  S.fx=(Array.isArray(S.fx)?S.fx:['snow']).filter(f=>FXN.some(x=>x.id===f));
  S.stk=(Array.isArray(S.stk)?S.stk:[]).filter(i=>i&&(i.k==='qr'||STK.some(s=>s.id===i.k))&&[i.x,i.y,i.z].every(Number.isFinite)).map(i=>({k:i.k,x:i.x,y:i.y,z:i.z,r:+i.r||0}));
  if(!S.msg&&!S.mEd)S.msg=msgOf();
  S.gi=Number.isInteger(S.gi)?S.gi:-1;S.seed=Number.isFinite(S.seed)?S.seed:3;S.step=Math.max(0,Math.min(NS-1,+S.step||0));
- build();theme();sync();if(S.touched)$('note').hidden=true;draw();fonts();
+ build();theme();sync();if(S.touched)$('note').hidden=true;PG.setPm(S.pm);draw();fonts();
  if(viewHash())openViewer(VW.on&&VW.ed);
 }
 start({});
