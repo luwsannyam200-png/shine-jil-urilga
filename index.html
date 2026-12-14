@@ -415,6 +415,9 @@ input[aria-invalid=true]{border-color:#d1123f;box-shadow:0 0 0 1.5px #d1123f}
         <div class="chips" id="muss" data-k="mus"></div>
         <label style="margin-top:16px">Дуут мэндчилгээний холбоос (заавал биш)<input id="voice" inputmode="url" placeholder="https://..." autocomplete="off"></label>
         <p class="hint">Мэндчилгээгээ утсаараа бичээд Google Drive, YouTube, SoundCloud-д байршуулж холбоосыг нь энд тавибал зочин «Мэндчилгээ сонсох» товчтой болно.</p>
+        <h3>Хэвлэх урилга</h3>
+        <div class="chips"><button type="button" class="chip" id="qar" aria-pressed="false">QR-ээс 3D мод босож ирэх (AR)</button></div>
+        <p class="hint" id="qarh" style="margin-top:10px">Цаасаар хэвлэж тараах бол асаагаарай. QR хар хүрээтэй болж, зочин уншуулахад камерын дүрсэн дээр QR-ийн нүднүүд цааснаас хөөрч гацуур мод болно. Камер ашиглахгүй бол ердийн 3D урилга нээгдэнэ.</p>
         <div class="chips"><button type="button" class="chip" id="qview">3D урилгыг үзэх</button><button type="button" class="chip" id="qcopy">Холбоосыг хуулах</button></div>
         <p class="hint" style="margin-top:12px">QR код энэ сайтын хаягаар нээгдэх тул зочид нэвтрэх шаардлагагүй. Урилгын мэдээлэл QR код дотроо хадгалагддаг тул урилгаа зассаны дараа QR-ээ дахин татаарай.</p>
         <details class="adv"><summary>Сайт өөр хаягаар нээгддэг бол</summary><label>Хуудасны нийтийн холбоос<input id="site" inputmode="url" placeholder="https://…" autocomplete="off"></label></details>
@@ -669,7 +672,7 @@ let S=null,undo='';
 const fresh=()=>{const y=new Date().getFullYear();return{ev:'friends',st:'fire',fm:'story',pal:'cherry',font:'unb',tone:'warm',tEd:false,mEd:false,
  title:'Шинэ жилийн үдэшлэг',msg:'',pre:'Хүндэт',name:'зочин',date:`${y}-12-31`,time:'19:00',place:'Манай гэрт',addr:'Сансар, 12-р байр, 45 тоот',
  host:'Сараа, Бат нар',dress:'Гоёлын хувцас',prog:['Оройн зоог','Бэлэг солилцоо','Караоке'],progX:[],rsvp:`${y}-12-26`,phone:'5550-1234',
- guests:'Болд\nСаруул\nТэмүүлэн',gi:-1,seed:3,step:0,touched:false,fx:['snow'],stk:[],qr:'view',qrMap:'',qrLink:'',mus:'bell',voice:'',site:'',veh:'truck',vm:'pickup',sc:'carry',ink:'',sec:'edu',mm:[],mmR:'ta',mmL:1,mmX:{},mmV:false,rb:false,pm:'inv',pg:null}};
+ guests:'Болд\nСаруул\nТэмүүлэн',gi:-1,seed:3,step:0,touched:false,fx:['snow'],stk:[],qr:'view',qrMap:'',qrLink:'',mus:'bell',voice:'',site:'',veh:'truck',vm:'pickup',sc:'carry',ink:'',sec:'edu',mm:[],mmR:'ta',mmL:1,mmX:{},mmV:false,rb:false,ar:false,pm:'inv',pg:null}};
 const msgFor=s=>byId(EV,s.ev).m[s.tone].split('{year}').join(yearOf(s.date));
 const msgOf=()=>msgFor(S);
 const guests=()=>S.guests.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,80);
@@ -4791,11 +4794,12 @@ function qrData(g){
   case 'map':return S.qrMap.trim()||(locOf()?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(locOf()):'');
   case 'sms':{const n=S.phone.replace(/[^\d+]/g,'');return n?`SMSTO:${n}:${smsMsg(g)}`:''}
   case 'link':return S.qrLink.trim();
-  case 'view':return viewUrl(g);
+  case 'view':return S.ar?arBase()+'#u'+viewDigits(g):viewUrl(g);
  }
  return '';
 }
 function qrHuman(g){
+ if(S.qr==='view'&&S.ar){const q=qc.q;return `Уншуулахад камер асч, хэвлэсэн урилгын QR-ээс 3D гацуур мод босож, машин тойрон явна. Камер ашиглахгүй бол дуутай 3D урилга нээгдэнэ.\nХар хүрээ болон эргэн тойрных нь цагаан зай бүтэн хэвлэгдэх ёстой.${q&&q.n>69?'\nQR нягт байгаа тул урилга дээрээ томоор байрлуулаарай.':''}`}
  if(S.qr==='view'){const q=qc.q;return `Уншуулахад дугтуй нээгдэж, урилга 3D-ээр гарч ирээд хөгжим эгшиглэнэ. Ар талд нь огноо, газар, хөтөлбөр бичигдсэн.\nХөгжим: ${byId(MUS,S.mus).n}${safeUrl(S.voice)?' · дуут мэндчилгээтэй':''}${q&&q.n>69?'\nQR нягт байгаа тул урилга дээрээ томоор байрлуулаарай эсвэл мэндчилгээгээ товчлоорой.':''}`}
  if(S.qr==='cal'){const tm=/^(\d{1,2}):(\d{2})/.exec(hhmm(S.time));const end=tm?p2((+tm[1]+4)%24)+':'+tm[2]:'';const d=pd(S.date);
   return ['Утасны календарт нэмэгдэнэ:',`${S.title} ${yearOf(S.date)}`.trim(),[d?md(d):'',tm?`${hhmm(S.time)}–${end}`:''].filter(Boolean).join(', '),locOf()].filter(Boolean).join('\n')}
@@ -4821,10 +4825,16 @@ function drawQR(c,P){
  const q=qrGet();c.fillStyle='#ffffff';rr(c,-100,-120,200,240,16);c.fill();
  c.textAlign='center';c.textBaseline='middle';
  if(!q){c.fillStyle='#6b6878';c.font='600 20px Montserrat, sans-serif';c.fillText(qc.err==='long'?'Хэт урт':'Мэдээлэл дутуу',0,-20);return}
- const cell=200/(q.n+8);c.save();c.translate(-100+cell*4,-120+cell*4);c.scale(cell,cell);c.fillStyle=qdark(P);c.fill(q.path);c.restore();
+ if(arOn())qrMark(c,q,-88,-112,176,qdark(P));
+ else{const cell=200/(q.n+8);c.save();c.translate(-100+cell*4,-120+cell*4);c.scale(cell,cell);c.fillStyle=qdark(P);c.fill(q.path);c.restore()}
  c.fillStyle=qdark(P);const cap=byId(QRT,S.qr).cap;let fs=22;do{c.font=`700 ${fs}px Montserrat, sans-serif`;fs--}while(c.measureText(cap).width>184&&fs>12);c.fillText(cap,0,98);
 }
 
+/* ---------- AR marker: thick frame + top-left window around the QR (read by ar.html) ---------- */
+const arOn=()=>S.qr==='view'&&S.ar;
+function qrMark(c,q,x,y,L,col){
+ c.save();c.translate(x,y);c.fillStyle=col;c.fillRect(0,0,L,L);c.fillStyle='#ffffff';c.fillRect(L*.1,L*.1,L*.8,L*.8);c.fillRect(L*.025,L*.025,L*.05,L*.05);
+ const m=L*.68/q.n;c.translate(L*.16,L*.16);c.scale(m,m);c.fillStyle=col;c.fill(q.path);c.restore()}
 /* ---------- «АКУЛ» brand mark (small, bottom-left) ---------- */
 function brand(c,x,y,light){
  c.save();c.globalCompositeOperation='source-over';c.font='600 16px Montserrat, sans-serif';c.textBaseline='middle';c.textAlign='left';
@@ -6060,7 +6070,9 @@ function qrPanel(){
  $('qmapl').hidden=S.qr!=='map';$('qlinkl').hidden=S.qr!=='link';$('qviewl').hidden=S.qr!=='view';
  const off=S.qr==='off';$('qrbox').hidden=off;$('qctl').hidden=off;if(off)return;
  const q=qrGet(),c=$('qrc').getContext('2d');c.fillStyle='#ffffff';c.fillRect(0,0,300,300);
- if(q){const cell=300/(q.n+8);c.save();c.translate(cell*4,cell*4);c.scale(cell,cell);c.fillStyle='#111111';c.fill(q.path);c.restore()}
+ if(q&&arOn())qrMark(c,q,18,18,264,'#111111');
+ else if(q){const cell=300/(q.n+8);c.save();c.translate(cell*4,cell*4);c.scale(cell,cell);c.fillStyle='#111111';c.fill(q.path);c.restore()}
+ $('qar').setAttribute('aria-pressed',String(S.ar));
  $('qinfo').textContent=!QRL?'QR үүсгэх сан ачаалагдсангүй. Интернэт холболтоо шалгаад хуудсаа дахин нээнэ үү.':q?qrHuman(curGuest()):qc.err==='long'?'Мэдээлэл QR-д багтахааргүй урт байна. Текстээ товчлоорой.':QMISS[S.qr];
  const it=S.stk.find(i=>i.k==='qr');if(it)$('qsz').value=it.z;
 }
@@ -6172,7 +6184,8 @@ async function qrDownload(){
  if(!q){toast(S.qr==='off'?'Эхлээд QR-ийн төрлөө сонгоорой':'QR-д оруулах мэдээлэл дутуу байна');go(5);return}
  const P=byId(PAL,S.pal),cell=Math.max(4,Math.floor(1000/(q.n+8))),sz=cell*(q.n+8),cv=document.createElement('canvas');cv.width=sz;cv.height=sz+190;
  const c=cv.getContext('2d');c.fillStyle='#ffffff';c.fillRect(0,0,cv.width,cv.height);
- c.save();c.translate(cell*4,cell*4);c.scale(cell,cell);c.fillStyle=qdark(P);c.fill(q.path);c.restore();
+ if(arOn())qrMark(c,q,sz*.06,sz*.06,sz*.88,qdark(P));
+ else{c.save();c.translate(cell*4,cell*4);c.scale(cell,cell);c.fillStyle=qdark(P);c.fill(q.path);c.restore()}
  c.fillStyle=qdark(P);c.textAlign='center';c.textBaseline='middle';
  const t1=`${S.title} ${yearOf(S.date)}`.trim();let fs=46;do{c.font=`700 ${fs}px Montserrat, sans-serif`;fs-=2}while(c.measureText(t1).width>sz-60&&fs>20);
  c.fillText(t1,sz/2,sz+28);c.font='500 32px Montserrat, sans-serif';c.fillText(byId(QRT,S.qr).cap,sz/2,sz+88);c.font='600 16px Montserrat, sans-serif';brand(c,(sz-c.measureText('АКУЛ').width-17)/2,sz+140,true);
@@ -6295,6 +6308,8 @@ const DL=[0,3,5,8,10,13,15];
 function toDigits(b){let o='';for(let i=0;i<b.length;i+=6){const ch=b.slice(i,i+6);let v=0;for(let j=ch.length-1;j>=0;j--)v=v*256+ch[j];o+=String(v).padStart(DL[ch.length],'0')}return o}
 function fromDigits(d){const b=[];let i=0;while(i<d.length){const k=d.length-i>=15?6:DL.indexOf(d.length-i);if(k<1)return null;let v=Number(d.slice(i,i+DL[k]));i+=DL[k];for(let j=0;j<k;j++){b.push(v%256);v=Math.floor(v/256)}if(v)return null}return b}
 const siteBase=()=>(String(S.site||'').trim()||SITE).replace(/#.*$/,'');
+const AR_SITE='https://luwsannyam200-png.github.io/shine-jil-urilga/ar.html';
+const arBase=()=>{const s=String(S.site||'').trim().replace(/#.*$/,'');try{if(s)return new URL('ar.html',s).href}catch(e){}return /claude\.ai\//.test(SITE)?AR_SITE:new URL('ar.html',SITE).href};
 const viewDigits=g=>toDigits(pack(g));
 const viewUrl=g=>siteBase()+'#u'+viewDigits(g);
 
@@ -6761,6 +6776,7 @@ for(const id of ['vid','vid2'])$(id).addEventListener('click',video);
 for(const id of ['qdl','qdl2'])$(id).addEventListener('click',qrDownload);
 for(const id of ['qcopy','lcopy'])$(id).addEventListener('click',copyLink);
 $('qview').addEventListener('click',preview);
+$('qar').addEventListener('click',()=>{S.ar=!S.ar;qc.d=null;sync();draw()});
 mmWire();
 PG.wire();
 $('time').addEventListener('change',e=>{const t=hhmm(e.target.value);if(t){e.target.removeAttribute('aria-invalid');if(t!==S.time){S.time=t;save();sync();draw()}e.target.value=t}else if(e.target.value.trim()){e.target.setAttribute('aria-invalid','true');toast('Цагийг 24 цагаар бичнэ үү, жишээ нь 19:30')}else e.target.removeAttribute('aria-invalid')});
@@ -6797,7 +6813,7 @@ function start(d){
  S.mmR=S.mmR==='chi'?'chi':'ta';S.mmL=[0,1,2].includes(S.mmL)?S.mmL:1;
  S.mm=(Array.isArray(S.mm)?S.mm:[]).filter((id,i,a)=>mmOk(id)&&MM.by[id].lv<=S.mmL&&a.indexOf(id)===i).slice(0,2);
  {const x={},o=S.mmX&&typeof S.mmX==='object'?S.mmX:{};for(const id of Object.keys(o))if(mmOk(id)&&o[id]&&typeof o[id]==='object')x[id]={a:String(o[id].a||'').slice(0,60),b:String(o[id].b||'').slice(0,60)};S.mmX=x}
- S.mmV=S.mmV===true;S.rb=S.rb===true;
+ S.mmV=S.mmV===true;S.rb=S.rb===true;S.ar=S.ar===true;
  if(!PRE.includes(S.pre))S.pre='Хүндэт';
  if(!DRESS.includes(S.dress))S.dress='';
  for(const k of FIELDS)if(typeof S[k]!=='string')S[k]='';
