@@ -133,7 +133,29 @@ def vendorize(html):
     return html
 
 
-def transform_ar(html):
+def extract_r3kit(art):
+    """Урилгын artifact-аас r3Kit (бодит 3D загварууд) болон PAL-ийг гаргаж авна."""
+    i = art.index('function r3Kit(T,R){')
+    j = art.index('{', i); d = 0; st = None; n = len(art)
+    while j < n:
+        c = art[j]
+        if st:
+            if c == '\\': j += 2; continue
+            if c == st: st = None
+        elif c in '"\'`': st = c
+        elif c == '/' and art[j+1] == '/': j = art.index('\n', j); continue
+        elif c == '/' and art[j+1] == '*': j = art.index('*/', j) + 2; continue
+        elif c == '{': d += 1
+        elif c == '}':
+            d -= 1
+            if d == 0: break
+        j += 1
+    kit = art[i:j+1]
+    m = re.search(r'const PAL=\[.*?\n\];', art, re.S)
+    return kit + '\n' + m.group(0).replace('const PAL=', 'const PALF=')
+
+
+def transform_ar(html, art=None):
     """AR туршилтын хуудас (тусдаа artifact) -> site/ar.html"""
     html = sub(html, r'<meta name="claude:search"[^>]*>\s*', '', 'ar claude:search', literal=False)
     html = re.sub(r'<meta name="claude:[^"]*"[^>]*>\s*', '', html)
@@ -145,6 +167,8 @@ def transform_ar(html):
                'let dlx=null;', 'ar dlx', literal=False)
     html = sub(html, 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js', 'vendor/qrcode-generator-1.4.4.js', 'ar qrcode')
     html = sub(html, "'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'", "'./vendor/three-0.170.0.module.min.js'", 'ar three')
+    if '/*@@R3KIT@@*/' in html and art:
+        html = html.replace('/*@@R3KIT@@*/', extract_r3kit(art), 1)
     left = re.findall(r'.{30}(?:window\.claude|claude\.ai/artifact|cdn\.jsdelivr).{30}', html)
     if left:
         sys.exit('[build-site] ar.html-д үлдсэн: ' + ' | '.join(left))
@@ -174,7 +198,7 @@ def main():
     ar_src = os.path.join(ROOT, 'src', 'ar.html')
     if os.path.exists(ar_src):
         with open(os.path.join(a.out, 'ar.html'), 'w', encoding='utf-8') as f:
-            f.write(transform_ar(open(ar_src, encoding='utf-8').read()))
+            f.write(transform_ar(open(ar_src, encoding='utf-8').read(), open(a.src, encoding='utf-8').read()))
     static = os.path.join(ROOT, 'static')
     for name in os.listdir(static):
         shutil.copy2(os.path.join(static, name), os.path.join(a.out, name))
