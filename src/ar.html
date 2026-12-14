@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>QR-ээс босох урилга</title>
-<meta name="claude:search" content="A web augmented-reality test page for a printed New Year invitation. Point the phone camera at a framed QR marker and the QR squares lift off the paper, fly together into a 3D fir tree with ornaments, a snowy ground spreads out and a little car drives around the tree, then the invitation details slide up. Includes a printable test marker and a camera-free demo. Like a WebAR marker tracker or AR greeting card.">
+<meta name="claude:search" content="A web augmented-reality test page for a printed New Year invitation. Point the phone camera at a framed QR marker and the QR squares lift off the paper, fly together into a 3D fir tree with ornaments, a snowy ground spreads out and a little car drives around the tree, then the invitation details slide up. Opened from a printed invitation's QR it shows that invitation's greeting, title and date, with a link to the full animated card. Includes a printable test marker and a camera-free demo. Like a WebAR marker tracker or AR greeting card.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,6 +23,8 @@ h1{font:800 clamp(32px,4.6vw,52px)/1.05 Rubik,Montserrat,sans-serif;letter-spaci
 .lead{margin:0 0 22px;max-width:52ch;font-weight:500}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
 .btn{min-height:48px;padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px;border:1.5px solid color-mix(in srgb,var(--gi) 55%,transparent);background:transparent;color:var(--gi)}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.to{margin:0 0 8px;font-weight:600;font-size:17px}
 .btn.main{background:var(--gi);color:var(--g);border-color:var(--gi)}
 .btn:focus-visible{outline:3px solid var(--gi);outline-offset:3px}
 ol{margin:0;padding-left:22px;display:grid;gap:8px;max-width:52ch}
@@ -32,6 +34,7 @@ ol{margin:0;padding-left:22px;display:grid;gap:8px;max-width:52ch}
 .paper canvas{width:100%;height:auto;display:block;border-radius:6px}
 .paper p{margin:0;font-size:14px;color:var(--mut)}
 .paper .btn{color:var(--g);border-color:var(--line)}
+.home.one{grid-template-columns:minmax(0,1fr);max-width:720px}
 @media(max-width:760px){.home{grid-template-columns:minmax(0,1fr)}}
 .ar{position:fixed;inset:0;background:#000;overflow:hidden;z-index:5}
 .ar video,.ar .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -41,6 +44,8 @@ ol{margin:0;padding-left:22px;display:grid;gap:8px;max-width:52ch}
 .vb{min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(20,18,26,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:700 14px/1.2 Montserrat,sans-serif}
 .vb[aria-pressed=true]{background:#fff;color:#14121a}
 .inv{position:absolute;left:16px;right:16px;bottom:max(22px,env(safe-area-inset-bottom));margin:0 auto;max-width:440px;padding:16px 20px;border-radius:18px;background:#b0102c;color:#fff6f3;text-align:center;box-shadow:0 18px 40px -12px rgba(0,0,0,.6);transition:transform .5s cubic-bezier(.2,.8,.2,1.2),opacity .5s}
+.inv .ito{margin:0 0 4px;font-size:14px;opacity:.9}
+.inv .ilink{display:inline-flex;margin-top:12px;text-decoration:none;background:rgba(255,255,255,.18);color:inherit;border-color:currentColor}
 .inv.off{transform:translateY(30px);opacity:0}
 .inv h2{margin:0;font:800 clamp(20px,5vw,26px)/1.15 Rubik,Montserrat,sans-serif}
 .inv p{margin:6px 0 0;font-weight:600;font-size:15px}
@@ -53,21 +58,23 @@ ol{margin:0;padding-left:22px;display:grid;gap:8px;max-width:52ch}
 
 <main class="home" id="home">
   <section>
-    <h1>QR-ээс босох урилга</h1>
-    <p class="lead">Хэвлэсэн урилгын QR-ийг утасны камерт харуулахад QR-ийн нүднүүд цааснаас хөөрч, гацуур мод болон нийлнэ. Дараа нь цасан талбай дэлгэрч, жижиг машин модыг тойрон явна. Энэ бол эхний туршилт.</p>
+    <p class="to" id="to" hidden></p>
+    <h1 id="h1">QR-ээс босох урилга</h1>
+    <p class="lead" id="lead">Хэвлэсэн урилгын QR-ийг утасны камерт харуулахад QR-ийн нүднүүд цааснаас хөөрч, гацуур мод болон нийлнэ. Дараа нь цасан талбай дэлгэрч, жижиг машин модыг тойрон явна. Энэ бол эхний туршилт.</p>
     <p class="msg" id="msg" role="status" hidden></p>
     <div class="acts">
       <button type="button" class="btn main" id="go-cam">Камер асаах</button>
       <button type="button" class="btn" id="go-sim">Камергүй үзэх</button>
+      <a class="btn" id="go-inv" hidden>Урилгыг нээх</a>
     </div>
-    <ol>
+    <ol id="steps">
       <li>Баруун талын тест маркерыг хэвлэх эсвэл өөр дэлгэц дээр томоор нээнэ.</li>
       <li>Утсан дээрээ «Камер асаах»-ыг дараад камерын зөвшөөрөл өгнө.</li>
       <li>Маркерыг 20–50 см зайнаас, хар хүрээ нь бүтнээрээ харагдахаар чиглүүлнэ.</li>
     </ol>
     <p class="note" id="frame-note" hidden>claude.ai дотор нээгдсэн хуудас камер ашиглах эрхгүй. Камертай туршихын тулд энэ хуудсыг GitHub Pages хуулбараар нээнэ үү. Энд «Камергүй үзэх» горимоор хөдөлгөөнийг нь шалгаж болно.</p>
   </section>
-  <section class="paper" aria-label="Тест маркер">
+  <section class="paper" id="mkbox" aria-label="Тест маркер">
     <canvas id="mk" width="720" height="720" role="img" aria-label="Хар хүрээтэй QR тест маркер"></canvas>
     <p>Хар хүрээ нь камерт цаасны байрлалыг олоход тусална. Зүүн дээд буланд байгаа цагаан нүх чиг баримжааг заана. QR нь урилгын сайтыг нээнэ.</p>
     <button type="button" class="btn" id="mk-dl">Маркерыг зураг болгож татах</button>
@@ -85,7 +92,7 @@ ol{margin:0;padding-left:22px;display:grid;gap:8px;max-width:52ch}
     <button type="button" class="vb" id="again">Дахин</button>
     <button type="button" class="vb" id="dbgb" aria-pressed="false">Оношлох</button>
   </div>
-  <div class="inv off" id="inv" aria-live="polite"><h2>Шинэ жилийн үдэшлэг</h2><p>12-р сарын 31 · 19:00 · Манай гэрт</p></div>
+  <div class="inv off" id="inv" aria-live="polite"><p class="ito" id="ito" hidden></p><h2 id="ih">Шинэ жилийн үдэшлэг</h2><p id="ip">12-р сарын 31 · 19:00 · Манай гэрт</p><a class="vb ilink" id="ilink" hidden>Урилгыг нээх</a></div>
   <p class="hint" id="hint" role="status">Урилгын QR-ийг хар хүрээтэй нь камерт харуулаарай</p>
 </section>
 
@@ -109,7 +116,47 @@ const QRTXT='https://claude.ai/artifact/PDzpuVkQG8bRqwKAryg2bk';
 const FR=.1,WIN=.05,Q0=.16,QW=.68,MARG=.07;
 const FK=+(QS_.get('f')||.7); // focal length as a share of the video's long side (typical phone main camera)
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
-const qr=(()=>{const q=qrcode(0,'M');q.addData(QRTXT);q.make();return q})(),QN=qr.getModuleCount();
+/* ---------- invitation data from #u… (same format as the invitation maker's pack()) ---------- */
+const CP={0x401:0xC0,0x451:0xC1,0x4E8:0xC2,0x4E9:0xC3,0x4AE:0xC4,0x4AF:0xC5,0x2014:0xC6,0xAB:0xC7,0xBB:0xC8,0xB7:0xC9,0x2013:0xCA,0x2026:0xCB,0x201C:0xCC,0x201D:0xCD,0x2116:0xCE,0x2019:0xCF};
+const CPR={};for(const k in CP)CPR[CP[k]]=+k;
+function br(b){let i=0;const o={
+ u(){let n=0,m=1,x;do{if(i>=b.length||m>2**42)throw 0;x=b[i++];n+=(x&127)*m;m*=128}while(x&128);return n},
+ s(){let t='';for(;;){if(i>=b.length||t.length>3000)throw 0;const x=b[i++];if(!x)return t;
+  if(x<128)t+=String.fromCharCode(x);else if(x<0xC0)t+=String.fromCharCode(x+0x390);else if(CPR[x])t+=String.fromCharCode(CPR[x]);
+  else if(x===255){const c=o.u();if(c>0x10FFFF)throw 0;t+=String.fromCodePoint(c)}else throw 0}}};return o}
+const DL=[0,3,5,8,10,13,15];
+function fromDigits(d){const b=[];let i=0;while(i<d.length){const k=d.length-i>=15?6:DL.indexOf(d.length-i);if(k<1)return null;let v=Number(d.slice(i,i+DL[k]));i+=DL[k];for(let j=0;j<k;j++){b.push(v%256);v=Math.floor(v/256)}if(v)return null}return b}
+const p2=n=>String(n).padStart(2,'0');
+const EVT=['Гэр бүлийн шинэ жил','Шинэ оны хүлээн авалт','Шинэ жилийн үдэшлэг','Хүүхдийн шинэ жилийн баяр','Ангийнхны шинэ жил'];
+const PALS=[['#b0102c','#fff6f3'],['#1747d6','#ffffff'],['#0b5a43','#fffaf2'],['#d8126a','#ffffff'],['#ff8a1f','#2a1000'],['#f5f8ff','#0e1a3a'],['#073b3a','#ecfffa']];
+const PRE=['Хүндэт','Эрхэм','Хайрт',''];
+function unpackLite(b){try{
+ if(!b||b.length<8)return null;let c=7;for(let i=0;i<b.length-1;i++)c=(c*31+b[i])%251;if(c!==b[b.length-1])return null;
+ const r=br(b.slice(0,-1)),u=r.u,s=r.s;if(u()!==1)return null;
+ const ev=u();u();u();const pal=u();u();u();const pre=PRE[u()]??'Хүндэт';u();u();u();u();
+ const tm=u(),time=tm?`${p2(Math.floor((tm-1)/60)%24)}:${p2((tm-1)%60)}`:'',dn=u();u();
+ const date=dn?new Date(Math.floor(dn/416)+2000,Math.floor(dn/32)%13-1,dn%32):null;
+ const fl=u(),title=fl&1?s():(EVT[ev]||EVT[2]);if(fl&2)s();const name=s(),place=s();
+ return{pal:PALS[pal]||PALS[0],pre,time,date,title,name,place}}catch(e){return null}}
+const INV=(()=>{const m=/^#u(\d{8,})$/.exec(location.hash);if(!m)return null;const V=unpackLite(fromDigits(m[1]));return V&&Object.assign(V,{digits:m[1]})})();
+const QBASE=INV?location.href.replace(/#.*$/,'')+'#u':'';
+const INV_URL=INV?QRTXT.replace(/#.*$/,'')+'#u'+INV.digits:'';
+const qr=(()=>{
+ if(INV){const mk=ec=>{const x=qrcode(0,ec);x.addData(QBASE,'Byte');x.addData(INV.digits,'Numeric');x.make();return x};try{return mk('M')}catch(e){try{return mk('L')}catch(e2){}}}
+ const q=qrcode(0,'M');q.addData(QRTXT);q.make();return q})(),QN=qr.getModuleCount();
+if(INV){
+ const n=INV.name.trim(),to=n?(INV.pre?`${INV.pre} ${n} ${INV.pre==='Хайрт'?'минь':'танаа'}`:`${n} танаа`):'';
+ const d=INV.date,yr=d?(d.getMonth()===11?d.getFullYear()+1:d.getFullYear()):'';
+ const head=`${INV.title} ${yr}`.trim(),when=[d?`${d.getMonth()+1}-р сарын ${d.getDate()}`:'',INV.time].filter(Boolean).join(', '),line=[when,INV.place].filter(Boolean).join(' · ');
+ document.title=head;$('to').textContent=to;$('to').hidden=!to;$('h1').textContent=head;
+ $('lead').textContent='Урилгын QR дээр утасныхаа камерыг чиглүүлээрэй. QR-ийн нүднүүд цааснаас хөөрч гацуур мод болно.';
+ $('go-cam').textContent='Камераар 3D-ээр харах';$('go-sim').hidden=true;$('mkbox').hidden=true;
+ $('steps').innerHTML='<li>«Камераар 3D-ээр харах»-ыг дараад камерын зөвшөөрөл өгнө.</li><li>Урилгыг ширээн дээр тавиад QR-ийг 20–50 см зайнаас, хар хүрээ нь бүтнээрээ харагдахаар чиглүүлнэ.</li><li>Камер ашиглахгүй бол «Урилгыг нээх»-ээр дуутай 3D урилгаа үзнэ.</li>';
+ for(const id of['go-inv','ilink']){const a=$(id);a.href=INV_URL;a.hidden=false}
+ $('ito').textContent=to;$('ito').hidden=!to;$('ih').textContent=head;$('ip').textContent=line;
+ const inv=$('inv');inv.style.background=INV.pal[0];inv.style.color=INV.pal[1];
+ document.querySelector('.home').classList.add('one');
+}
 
 function brand(c,x,y,s){c.save();c.globalAlpha=.4;c.fillStyle='#8a8796';c.font=`600 ${16*s}px Montserrat, sans-serif`;c.textBaseline='middle';
  const r=6*s,cx=x+r,cy=y;c.beginPath();c.moveTo(cx,cy-r);c.quadraticCurveTo(cx,cy,cx+r,cy);c.quadraticCurveTo(cx,cy,cx,cy+r);c.quadraticCurveTo(cx,cy,cx-r,cy);c.quadraticCurveTo(cx,cy,cx,cy-r);c.fill();
@@ -320,8 +367,10 @@ function sim(){
  const s=new T.Scene();s.background=new T.Color('#2b211c');s.add(new T.HemisphereLight('#fff4e6','#3a2a20',2.2));
  const wood=cvsTex(512,512,(c,W)=>{c.fillStyle='#6e4a32';c.fillRect(0,0,W,W);for(let i=0;i<70;i++){c.fillStyle=`rgba(${i%2?40:120},${i%2?24:80},${i%2?14:50},.18)`;c.fillRect(0,(i*37)%W,W,3+(i%5)*2)}});wood.wrapS=wood.wrapT=T.RepeatWrapping;wood.repeat.set(3,3);
  const table=new T.Mesh(new T.PlaneGeometry(12,12),new T.MeshStandardMaterial({map:wood,roughness:.8}));table.rotation.x=-Math.PI/2;table.position.y=-.002;s.add(table);
- const mk=document.createElement('canvas');mk.width=mk.height=1024;drawMarker(mk,true);const mt=new T.CanvasTexture(mk);mt.colorSpace=T.SRGBColorSpace;mt.anisotropy=8;
- const paper=new T.Mesh(new T.PlaneGeometry(1+2*MARG,1+2*MARG),new T.MeshStandardMaterial({map:mt,roughness:.9}));paper.rotation.x=-Math.PI/2;paper.rotation.z=.3;s.add(paper);
+ const ST=window.__simTex,mk=ST?ST.cv:document.createElement('canvas');if(!ST){mk.width=mk.height=1024;drawMarker(mk,true)}const mt=new T.CanvasTexture(mk);mt.colorSpace=T.SRGBColorSpace;mt.anisotropy=8;
+ /* test hook: window.__simTex={cv,L,cx,cy} lays a whole printed invitation on the table, its QR frame (side L px, centre cx,cy) at the origin */
+ const pw=ST?mk.width/ST.L:1+2*MARG,ph=ST?mk.height/ST.L:1+2*MARG,pg=new T.Group();pg.rotation.y=-.3;s.add(pg);
+ const paper=new T.Mesh(new T.PlaneGeometry(pw,ph),new T.MeshStandardMaterial({map:mt,roughness:.9}));paper.rotation.x=-Math.PI/2;if(ST)paper.position.set((mk.width/2-ST.cx)/ST.L,0,(mk.height/2-ST.cy)/ST.L);pg.add(paper);
  const f=FK*Math.max(w,h),c=new T.PerspectiveCamera(2*Math.atan(h/2/f)*180/Math.PI,w/h,.01,50);
  return{el:cv,w,h,tick(now){window.__gt=()=>{c.updateMatrixWorld();return new T.Vector3().applyMatrix4(c.matrixWorldInverse).toArray().map(x=>+x.toFixed(3))};const az=.5*Math.sin(now*.21),tl=(32+18*Math.sin(now*.33))*Math.PI/180,d=2.2+.5*Math.sin(now*.17);
    c.position.set(d*Math.sin(tl)*Math.sin(az),d*Math.cos(tl),d*Math.sin(tl)*Math.cos(az));c.lookAt(.06*Math.sin(now*.5),0,.06*Math.cos(now*.4));r.render(s,c)},stop(){r.dispose()}};

@@ -5,6 +5,9 @@ const base=process.argv[2]||'http://localhost:8765/',out=process.argv[3]||'/tmp/
  const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];
  p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});p.on('requestfailed',r=>errs.push('fail '+r.url()));
  await p.goto(base+'ar.html',{waitUntil:'networkidle'});await p.screenshot({path:path.join(out,'ar-home.png')});
+ const OLDH='#u000000000000513003302829981697096595288721653190940147787520186507572841472000767469396768194204222202001193708162097196049137271742752192080067769376194203673997998176476451020960000758609944754054070152082741000000003420978000000067240195062';await p.goto(base+'ar.html'+OLDH,{waitUntil:'networkidle'});await p.waitForTimeout(600);
+ const hi=await p.evaluate(()=>({to:(document.getElementById('to')||{}).textContent,link:(document.getElementById('go-inv')||{}).href}));
+ console.log((/Хүндэт зочин/.test(hi.to||'')&&/#u\d+/.test(hi.link||'')?'OK   ':'FAIL ')+'AR хуудас урилгын #u…-г уншина: '+hi.to);
  await p.goto(base+'ar.html?sim',{waitUntil:'networkidle'});await p.waitForTimeout(9000);
  const st=await p.evaluate(()=>window.__ar);await p.screenshot({path:path.join(out,'ar-sim.png')});
  console.log((st&&st.found>0?'OK   ':'FAIL ')+'AR симуляцид маркер илэрлээ: '+JSON.stringify(st&&{found:st.found,vis:st.vis,ms:st.ms,fps:st.fps}));
