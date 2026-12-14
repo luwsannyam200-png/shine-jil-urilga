@@ -1,0 +1,362 @@
+<!doctype html><html lang="mn"><head><meta charset="utf-8"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#b0102c"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>QR-ээс босох урилга</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Rubik:wght@700;800&display=swap">
+<style>
+/* VOICE occasion, but this is a test tool: calm, clear
+   IDEA a printed invitation whose QR comes alive on the table
+   PICTURE the framed test marker itself, large, on a paper card
+   COLOUR cherry red ground of the invitation site, white paper, ink black, mint accent
+   TYPE Rubik 800 display + Montserrat text
+   LAYOUT laptop: text and buttons left, marker card right; phone: title, buttons, marker */
+:root{color-scheme:light;--g:#b0102c;--gi:#fff6f3;--ink:#17151f;--mut:#5b5869;--card:#fff;--line:#e3dfe8;--ac:#3ef0bd}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--g);color:var(--gi);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+.home{max-width:1240px;margin:0 auto;padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start}
+h1{font:800 clamp(32px,4.6vw,52px)/1.05 Rubik,Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+.lead{margin:0 0 22px;max-width:52ch;font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.btn{min-height:48px;padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px;border:1.5px solid color-mix(in srgb,var(--gi) 55%,transparent);background:transparent;color:var(--gi)}
+.btn.main{background:var(--gi);color:var(--g);border-color:var(--gi)}
+.btn:focus-visible{outline:3px solid var(--gi);outline-offset:3px}
+ol{margin:0;padding-left:22px;display:grid;gap:8px;max-width:52ch}
+.note{margin:20px 0 0;padding:12px 14px;border-radius:12px;background:rgba(0,0,0,.2);font-size:14px;max-width:56ch}
+.msg{margin:0 0 18px;padding:12px 14px;border-radius:12px;background:var(--gi);color:var(--ink);font-weight:600;font-size:15px;max-width:56ch}
+.paper{background:var(--card);color:var(--ink);border-radius:18px;padding:18px;display:grid;gap:12px;box-shadow:0 30px 60px -24px rgba(0,0,0,.5)}
+.paper canvas{width:100%;height:auto;display:block;border-radius:6px}
+.paper p{margin:0;font-size:14px;color:var(--mut)}
+.paper .btn{color:var(--g);border-color:var(--line)}
+@media(max-width:760px){.home{grid-template-columns:minmax(0,1fr)}}
+.ar{position:fixed;inset:0;background:#000;overflow:hidden;z-index:5}
+.ar video,.ar .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#gl,#dbg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.top{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));display:flex;gap:8px;flex-wrap:wrap}
+.top .sp{flex:1}
+.vb{min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(20,18,26,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:700 14px/1.2 Montserrat,sans-serif}
+.vb[aria-pressed=true]{background:#fff;color:#14121a}
+.inv{position:absolute;left:16px;right:16px;bottom:max(22px,env(safe-area-inset-bottom));margin:0 auto;max-width:440px;padding:16px 20px;border-radius:18px;background:#b0102c;color:#fff6f3;text-align:center;box-shadow:0 18px 40px -12px rgba(0,0,0,.6);transition:transform .5s cubic-bezier(.2,.8,.2,1.2),opacity .5s}
+.inv.off{transform:translateY(30px);opacity:0}
+.inv h2{margin:0;font:800 clamp(20px,5vw,26px)/1.15 Rubik,Montserrat,sans-serif}
+.inv p{margin:6px 0 0;font-weight:600;font-size:15px}
+.hint{position:absolute;left:16px;right:16px;bottom:max(22px,env(safe-area-inset-bottom));margin:0 auto;max-width:420px;text-align:center;padding:12px 16px;border-radius:14px;background:rgba(20,18,26,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-weight:600;font-size:15px}
+.aim{position:absolute;left:50%;top:50%;width:min(58vw,58vh);aspect-ratio:1;transform:translate(-50%,-50%);border:3px dashed rgba(255,255,255,.7);border-radius:18px;pointer-events:none}
+.ov{position:fixed;inset:0;z-index:9;background:rgba(10,8,20,.75);display:grid;place-items:center;padding:16px}
+.ov .paper{width:min(460px,100%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<main class="home" id="home">
+  <section>
+    <h1>QR-ээс босох урилга</h1>
+    <p class="lead">Хэвлэсэн урилгын QR-ийг утасны камерт харуулахад QR-ийн нүднүүд цааснаас хөөрч, гацуур мод болон нийлнэ. Дараа нь цасан талбай дэлгэрч, жижиг машин модыг тойрон явна. Энэ бол эхний туршилт.</p>
+    <p class="msg" id="msg" role="status" hidden></p>
+    <div class="acts">
+      <button type="button" class="btn main" id="go-cam">Камер асаах</button>
+      <button type="button" class="btn" id="go-sim">Камергүй үзэх</button>
+    </div>
+    <ol>
+      <li>Баруун талын тест маркерыг хэвлэх эсвэл өөр дэлгэц дээр томоор нээнэ.</li>
+      <li>Утсан дээрээ «Камер асаах»-ыг дараад камерын зөвшөөрөл өгнө.</li>
+      <li>Маркерыг 20–50 см зайнаас, хар хүрээ нь бүтнээрээ харагдахаар чиглүүлнэ.</li>
+    </ol>
+    <p class="note" id="frame-note" hidden>claude.ai дотор нээгдсэн хуудас камер ашиглах эрхгүй. Камертай туршихын тулд энэ хуудсыг GitHub Pages хуулбараар нээнэ үү. Энд «Камергүй үзэх» горимоор хөдөлгөөнийг нь шалгаж болно.</p>
+  </section>
+  <section class="paper" aria-label="Тест маркер">
+    <canvas id="mk" width="720" height="720" role="img" aria-label="Хар хүрээтэй QR тест маркер"></canvas>
+    <p>Хар хүрээ нь камерт цаасны байрлалыг олоход тусална. Зүүн дээд буланд байгаа цагаан нүх чиг баримжааг заана. QR нь урилгын сайтыг нээнэ.</p>
+    <button type="button" class="btn" id="mk-dl">Маркерыг зураг болгож татах</button>
+  </section>
+</main>
+
+<section class="ar" id="ar" hidden aria-label="AR харагдац">
+  <div id="bgw"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <canvas id="dbg" aria-hidden="true" hidden></canvas>
+  <div class="aim" id="aim"></div>
+  <div class="top">
+    <button type="button" class="vb" id="back">← Буцах</button>
+    <span class="sp"></span>
+    <button type="button" class="vb" id="again">Дахин</button>
+    <button type="button" class="vb" id="dbgb" aria-pressed="false">Оношлох</button>
+  </div>
+  <div class="inv off" id="inv" aria-live="polite"><h2>Шинэ жилийн үдэшлэг</h2><p>12-р сарын 31 · 19:00 · Манай гэрт</p></div>
+  <p class="hint" id="hint" role="status">Урилгын QR-ийг хар хүрээтэй нь камерт харуулаарай</p>
+</section>
+
+<div class="ov" id="ov" hidden>
+  <div class="paper" role="dialog" aria-modal="true" aria-labelledby="ovt">
+    <h2 id="ovt" style="margin:0;font:800 22px/1.2 Rubik,sans-serif">Маркерыг хадгалах</h2>
+    <p>Зураг дээр удаан дарж (утсанд) эсвэл баруун товшоод (компьютерт) хадгална уу.</p>
+    <img id="ovi" alt="Тест маркер" style="width:100%;border-radius:8px">
+    <button type="button" class="btn" id="ovc">Хаах</button>
+  </div>
+</div>
+
+<script src="vendor/qrcode-generator-1.4.4.js"></script>
+<script type="module">
+import * as T from './vendor/three-0.170.0.module.min.js';
+{
+const $=id=>document.getElementById(id);
+const QS_=new URLSearchParams(location.search);
+const QRTXT=new URL('./',location.href).href;
+/* marker geometry, in units of the frame's outer side (=1) */
+const FR=.1,WIN=.05,Q0=.16,QW=.68,MARG=.07;
+const FK=+(QS_.get('f')||.7); // focal length as a share of the video's long side (typical phone main camera)
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const qr=(()=>{const q=qrcode(0,'M');q.addData(QRTXT);q.make();return q})(),QN=qr.getModuleCount();
+
+function brand(c,x,y,s){c.save();c.globalAlpha=.4;c.fillStyle='#8a8796';c.font=`600 ${16*s}px Montserrat, sans-serif`;c.textBaseline='middle';
+ const r=6*s,cx=x+r,cy=y;c.beginPath();c.moveTo(cx,cy-r);c.quadraticCurveTo(cx,cy,cx+r,cy);c.quadraticCurveTo(cx,cy,cx,cy+r);c.quadraticCurveTo(cx,cy,cx-r,cy);c.quadraticCurveTo(cx,cy,cx,cy-r);c.fill();
+ c.fillText('АКУЛ',x+2*r+5*s,cy+s);c.restore()}
+function drawMarker(cv,brandOn){
+ const S=cv.width,c=cv.getContext('2d'),L=S/(1+2*MARG),o=MARG*L,X=v=>Math.round(o+v*L);
+ c.fillStyle='#fff';c.fillRect(0,0,S,S);c.fillStyle='#111';c.fillRect(X(0),X(0),X(1)-X(0),X(1)-X(0));
+ c.fillStyle='#fff';c.fillRect(X(FR),X(FR),X(1-FR)-X(FR),X(1-FR)-X(FR));
+ c.fillRect(X(FR/2-WIN/2),X(FR/2-WIN/2),X(FR/2+WIN/2)-X(FR/2-WIN/2),X(FR/2+WIN/2)-X(FR/2-WIN/2));
+ c.fillStyle='#111';const m=QW/QN;
+ for(let r=0;r<QN;r++)for(let k=0;k<QN;k++)if(qr.isDark(r,k)){const x0=X(Q0+k*m),x1=X(Q0+(k+1)*m),y0=X(Q0+r*m),y1=X(Q0+(r+1)*m);c.fillRect(x0,y0,x1-x0,y1-y0)}
+ if(brandOn){const s=S/900;brand(c,S-o-80*s,S-o/2,s)}
+}
+drawMarker($('mk'),true);
+
+/* ---------- download ---------- */
+let dlx=null;
+$('mk-dl').onclick=async()=>{
+ const cv=document.createElement('canvas');cv.width=cv.height=2048;drawMarker(cv,true);
+ const b=await new Promise(r=>cv.toBlob(r,'image/png'));
+ if(dlx&&b){try{await dlx.save({filename:'akul-ar-marker.png',data:b});return}catch(e){if(e&&(e.code==='declined'||e.code==='rate_limited'))return}}
+ if(b&&window.top===window.self){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='akul-ar-marker.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return}
+ $('ovi').src=cv.toDataURL('image/png');$('ov').hidden=false;
+};
+$('ovc').onclick=()=>{$('ov').hidden=true};
+let framed=false;try{framed=window.top!==window.self}catch(e){framed=true}
+$('frame-note').hidden=!framed;
+
+/* ---------- linear algebra ---------- */
+function homog(src,dst){const A=[],b=[];for(let i=0;i<4;i++){const[x,y]=src[i],[u,v]=dst[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}
+ for(let i=0;i<8;i++){let p=i;for(let j=i+1;j<8;j++)if(Math.abs(A[j][i])>Math.abs(A[p][i]))p=j;[A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];if(Math.abs(A[i][i])<1e-12)return null;
+  for(let j=i+1;j<8;j++){const k=A[j][i]/A[i][i];for(let c=i;c<8;c++)A[j][c]-=k*A[i][c];b[j]-=k*b[i]}}
+ const h=Array(8);for(let i=7;i>=0;i--){let x=b[i];for(let c=i+1;c<8;c++)x-=A[i][c]*h[c];h[i]=x/A[i][i]}return[...h,1]}
+const hp=(h,x,y)=>{const w=h[6]*x+h[7]*y+h[8];return[(h[0]*x+h[1]*y+h[2])/w,(h[3]*x+h[4]*y+h[5])/w]};
+const UNIT=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]];
+
+/* ---------- marker detection: thick dark square frame ---------- */
+const D={w:0,h:0,cv:document.createElement('canvas')};D.ctx=D.cv.getContext('2d',{willReadFrequently:true});
+function detAlloc(w,h){D.w=w;D.h=h;D.cv.width=w;D.cv.height=h;const n=w*h;D.g=new Uint8Array(n);D.ii=new Float64Array((w+1)*(h+1));D.bin=new Uint8Array(n);D.lab=new Int32Array(n);D.stk=new Int32Array(n)}
+function detect(src,sw,sh){
+ const sc=Math.min(1,640/Math.max(sw,sh)),w=Math.round(sw*sc),h=Math.round(sh*sc);if(w!==D.w||h!==D.h)detAlloc(w,h);
+ D.ctx.drawImage(src,0,0,w,h);const d=D.ctx.getImageData(0,0,w,h).data,g=D.g,ii=D.ii,W1=w+1,bin=D.bin,lab=D.lab,stk=D.stk;
+ for(let i=0,p=0;i<w*h;i++,p+=4)g[i]=(d[p]*77+d[p+1]*150+d[p+2]*29)>>8;
+ for(let y=0;y<h;y++){let row=0;for(let x=0;x<w;x++){row+=g[y*w+x];ii[(y+1)*W1+x+1]=ii[y*W1+x+1]+row}}
+ const r=Math.max(8,Math.round(Math.max(w,h)/10));
+ for(let y=0;y<h;y++){const y0=Math.max(0,y-r),y1=Math.min(h,y+r+1);for(let x=0;x<w;x++){const x0=Math.max(0,x-r),x1=Math.min(w,x+r+1),n=(x1-x0)*(y1-y0),s=ii[y1*W1+x1]-ii[y0*W1+x1]-ii[y1*W1+x0]+ii[y0*W1+x0];bin[y*w+x]=g[y*w+x]*n<s-14*n?1:0}}
+ lab.fill(0);const comps=[];let id=0;
+ for(let i=0;i<w*h;i++){if(!bin[i]||lab[i])continue;id++;let sp=0;stk[sp++]=i;lab[i]=id;let n=0,mnx=w,mxx=0,mny=h,mxy=0;
+  while(sp){const j=stk[--sp];n++;const x=j%w,y=(j-x)/w;if(x<mnx)mnx=x;if(x>mxx)mxx=x;if(y<mny)mny=y;if(y>mxy)mxy=y;
+   if(x>0&&bin[j-1]&&!lab[j-1]){lab[j-1]=id;stk[sp++]=j-1}if(x<w-1&&bin[j+1]&&!lab[j+1]){lab[j+1]=id;stk[sp++]=j+1}
+   if(y>0&&bin[j-w]&&!lab[j-w]){lab[j-w]=id;stk[sp++]=j-w}if(y<h-1&&bin[j+w]&&!lab[j+w]){lab[j+w]=id;stk[sp++]=j+w}}
+  const bw=mxx-mnx+1,bh=mxy-mny+1;
+  if(bw>=24&&bh>=24&&n>=150&&mnx>0&&mny>0&&mxx<w-1&&mxy<h-1&&n<bw*bh*.6)comps.push({id,n,mnx,mxx,mny,mxy,a:bw*bh})}
+ comps.sort((a,b)=>b.a-a.a);
+ let alt=null;
+ for(const c of comps.slice(0,8)){const q=quadOf(c,w,h);if(!q)continue;const o={pts:q.Q.map(p=>[(p[0]+.5)/sc,(p[1]+.5)/sc]),rot:q.rot};if(q.rot>=0)return o;alt=alt||o}
+ return alt;
+}
+function quadOf(c,w,h){
+ const lab=D.lab,bin=D.bin,B=[];let cx=0,cy=0;
+ for(let y=c.mny;y<=c.mxy;y++)for(let x=c.mnx;x<=c.mxx;x++){const j=y*w+x;if(lab[j]!==c.id)continue;
+  if(lab[j-1]!==c.id||lab[j+1]!==c.id||lab[j-w]!==c.id||lab[j+w]!==c.id){B.push(x,y);cx+=x;cy+=y}}
+ const nb=B.length/2;if(nb<40)return null;cx/=nb;cy/=nb;
+ const far=(px,py)=>{let b=-1,bi=0;for(let i=0;i<B.length;i+=2){const dd=(B[i]-px)**2+(B[i+1]-py)**2;if(dd>b){b=dd;bi=i}}return bi};
+ const i1=far(cx,cy),p1=[B[i1],B[i1+1]],i2=far(p1[0],p1[1]),p2=[B[i2],B[i2+1]],dx=p2[0]-p1[0],dy=p2[1]-p1[1];
+ let mx=0,mn=0,i3=-1,i4=-1;
+ for(let i=0;i<B.length;i+=2){const s=(B[i]-p1[0])*dy-(B[i+1]-p1[1])*dx;if(s>mx){mx=s;i3=i}if(s<mn){mn=s;i4=i}}
+ if(i3<0||i4<0)return null;
+ let Q=[p1,[B[i3],B[i3+1]],p2,[B[i4],B[i4+1]]];
+ const area=q=>{let s=0;for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4];s+=a[0]*b[1]-b[0]*a[1]}return s/2};
+ if(area(Q)<0)Q=[Q[0],Q[3],Q[2],Q[1]];
+ const A=area(Q),ratio=c.n/A;if(ratio<.2||ratio>.5)return null;
+ const sides=Q.map((a,i)=>Math.hypot(Q[(i+1)%4][0]-a[0],Q[(i+1)%4][1]-a[1]));if(Math.min(...sides)<Math.max(...sides)*.2)return null;
+ for(let i=0;i<4;i++){const a=Q[i],b=Q[(i+1)%4],e=Q[(i+2)%4];if((b[0]-a[0])*(e[1]-b[1])-(b[1]-a[1])*(e[0]-b[0])<=0)return null}
+ const mxc=Math.round((Q[0][0]+Q[1][0]+Q[2][0]+Q[3][0])/4),myc=Math.round((Q[0][1]+Q[1][1]+Q[2][1]+Q[3][1])/4);if(lab[myc*w+mxc]===c.id)return null;
+ /* refine each corner by fitting straight lines to the outer edges */
+ const ms=sides.reduce((a,b)=>a+b)/4,tol=Math.max(1.2,ms*.03),L=[];
+ for(let k=0;k<4;k++){const a=Q[k],b=Q[(k+1)%4],ex=b[0]-a[0],ey=b[1]-a[1],l2=ex*ex+ey*ey,l=Math.sqrt(l2);let n=0,sx=0,sy=0,sxx=0,syy=0,sxy=0;
+  for(let i=0;i<B.length;i+=2){const px=B[i]-a[0],py=B[i+1]-a[1],t=(px*ex+py*ey)/l2;if(t<.12||t>.88)continue;if(Math.abs(px*ey-py*ex)/l>tol)continue;n++;sx+=B[i];sy+=B[i+1];sxx+=B[i]*B[i];syy+=B[i+1]*B[i+1];sxy+=B[i]*B[i+1]}
+  if(n<5){L.length=0;break}const mxx=sx/n,myy=sy/n,cxx=sxx/n-mxx*mxx,cyy=syy/n-myy*myy,cxy=sxy/n-mxx*myy,th=.5*Math.atan2(2*cxy,cxx-cyy);L.push([mxx,myy,Math.cos(th),Math.sin(th)])}
+ if(L.length===4){const R=[];for(let k=0;k<4;k++){const p=L[(k+3)%4],q=L[k],den=p[2]*q[3]-p[3]*q[2];if(Math.abs(den)<1e-6){R.length=0;break}
+   const s=((q[0]-p[0])*q[3]-(q[1]-p[1])*q[2])/den,pt=[p[0]+s*p[2],p[1]+s*p[3]];if(Math.hypot(pt[0]-Q[k][0],pt[1]-Q[k][1])>Math.max(3,ms*.05)){R.length=0;break}R.push(pt)}
+  if(R.length===4)Q=R}
+ /* orientation: the white window sits in the top-left corner of the frame */
+ const H=homog(UNIT,Q);if(!H)return null;let rot=-1;
+ {const dk=(u,v)=>{const[x0,y0]=hp(H,u,v);let s=0,n=0;for(let yy=-1;yy<=1;yy++)for(let xx=-1;xx<=1;xx++){const x=Math.round(x0)+xx,y=Math.round(y0)+yy;if(x>=0&&y>=0&&x<w&&y<h){s+=bin[y*w+x];n++}}return n?s/n:1};
+  /* the band must be dark along every side and the gap inside it light */
+  for(const[u,v]of[[0,-.45],[.45,0],[0,.45],[-.45,0]])if(dk(u,v)<.6)return null;
+  for(const[u,v]of[[0,-.37],[.37,0],[0,.37],[-.37,0],[-.37,-.37],[.37,.37]])if(dk(u,v)>.4)return null;
+  const cs=[[-.45,-.45],[.45,-.45],[.45,.45],[-.45,.45]].map(p=>dk(p[0],p[1])),lo=Math.min(...cs),k=cs.indexOf(lo),oth=cs.filter((_,i)=>i!==k);
+  if(lo<.4&&Math.min(...oth)>.6)rot=k}
+ return{Q,rot};
+}
+
+/* ---------- pose from the four frame corners ---------- */
+function poseOf(P,f,cx,cy){
+ const h=homog(UNIT,P);if(!h)return null;
+ const ki=(a,b,c)=>[(a-cx*c)/f,(b-cy*c)/f,c],h1=ki(h[0],h[3],h[6]),h2=ki(h[1],h[4],h[7]),h3=ki(h[2],h[5],h[8]);
+ const nr=v=>Math.hypot(v[0],v[1],v[2]),lam=2/(nr(h1)+nr(h2));let r1=h1.map(x=>x*lam),r2=h2.map(x=>x*lam);const t=h3.map(x=>x*lam);
+ if(t[2]<=0)return null;
+ const cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];r1=r1.map(x=>x/nr(r1));let r3=cr(r1,r2);r3=r3.map(x=>x/nr(r3));r2=cr(r3,r1);
+ return new T.Matrix4().set(r1[0],r2[0],r3[0],t[0],-r1[1],-r2[1],-r3[1],-t[1],-r1[2],-r2[2],-r3[2],-t[2],0,0,0,1);
+}
+
+/* ---------- 3D scene ---------- */
+const gl=$('gl'),R=new T.WebGLRenderer({canvas:gl,alpha:true,antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.outputColorSpace=T.SRGBColorSpace;R.setClearColor(0,0);
+const scene=new T.Scene(),cam=new T.PerspectiveCamera();cam.matrixAutoUpdate=false;cam.matrixWorldAutoUpdate=false;
+scene.add(new T.HemisphereLight(0xffffff,0x5a6b80,1.5));
+const anchor=new T.Group();anchor.matrixAutoUpdate=false;anchor.visible=false;scene.add(anchor);
+const up=new T.Group();up.rotation.x=-Math.PI/2;anchor.add(up); // local y = out of the paper, local z = towards the marker's bottom edge
+const sun=new T.DirectionalLight(0xffffff,2.4);sun.position.set(.6,2,1.2);up.add(sun);up.add(sun.target);
+const std=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.6},o));
+const mesh=(g,m)=>new T.Mesh(g,m);
+const cvsTex=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t};
+const blobTex=cvsTex(128,128,(c,w)=>{const g=c.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,w,w)});
+const blob=(rx,rz)=>{const m=mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:blobTex,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.scale.set(rx*2,rz*2,1);m.position.y=.004;return m};
+
+const TH=.92,TR=.33;
+let rs=7;const rnd=()=>(rs=rs*16807%2147483647)/2147483647;
+const mods=[];const mm=QW/QN;
+for(let r=0;r<QN;r++)for(let k=0;k<QN;k++)if(qr.isDark(r,k))mods.push([Q0+(k+.5)*mm-.5,Q0+(r+.5)*mm-.5]);
+const NC=mods.length,maxd=Math.max(...mods.map(p=>Math.hypot(p[0],p[1])));
+const tsz=Math.sqrt(Math.PI*TR*Math.hypot(TR,TH)/NC)*1.25;
+const ORN=['#e8243c','#ffd166','#4fc3f7','#ffffff','#ff86d8'];
+const C=mods.map((p,i)=>{
+ const v=(i+.5)/NC,y=TH*(1-Math.sqrt(1-v*.96)),a=i*2.39996,tier=(y/TH*4.5)%1,rr=TR*(1-y/TH)*(.78+.32*(1-tier))+tsz*.3;
+ const orn=i%6===0,col=new T.Color(orn?ORN[(i/6|0)%ORN.length]:new T.Color('#1d6e43').lerp(new T.Color('#36a862'),rnd()).getStyle());
+ return{s:new T.Vector3(p[0],0,p[1]),g:new T.Vector3(Math.cos(a)*rr,y+tsz*.4,Math.sin(a)*rr),d:1-Math.hypot(p[0],p[1])/maxd,ax:new T.Vector3(rnd()-.5,rnd()-.5,rnd()-.5).normalize(),sp:1+rnd()*2,col,orn,ph:rnd()*6.28};
+});
+const cubes=new T.InstancedMesh(new T.BoxGeometry(1,1,1),std('#ffffff',{roughness:.5}),NC);cubes.instanceMatrix.setUsage(T.DynamicDrawUsage);up.add(cubes);
+const ink=new T.Color('#141414');for(let i=0;i<NC;i++)cubes.setColorAt(i,ink);
+const ground=mesh(new T.CircleGeometry(1,72),std('#f4f8ff',{roughness:.9}));ground.rotation.x=-Math.PI/2;ground.position.y=.002;up.add(ground);
+const rim=mesh(new T.RingGeometry(.96,1,72),new T.MeshBasicMaterial({color:'#bfd6ff'}));rim.rotation.x=-Math.PI/2;rim.position.y=.003;up.add(rim);
+const tree=new T.Group();up.add(tree);tree.add(blob(TR*1.25,TR*1.25));
+const trunk=mesh(new T.CylinderGeometry(.045,.06,.16,12),std('#6b4a2e'));trunk.position.y=.08;tree.add(trunk);
+const cone=new T.Group();tree.add(cone);
+for(let k=0;k<4;k++){const h=TH*.42,y0=TH*(.1+k*.2),rad=TR*(1-(y0)/TH)*.92+.02;const m=mesh(new T.ConeGeometry(rad,h,20),std('#1b6b40',{flatShading:true}));m.position.y=y0+h/2;cone.add(m)}
+const starG=(()=>{const s=new T.Shape();for(let i=0;i<10;i++){const a=Math.PI/2+i*Math.PI/5,q=i%2?.04:.095;i?s.lineTo(Math.cos(a)*q,Math.sin(a)*q):s.moveTo(Math.cos(a)*q,Math.sin(a)*q)}return new T.ExtrudeGeometry(s,{depth:.03,bevelEnabled:false}).translate(0,0,-.015)})();
+const star=mesh(starG,std('#ffd166',{emissive:'#ffb000',emissiveIntensity:.8,metalness:.3,roughness:.3}));star.position.y=TH+.1;tree.add(star);
+function makeCar(){const g=new T.Group(),red=std('#e01e37',{roughness:.35,metalness:.2});
+ const body=mesh(new T.BoxGeometry(.26,.07,.13),red);body.position.y=.07;g.add(body);
+ const cab=mesh(new T.BoxGeometry(.13,.065,.115),red);cab.position.set(-.025,.135,0);g.add(cab);
+ const glass=std('#bfe3ff',{roughness:.1,metalness:.5});const ws=mesh(new T.BoxGeometry(.004,.05,.1),glass);ws.position.set(.042,.135,0);g.add(ws);
+ for(const z of[-.058,.058]){const sw=mesh(new T.BoxGeometry(.1,.045,.004),glass);sw.position.set(-.025,.137,z);g.add(sw)}
+ const lamp=std('#fff3b0',{emissive:'#ffe27a',emissiveIntensity:1.2});for(const z of[-.042,.042]){const l=mesh(new T.BoxGeometry(.006,.02,.03),lamp);l.position.set(.131,.075,z);g.add(l)}
+ const gift=mesh(new T.BoxGeometry(.06,.05,.06),std('#ffd166'));gift.position.set(-.025,.192,0);g.add(gift);
+ const wg=new T.CylinderGeometry(.034,.034,.028,18).rotateX(Math.PI/2),wm=std('#1b1b22',{roughness:.8});g.userData.w=[];
+ for(const x of[-.085,.085])for(const z of[-.068,.068]){const w=mesh(wg,wm);w.position.set(x,.034,z);g.add(w);g.userData.w.push(w)}
+ g.add(blob(.18,.11));return g}
+const car=makeCar();up.add(car);
+const SN=260,snowG=new T.BufferGeometry(),sp=new Float32Array(SN*3);for(let i=0;i<SN;i++){const a=rnd()*6.28,r=Math.sqrt(rnd())*.85;sp[i*3]=Math.cos(a)*r;sp[i*3+1]=rnd()*1.7;sp[i*3+2]=Math.sin(a)*r}
+snowG.setAttribute('position',new T.BufferAttribute(sp,3));
+const dotTex=cvsTex(64,64,(c,w)=>{const g=c.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);g.addColorStop(0,'#fff');g.addColorStop(.5,'rgba(255,255,255,.8)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,w,w)});
+const snow=new T.Points(snowG,new T.PointsMaterial({size:.025,map:dotTex,transparent:true,depthWrite:false,opacity:0}));up.add(snow);
+
+/* ---------- intro timeline ---------- */
+let T0=0;const m4=new T.Matrix4(),q4=new T.Quaternion(),v3=new T.Vector3(),s3=new T.Vector3(),tc=new T.Color(),Y=new T.Vector3(0,1,0);
+const cl=x=>Math.max(0,Math.min(1,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),eo=x=>1-(1-x)**3,eio=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2;
+const back=x=>{const c=1.7;return 1+(c+1)*(x-1)**3+c*(x-1)**2};
+function restart(){T0=performance.now()/1000-(RM.matches?30:0)}
+function animate(now,dt){
+ const t=now-T0;
+ for(let i=0;i<NC;i++){const o=C[i],lift=eo(seg(t,0,.6)),st=.6+(1-o.d)*1.2,p=eio(seg(t,st,st+1.1));
+  const hgt=mm*(.15+.85*lift),sz=mm+(tsz-mm)*p;
+  v3.copy(o.s).lerp(o.g,p);v3.y=(hgt/2)*(1-p)+o.g.y*p+Math.sin(Math.PI*p)*.45;
+  q4.setFromAxisAngle(o.ax,p*Math.PI*2*o.sp*(1-p));
+  s3.set(p>0?sz:mm*.94,p>0?sz:hgt,p>0?sz:mm*.94);m4.compose(v3,q4,s3);cubes.setMatrixAt(i,m4);
+  tc.copy(ink).lerp(o.col,p);if(o.orn&&t>3&&!RM.matches)tc.multiplyScalar(1+.9*Math.max(0,Math.sin(now*3+o.ph)));cubes.setColorAt(i,tc)}
+ cubes.instanceMatrix.needsUpdate=true;cubes.instanceColor.needsUpdate=true;
+ const gr=Math.max(.001,eo(seg(t,.3,1.7))*.74);ground.scale.setScalar(gr);rim.scale.setScalar(gr);
+ trunk.scale.set(1,Math.max(.001,eo(seg(t,1.6,2.2))),1);trunk.position.y=.08*trunk.scale.y;
+ const cg=Math.max(.001,back(seg(t,1.9,2.9)));cone.scale.setScalar(cg);tree.children[0].scale.set(TR*2.5*eo(seg(t,1.6,2.6))+.001,TR*2.5*eo(seg(t,1.6,2.6))+.001,1);
+ star.scale.setScalar(Math.max(.001,back(seg(t,2.9,3.4))));star.rotation.y=RM.matches?0:now*1.2;
+ const ca=Math.max(.001,back(seg(t,3.2,3.8)));car.scale.setScalar(ca);
+ const ang=RM.matches?.6:(t-3.2)*.7+.6,Rc=.56;car.position.set(Math.cos(ang)*Rc,0,Math.sin(ang)*Rc);car.rotation.y=Math.atan2(-Math.cos(ang),-Math.sin(ang));
+ if(!RM.matches)for(const w of car.userData.w)w.rotation.z=-ang*Rc/.034;
+ $('inv').classList.toggle('off',t<3.8);
+ snow.material.opacity=cl((t-2.8)/1);if(!RM.matches){for(let i=0;i<SN;i++){let y=sp[i*3+1]-dt*.14;if(y<0)y+=1.7;sp[i*3+1]=y;sp[i*3]+=Math.sin(now+i)*dt*.01}snowG.attributes.position.needsUpdate=true}
+}
+
+/* ---------- sources: camera or simulated table ---------- */
+let src=null,vw=0,vh=0,running=false,raf=0,lastT=0;
+const pose={p:new T.Vector3(),q:new T.Quaternion(),has:false,seen:-1e9,pts:null,ptsT:-1e9,found:0};
+const stat={ms:0,fps:0,fr:0,ft:0};
+function sim(){
+ const port=innerHeight>innerWidth,w=port?720:1280,h=port?1280:720,cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.className='bg';
+ const r=new T.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(w,h,false);r.outputColorSpace=T.SRGBColorSpace;
+ const s=new T.Scene();s.background=new T.Color('#2b211c');s.add(new T.HemisphereLight('#fff4e6','#3a2a20',2.2));
+ const wood=cvsTex(512,512,(c,W)=>{c.fillStyle='#6e4a32';c.fillRect(0,0,W,W);for(let i=0;i<70;i++){c.fillStyle=`rgba(${i%2?40:120},${i%2?24:80},${i%2?14:50},.18)`;c.fillRect(0,(i*37)%W,W,3+(i%5)*2)}});wood.wrapS=wood.wrapT=T.RepeatWrapping;wood.repeat.set(3,3);
+ const table=new T.Mesh(new T.PlaneGeometry(12,12),new T.MeshStandardMaterial({map:wood,roughness:.8}));table.rotation.x=-Math.PI/2;table.position.y=-.002;s.add(table);
+ const mk=document.createElement('canvas');mk.width=mk.height=1024;drawMarker(mk,true);const mt=new T.CanvasTexture(mk);mt.colorSpace=T.SRGBColorSpace;mt.anisotropy=8;
+ const paper=new T.Mesh(new T.PlaneGeometry(1+2*MARG,1+2*MARG),new T.MeshStandardMaterial({map:mt,roughness:.9}));paper.rotation.x=-Math.PI/2;paper.rotation.z=.3;s.add(paper);
+ const f=FK*Math.max(w,h),c=new T.PerspectiveCamera(2*Math.atan(h/2/f)*180/Math.PI,w/h,.01,50);
+ return{el:cv,w,h,tick(now){window.__gt=()=>{c.updateMatrixWorld();return new T.Vector3().applyMatrix4(c.matrixWorldInverse).toArray().map(x=>+x.toFixed(3))};const az=.5*Math.sin(now*.21),tl=(32+18*Math.sin(now*.33))*Math.PI/180,d=2.2+.5*Math.sin(now*.17);
+   c.position.set(d*Math.sin(tl)*Math.sin(az),d*Math.cos(tl),d*Math.sin(tl)*Math.cos(az));c.lookAt(.06*Math.sin(now*.5),0,.06*Math.cos(now*.4));r.render(s,c)},stop(){r.dispose()}};
+}
+async function camera(){
+ if(!navigator.mediaDevices?.getUserMedia)throw{name:'NoApi'};
+ const st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});
+ const v=document.createElement('video');v.playsInline=true;v.muted=true;v.autoplay=true;v.setAttribute('playsinline','');v.srcObject=st;
+ await v.play().catch(()=>{});
+ return{el:v,get w(){return v.videoWidth},get h(){return v.videoHeight},tick(){},stop(){st.getTracks().forEach(t=>t.stop())}};
+}
+function setProj(){
+ const W=innerWidth,H=innerHeight;R.setSize(W,H,false);const dc=$('dbg');dc.width=W*(devicePixelRatio||1);dc.height=H*(devicePixelRatio||1);
+ if(!vw||!vh)return;const s=Math.max(W/vw,H/vh),fx=FK*Math.max(vw,vh)*s,n=.01,fa=60;
+ cam.projectionMatrix.set(2*fx/W,0,0,0,0,2*fx/H,0,0,0,0,-(fa+n)/(fa-n),-2*fa*n/(fa-n),0,0,-1,0);cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+}
+addEventListener('resize',setProj);
+const HINT={search:'Урилгын QR-ийг хар хүрээтэй нь камерт харуулаарай',lost:'QR харагдахаа больчихлоо. Дахин чиглүүлээрэй'};
+function hint(k){const h=$('hint');if(!k){h.hidden=true;$('aim').hidden=true;return}h.hidden=false;h.textContent=HINT[k];$('aim').hidden=k!=='search'}
+function frame(ms){
+ if(!running)return;raf=requestAnimationFrame(frame);const now=ms/1000,dt=Math.min(.1,now-(lastT||now));lastT=now;
+ src.tick(now);
+ if(src.w&&src.h){if(src.w!==vw||src.h!==vh){vw=src.w;vh=src.h;setProj()}
+  const t0=performance.now(),d=detect(src.el,vw,vh);stat.ms=stat.ms*.9+(performance.now()-t0)*.1;
+  if(d){let P=d.pts;
+   if(d.rot>=0)P=[0,1,2,3].map(i=>P[(i+d.rot)%4]);
+   else if(pose.pts&&now-pose.ptsT<.5){let bk=0,bd=1e18;for(let k=0;k<4;k++){let s=0;for(let i=0;i<4;i++){const a=P[(i+k)%4],b=pose.pts[i];s+=(a[0]-b[0])**2+(a[1]-b[1])**2}if(s<bd){bd=s;bk=k}}P=[0,1,2,3].map(i=>P[(i+bk)%4])}
+   else P=null;
+   const M=P&&poseOf(P,FK*Math.max(vw,vh),vw/2,vh/2);
+   if(M){const p=new T.Vector3(),q=new T.Quaternion(),s=new T.Vector3();M.decompose(p,q,s);
+    if(!pose.has||now-pose.seen>.4){pose.p.copy(p);pose.q.copy(q)}else{pose.p.lerp(p,.55);pose.q.slerp(q,.55)}
+    if(!pose.has){restart();pose.found++}pose.has=true;pose.seen=now;pose.pts=P;pose.ptsT=now}}
+ }
+ const vis=pose.has&&now-pose.seen<.8;anchor.visible=vis;if(!vis)$('inv').classList.add('off');hint(vis?null:pose.has?'lost':'search');
+ if(vis){anchor.matrix.compose(pose.p,pose.q,new T.Vector3(1,1,1));anchor.matrixWorldNeedsUpdate=true;animate(now,dt)}
+ R.render(scene,cam);
+ stat.fr++;if(now-stat.ft>1){stat.fps=stat.fr/(now-stat.ft);stat.fr=0;stat.ft=now}
+ drawDbg(vis);
+ window.__ar={found:pose.found,vis,ms:+stat.ms.toFixed(1),fps:+stat.fps.toFixed(1),p:pose.p.toArray().map(x=>+x.toFixed(3)),pts:pose.pts};
+}
+function drawDbg(vis){const dc=$('dbg');if(dc.hidden)return;const c=dc.getContext('2d'),k=devicePixelRatio||1,W=innerWidth,H=innerHeight;c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,W,H);
+ if(vw&&pose.pts&&vis){const s=Math.max(W/vw,H/vh),ox=(W-vw*s)/2,oy=(H-vh*s)/2;c.strokeStyle='#3ef0bd';c.lineWidth=3;c.beginPath();pose.pts.forEach((p,i)=>i?c.lineTo(ox+p[0]*s,oy+p[1]*s):c.moveTo(ox+p[0]*s,oy+p[1]*s));c.closePath();c.stroke();
+  c.fillStyle='#ff3b6b';c.beginPath();c.arc(ox+pose.pts[0][0]*s,oy+pose.pts[0][1]*s,7,0,7);c.fill()}
+ c.fillStyle='rgba(0,0,0,.55)';c.fillRect(12,H-130,250,58);c.fillStyle='#fff';c.font='600 13px Montserrat, sans-serif';
+ c.fillText(`${vw}×${vh} · ${stat.fps.toFixed(0)} fps`,22,H-108);c.fillText(`илрүүлэлт ${stat.ms.toFixed(1)} мс · зай ${pose.has?(-pose.p.z).toFixed(2):'–'}`,22,H-88)}
+async function open(kind){
+ const msg=$('msg');msg.hidden=true;
+ try{src=kind==='sim'?sim():await camera()}
+ catch(e){const n=e&&e.name;msg.textContent=n==='NotAllowedError'||n==='SecurityError'||n==='NoApi'?(framed?'claude.ai дотор камер ашиглах боломжгүй. GitHub Pages хуулбараар нээгээд дахин оролдоорой, эсвэл «Камергүй үзэх»-ийг сонгоорой.':'Камерын зөвшөөрөл өгөгдсөнгүй. Хөтчийн тохиргооноос энэ сайтад камер зөвшөөрөөд дахин оролдоорой.'):n==='NotFoundError'?'Энэ төхөөрөмжөөс камер олдсонгүй.':'Камерыг асааж чадсангүй. Хуудсыг дахин ачаалаад оролдоорой.';msg.hidden=false;return}
+ $('bgw').replaceChildren(src.el);src.el.className='bg';$('home').hidden=true;$('ar').hidden=false;
+ vw=vh=0;pose.has=false;pose.pts=null;running=true;lastT=0;setProj();hint('search');raf=requestAnimationFrame(frame);
+}
+function close(){running=false;cancelAnimationFrame(raf);src?.stop();src=null;$('bgw').replaceChildren();$('ar').hidden=true;$('home').hidden=false}
+$('go-cam').onclick=()=>open('cam');$('go-sim').onclick=()=>open('sim');$('back').onclick=close;$('again').onclick=restart;
+$('dbgb').onclick=()=>{const dc=$('dbg');dc.hidden=!dc.hidden;$('dbgb').setAttribute('aria-pressed',String(!dc.hidden))};
+if(QS_.has('sim'))open('sim');
+}
+</script>
+
+</body></html>
