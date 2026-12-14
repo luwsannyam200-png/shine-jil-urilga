@@ -38,6 +38,13 @@ const GC=[];const stubGC=async c=>{await c.exposeFunction('__gcrec',x=>GC.push(x
  // Видео
  [d]=await Promise.all([p.waitForEvent('download',{timeout:30000}),p.click('#vid2')]);
  await d.saveAs(path.join(out,d.suggestedFilename()));ok(/\.(mp4|webm)$/.test(d.suggestedFilename()),'Видео татагдлаа: '+d.suggestedFilename());
+ // Хөтөлбөр горим
+ await p.click('header [data-pm="pg"]');await p.waitForTimeout(600);
+ const pgs=await p.evaluate(()=>({vis:!document.getElementById('pg').hidden,tl:document.querySelectorAll('#pg-out li, #pg-out .pgtl li').length,tabs:document.querySelectorAll('#pgtabs [role=tab], #pgtabs button').length}));
+ ok(pgs.vis&&pgs.tl>3&&pgs.tabs>=6,'Хөтөлбөр горим ажиллана (хуваарь '+pgs.tl+' мөр, '+pgs.tabs+' таб)');
+ await p.click('#pg-screen');await p.waitForTimeout(800);ok(await p.evaluate(()=>!document.getElementById('pgs').hidden),'Үдэшлэгийн дэлгэц нээгдлээ');
+ await p.screenshot({path:path.join(out,'pg-screen.png')});
+ await p.click('#pgs-x');await p.click('header [data-pm="inv"]');await p.waitForTimeout(300);
  // 3D холбоос
  const link=await p.evaluate(()=>{let u='';const o=navigator.clipboard.writeText;navigator.clipboard.writeText=t=>{u=t;return Promise.resolve()};document.getElementById('lcopy').click();navigator.clipboard.writeText=o;return u});
  ok(link.startsWith(base+'#u'),'QR/холбоос сайт руу заана: '+link.slice(0,60)+'…');
@@ -72,7 +79,7 @@ const GC=[];const stubGC=async c=>{await c.exposeFunction('__gcrec',x=>GC.push(x
  const h='#'+link.split('#')[1];await g.goto(base+'404.html'+h);await g.waitForURL(u=>!/404\.html/.test(String(u)),{timeout:10000}).catch(()=>{});
  ok(g.url()===base+h.slice(0)||g.url()===new URL(base).origin+'/'+h,'404.html → нүүр хуудас + hash: '+g.url().slice(0,50)+'…');
  const paths=GC.map(x=>JSON.parse(x).path);console.log('     тоолуур:',[...new Set(paths)].join(', '));
- ok(['/','tatah-zurag','tatah-qr','tatah-zip','tatah-video','tatah-gif','/3d-urilga','3d-neesen'].every(x=>paths.includes(x)),'Тоолуур хуудас, татах, 3D нээлтийг тоолж байна');
+ ok(['/','tatah-zurag','tatah-qr','tatah-zip','tatah-video','tatah-gif','hotolbor-neeh','hotolbor-delgets','/3d-urilga','3d-neesen'].every(x=>paths.includes(x)),'Тоолуур хуудас, татах, 3D нээлтийг тоолж байна');
  ok(GC.every(x=>{const o=JSON.parse(x);return !/#u|\d{12}/.test(o.path+o.title)}),'Тоолуур руу урилгын өгөгдөл (#u…) илгээгдэхгүй');
  await b.close();
  const e2=errs.filter(e=>!/baihgui-huudas|404 \(File not found\)|status of 404/.test(e));
