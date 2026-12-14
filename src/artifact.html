@@ -249,6 +249,15 @@ input[aria-invalid=true]{border-color:#d1123f;box-shadow:0 0 0 1.5px #d1123f}
 .pgcf{background:rgba(10,8,14,.62);align-items:center;justify-content:center;padding:16px;z-index:60}
 .pgcf-box{background:var(--card);color:var(--ink);border-radius:20px;padding:22px;max-width:440px;width:100%;box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}.pgcf-box h3{margin:0 0 8px;font-size:18px}.pgcf-box p{margin:0 0 18px;color:var(--mut)}
 .pgcf-box .pgbtns{justify-content:flex-end}
+#pg-share{margin-bottom:8px}
+.pgsh-c{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:12px 14px;border-radius:14px;background:var(--soft);margin:0 0 14px}
+.pgsh-c>span:first-child{font-size:13px;font-weight:700;color:var(--mut);width:100%}
+.pgsh-a{display:flex;flex-wrap:wrap;gap:4px 16px}
+#pgsh-code{font:800 clamp(28px,8vw,38px)/1.1 Montserrat,sans-serif;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.pgsh-c .link{margin:0}
+#pgop-code{font-size:22px;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.pgcf-box .pgm{margin:0 0 12px}.pgcf-box label{margin-bottom:10px}
+.pgcf-box .pgbtns .link{margin-right:auto}
 @media(max-width:599px){.pgrow{grid-template-columns:44px minmax(0,1fr) auto;gap:4px;padding:6px 2px}.pgt{font-size:14px}.pgdet{padding:4px 8px 14px}.pgib{min-width:34px;padding:0 4px}.pgsw{margin-left:2px}.pgfl{min-width:100%}.pgsel{padding:4px 2px}}
 /* @@pgcss-end */
 </style>
@@ -483,6 +492,9 @@ input[aria-invalid=true]{border-color:#d1123f;box-shadow:0 0 0 1.5px #d1123f}
       <button type="button" class="link" id="pg-sync">Урилгын мэдээллээс дахин бөглөх</button>
       <button type="button" class="link" id="pg-reset">Бүгдийг анхны төлөвт оруулах</button>
     </div>
+    <h3>Хамтран зохион байгуулах</h3>
+    <p class="hint">Хөтөлбөрөө өөр зохион байгуулагчид өгч засуулна. Холбоос ба 8 оронтой нууц код үүсгээд тусад нь илгээнэ. Тэр хүн нээж засаад, мөн адил буцааж илгээнэ.</p>
+    <button type="button" class="btn" id="pg-share">Холбоос, нууц код үүсгэх</button>
     <h3>Зочдоо уриалах GIF</h3>
     <div class="pgmm">
       <canvas id="pgmmc" width="240" height="240" role="img" aria-label="«Ирнэ / Ирэхгүй» хөдөлгөөнт зураг: «Ирэхгүй» товч зугтаж, «Ирнэ» дарагдана"></canvas>
@@ -525,6 +537,24 @@ input[aria-invalid=true]{border-color:#d1123f;box-shadow:0 0 0 1.5px #d1123f}
 </div>
 <div class="pgov pgcf" id="pgcf" role="alertdialog" aria-modal="true" aria-labelledby="pgcf-t" aria-describedby="pgcf-m" hidden>
   <div class="pgcf-box"><h3 id="pgcf-t"></h3><p id="pgcf-m"></p><div class="pgbtns"><button type="button" class="btn" id="pgcf-no">Болих</button><button type="button" class="btn primary" id="pgcf-ok">Тийм</button></div></div>
+</div>
+<div class="pgov pgcf" id="pgsh" role="dialog" aria-modal="true" aria-labelledby="pgsh-t" aria-describedby="pgsh-d" hidden>
+  <div class="pgcf-box"><h3 id="pgsh-t">Хамтран зохион байгуулагчид өгөх</h3>
+    <p id="pgsh-d">Холбоосыг илгээгээд нууц кодыг тусад нь (утсаар эсвэл өөр чатаар) хэлээрэй. Кодгүйгээр хөтөлбөрийг нээх боломжгүй.</p>
+    <div class="pgsh-c"><span>Нууц код</span><b id="pgsh-code"></b><span class="pgsh-a"><button type="button" class="link" id="pgsh-ccopy">Код хуулах</button><button type="button" class="link" id="pgsh-new">Шинэ код үүсгэх</button></span></div>
+    <label>Холбоос<input id="pgsh-link" readonly></label>
+    <p class="pgm" id="pgsh-size" aria-live="polite"></p>
+    <p class="pgm">Дахин засвал энэ товчийг дахин дарж шинэ холбоосоо илгээнэ, код нь хэвээр үлдэнэ. Хоёр хүн зэрэг засвал хамгийн сүүлд илгээсэн хувилбар хүчинтэй.</p>
+    <div class="pgbtns"><button type="button" class="btn" id="pgsh-x">Хаах</button><button type="button" class="btn primary" id="pgsh-copy" data-first>Холбоос хуулах</button></div>
+  </div>
+</div>
+<div class="pgov pgcf" id="pgop" role="dialog" aria-modal="true" aria-labelledby="pgop-t" aria-describedby="pgop-d" hidden>
+  <form class="pgcf-box" id="pgop-f" novalidate><h3 id="pgop-t">Танд хөтөлбөр илгээжээ</h3>
+    <p id="pgop-d">Хамтран зохион байгуулагчийн илгээсэн хөтөлбөрийг нээхийн тулд 8 оронтой нууц кодыг оруулна уу.</p>
+    <label>Нууц код<input id="pgop-code" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="1234 5678" data-first></label>
+    <p class="pgm" id="pgop-err" aria-live="polite"></p>
+    <div class="pgbtns"><button type="button" class="btn" id="pgop-x">Болих</button><button type="submit" class="btn primary" id="pgop-ok">Нээх</button></div>
+  </form>
 </div>
 <!-- @@pghtml-end -->
 
@@ -5522,6 +5552,7 @@ const PG=(()=>{
   if(Number.isFinite(p.seed))o.seed=p.seed;
   o.myGames=validMy(p.myGames);o.plan=validPlan(p.plan);
   for(const k of ['santaTx','giftTx'])o[k]=typeof p[k]==='string'?p[k].slice(0,k==='santaTx'?1500:1000):null;
+  if(typeof p.code==='string'&&/^\d{8}$/.test(p.code))o.code=p.code;
   return o;
  }
  const P=()=>S.pg||(S.pg=fromInv());
@@ -5772,6 +5803,78 @@ const PG=(()=>{
   const it={id:newId('c'),k:'game',t:'Тоглоом',dur:clamp5(g.min,5,120),on:true,mc:null,tone:null,g:id,x:1};pl.splice(at,0,it);
   changed();const x=state().all.find(s=>s.id===it.id);toast(`«${gN(g,o)}» хөтөлбөрт нэмэгдлээ${x&&x.start!=null?' · '+fmt(x.start):''}`);
  }
+ /* ---- хамтран зохион байгуулах: хөтөлбөрийг 8 оронтой нууц кодоор шифрлэсэн холбоосоор дамжуулна (сервергүй, PBKDF2 + AES-GCM) ---- */
+ const B64={enc:u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
+  dec:t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');const s=atob(t+'='.repeat((4-t.length%4)%4)),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}};
+ const pipe=async(u,T)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(T)).arrayBuffer());
+ const cryptoOk=()=>!!(window.crypto&&crypto.subtle&&crypto.getRandomValues);
+ const PGH=/^#p([A-Za-z0-9_-]{47,200000})$/;
+ const newCode=()=>Array.from(crypto.getRandomValues(new Uint32Array(8)),x=>x%10).join('');
+ const showCode=c=>c.slice(0,4)+' '+c.slice(4);
+ async function keyOf(code,salt){
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode('akul-hotolbor|'+code),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+ }
+ async function seal(obj,code){
+  let raw=new TextEncoder().encode(JSON.stringify(obj)),fl=0;
+  if(typeof CompressionStream==='function')try{const z=await pipe(raw,new CompressionStream('deflate-raw'));if(z.length<raw.length){raw=z;fl=1}}catch(e){}
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await keyOf(code,salt);
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:new Uint8Array([1,fl])},k,raw));
+  const out=new Uint8Array(30+ct.length);out[0]=1;out[1]=fl;out.set(salt,2);out.set(iv,18);out.set(ct,30);return B64.enc(out);
+ }
+ async function unseal(t,code){
+  let b;try{b=B64.dec(t)}catch(e){throw new Error('fmt')}
+  if(b.length<47||b[0]!==1||b[1]>1)throw new Error('fmt');
+  const fl=b[1],k=await keyOf(code,b.slice(2,18));let raw;
+  try{raw=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(18,30),additionalData:new Uint8Array([1,fl])},k,b.slice(30)))}catch(e){throw new Error('code')}
+  try{if(fl)raw=await pipe(raw,new DecompressionStream('deflate-raw'));return JSON.parse(new TextDecoder().decode(raw))}catch(e){throw new Error('fmt')}
+ }
+ let dlgBack=null,shBusy=false,inTok=null;
+ function dlgOpen(id){if(q(id).hidden)dlgBack=document.activeElement;q(id).hidden=false;document.documentElement.classList.add('pgopen');const f=q(id).querySelector('[data-first]:not(:disabled)')||q(id).querySelector('button:not(:disabled)');f&&f.focus()}
+ function dlgClose(id){if(q(id).hidden)return;q(id).hidden=true;document.documentElement.classList.remove('pgopen');if(dlgBack&&dlgBack.isConnected)dlgBack.focus({preventScroll:true})}
+ function trap(e,box){const f=[...box.querySelectorAll('button,input,a[href]')].filter(x=>!x.disabled&&!x.hidden&&x.offsetParent!==null);if(!f.length)return;
+  const i=f.indexOf(document.activeElement);e.preventDefault();f[(i<0?0:i+(e.shiftKey?f.length-1:1))%f.length].focus()}
+ function copyTx(t,msg){
+  const fb=()=>{const el=q('pgsh-link');if(t===el.value){el.focus();el.select()}toast('Хуулж чадсангүй — сонгоод Ctrl+C (утсанд удаан дарж) хуулна уу')};
+  try{navigator.clipboard.writeText(t).then(()=>toast(msg),fb)}catch(e){fb()}
+ }
+ async function openShare(fresh){
+  if(!cryptoOk()){toast('Энэ хөтөч нууцлалыг дэмжихгүй байна. Chrome, Safari-ийн шинэ хувилбар ашиглана уу.');return}
+  if(shBusy)return;shBusy=true;
+  const o=P();if(fresh||!/^\d{8}$/.test(o.code||'')){o.code=newCode();save()}
+  q('pgsh-copy').disabled=true;dlgOpen('pgsh');q('pgsh-code').textContent=showCode(o.code);q('pgsh-link').value='Бэлдэж байна…';q('pgsh-size').textContent='';
+  const at=document.activeElement;
+  try{
+   const rest=Object.assign({},o);delete rest.code;
+   const url=siteBase()+'#p'+await seal({v:1,t:Date.now(),pg:rest},o.code);
+   q('pgsh-link').value=url;q('pgsh-copy').disabled=false;
+   const n=document.activeElement;if(!q('pgsh').hidden&&(n===at||!q('pgsh').contains(n)))q('pgsh-copy').focus();
+   q('pgsh-size').textContent=url.length>6000?'Холбоос урт тул Messenger, Telegram эсвэл имэйлээр илгээнэ үү. Мессеж (SMS)-д багтахгүй.':'';
+  }catch(e){q('pgsh-link').value='';toast('Холбоос үүсгэж чадсангүй')}
+  shBusy=false;
+ }
+ function clearHash(){inTok=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}
+ function hash(){
+  const m=PGH.exec(location.hash||'');if(!m)return;
+  if(!cryptoOk()){toast('Энэ хөтөч нууцалсан хөтөлбөрийг нээж чадахгүй. Chrome, Safari-ийн шинэ хувилбар ашиглана уу.');return}
+  inTok=m[1];q('pgop-code').value='';q('pgop-code').removeAttribute('aria-invalid');q('pgop-err').textContent='';q('pgop-ok').disabled=false;dlgOpen('pgop');
+ }
+ function cancelOpen(){dlgClose('pgop');clearHash()}
+ async function doOpen(){
+  const inp=q('pgop-code'),err=q('pgop-err'),btn=q('pgop-ok'),c=inp.value.replace(/\D/g,'');
+  if(!inTok)return;
+  if(c.length!==8){err.textContent='8 оронтой кодоо бүтэн оруулна уу.';inp.setAttribute('aria-invalid','true');inp.focus();return}
+  btn.disabled=true;err.textContent='Шалгаж байна…';
+  let d;try{d=await unseal(inTok,c)}catch(e){btn.disabled=false;inp.setAttribute('aria-invalid','true');inp.focus();
+   err.textContent=e.message==='code'?'Код буруу байна. Дахин шалгаад оруулна уу.':'Холбоос гэмтсэн байна. Илгээсэн холбоосыг бүтнээр нь хуулсан эсэхээ шалгаарай.';return}
+  btn.disabled=false;const p=d&&typeof d==='object'?valid(d.pg):null;
+  if(!p){err.textContent='Хөтөлбөрийг уншиж чадсангүй.';return}
+  p.code=c;inp.removeAttribute('aria-invalid');dlgClose('pgop');
+  const when=Number.isFinite(d.t)?(()=>{const t=new Date(d.t);return ` · ${t.getMonth()+1}-р сарын ${t.getDate()}, ${fmt(t.getHours()*60+t.getMinutes())}-д хадгалсан`})():'';
+  const apply=()=>{S.pg=p;openId=null;addOpen=false;drawn=[];clearHash();cur=null;save();setPm('pg');q('pg').scrollIntoView({block:'start'});toast('Хөтөлбөр нээгдлээ'+when)};
+  if(S.pg&&edited(S.pg))ask('Энэ төхөөрөмж дээрх хөтөлбөрийг солих уу?',`Энд засварласан хөтөлбөр тань ирсэн хөтөлбөрөөр («${p.org}») солигдоно.`,'Солих').then(y=>{if(y)apply();else clearHash()});
+  else apply();
+ }
  /* ---- асуулга ---- */
  function build(){
   q('pgty').innerHTML=TY.map(t=>`<button type="button" class="opt" data-pv="${t.id}"><b>${t.n}</b><span>${t.d}</span></button>`).join('');
@@ -5996,6 +6099,12 @@ const PG=(()=>{
   const out=q('pg-out');out.addEventListener('click',onClick);out.addEventListener('input',onInput);out.addEventListener('change',onChange);out.addEventListener('submit',onSubmit);
   q('pg-mix').addEventListener('click',()=>{P().seed=1+Math.floor(Math.random()*99999);cur=null;const any=state().all.some(x=>x.auto);changed();toast(any?'Автомат сонголттой тоглоомууд солигдлоо':'Бүх тоглоомыг та өөрөө сонгосон байна')});
   q('pg-reset').addEventListener('click',resetAll);
+  q('pg-share').addEventListener('click',()=>openShare(false));q('pgsh-new').addEventListener('click',()=>openShare(true));q('pgsh-x').addEventListener('click',()=>dlgClose('pgsh'));
+  q('pgsh-copy').addEventListener('click',()=>copyTx(q('pgsh-link').value,'Холбоос хуулагдлаа'));q('pgsh-ccopy').addEventListener('click',()=>copyTx(P().code||'','Код хуулагдлаа'));
+  q('pgsh-link').addEventListener('focus',e=>e.target.select());
+  q('pgop-f').addEventListener('submit',e=>{e.preventDefault();doOpen()});q('pgop-x').addEventListener('click',cancelOpen);
+  q('pgop-code').addEventListener('input',e=>{e.target.removeAttribute('aria-invalid');if(q('pgop-err').textContent!=='Шалгаж байна…')q('pgop-err').textContent=''});
+  addEventListener('hashchange',()=>{if(PGH.test(location.hash||''))hash()});
   q('pg-sync').addEventListener('click',()=>{const old=P(),nw=fromInv();nw.seed=old.seed;nw.myGames=old.myGames;nw.santaTx=old.santaTx;nw.giftTx=old.giftTx;
    const go=keep=>{if(keep)nw.plan=old.plan;else openId=null;S.pg=nw;drawn=[];form();changed();toast('Урилгын мэдээллээс бөглөлөө')};
    if(old.plan&&nw.type!==old.type)ask('Урилгын мэдээллээс дахин бөглөх үү?','Урилгын төрөл өөр тул хуваарь шинэ загвараар солигдож, хуваарьт хийсэн засвар арилна.','Бөглөх').then(y=>y&&go(false));else go(true)});
@@ -6011,14 +6120,15 @@ const PG=(()=>{
   q('pg-prompt').addEventListener('click',openP);q('pgp-x').addEventListener('click',closeP);
   q('pgp-next').addEventListener('click',()=>{pi++;showP()});q('pgp-prev').addEventListener('click',()=>{pi--;showP()});q('pgp-b').addEventListener('click',()=>{pi++;showP()});
   document.addEventListener('keydown',e=>{
+   for(const id of ['pgsh','pgop'])if(!q(id).hidden&&q('pgcf').hidden){if(e.key==='Escape'){e.preventDefault();id==='pgop'?cancelOpen():dlgClose(id)}else if(e.key==='Tab')trap(e,q(id));return}
    if(!q('pgcf').hidden){if(e.key==='Escape'){askDone(false);e.preventDefault()}else if(e.key==='Tab'){const a=q('pgcf-no'),b=q('pgcf-ok');e.preventDefault();(document.activeElement===a?b:a).focus()}return}
    if(!q('pgp').hidden){if(e.key==='Escape')closeP();else if(e.key==='ArrowRight'||e.key===' '){pi++;showP();e.preventDefault()}else if(e.key==='ArrowLeft'){pi--;showP();e.preventDefault()}return}
    if(!q('pgs').hidden&&e.key==='Escape')closeScreen();
   });
   addEventListener('resize',()=>{if(!q('pgs').hidden)sizeFx()});
-  window.__pg={generate,state:()=>state(),P,setPm,printHtml,openScreen,closeScreen,openP,closeP,setMode,TY,LIB,FAC,ensurePlan,fitEnd,tplItems,mcLine,gameOk,ask,askDone,render,get flt(){return flt}};
+  window.__pg={generate,state:()=>state(),P,setPm,printHtml,openScreen,closeScreen,openP,closeP,setMode,TY,LIB,FAC,ensurePlan,fitEnd,tplItems,mcLine,gameOk,ask,askDone,render,hash,openShare,seal,unseal,get flt(){return flt}};
  }
- return {wire,setPm,valid,show};
+ return {wire,setPm,valid,show,hash};
 })();
 /* @@pg-end */
 
@@ -6805,6 +6915,7 @@ function start(d){
  S.gi=Number.isInteger(S.gi)?S.gi:-1;S.seed=Number.isFinite(S.seed)?S.seed:3;S.step=Math.max(0,Math.min(NS-1,+S.step||0));
  build();theme();sync();if(S.touched)$('note').hidden=true;PG.setPm(S.pm);draw();fonts();
  if(viewHash())openViewer(VW.on&&VW.ed);
+ PG.hash();
 }
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});

@@ -1,0 +1,15 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
+const ctx=await b.newContext({viewport:{width:1200,height:900}});await ctx.route('**/gc.zgo.at/count.js',r=>r.fulfill({contentType:'text/javascript',body:''}));
+const p=await ctx.newPage();const e=[];p.on('pageerror',x=>e.push(x.message));
+await p.goto((process.argv[2]||'http://localhost:8765/'),{waitUntil:'networkidle'});
+await p.click('[data-pm="pg"]');await p.waitForTimeout(500);
+await p.click('#pg-share',{force:true});
+await p.waitForFunction(()=>/#p/.test(document.getElementById('pgsh-link').value),null,{timeout:15000});
+const link=await p.$eval('#pgsh-link',x=>x.value),code=(await p.textContent('#pgsh-code')).replace(/\D/g,'');
+console.log('link',link.slice(0,70),'len',link.length,'code',code.length);
+const p2=await ctx.newPage();p2.on('pageerror',x=>e.push(x.message));
+await p2.goto('about:blank');await p2.goto(link.replace('https://luwsannyam200-png.github.io/shine-jil-urilga/',(process.argv[2]||'http://localhost:8765/')),{waitUntil:'networkidle'});
+await p2.waitForSelector('#pgop-code',{state:'visible',timeout:10000});
+await p2.fill('#pgop-code',code);await p2.click('#pgop-ok');await p2.waitForTimeout(1500);
+console.log('dialog open after ok:',await p2.$eval('#pgop',x=>x.open||!x.hidden&&getComputedStyle(x).display!=='none'),'err:',await p2.textContent('#pgop-err'));
+console.log('errors',e);await b.close()})();

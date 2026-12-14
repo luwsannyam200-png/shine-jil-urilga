@@ -88,6 +88,7 @@ https://claude.ai/artifact/…#u0000…  →  https://<таны-нэр>.github.i
 | `hotolbor-neeh`, `hotolbor-delgets`, `hotolbor-sufler`, `hotolbor-hevleh`, `hotolbor-gif` | «Хөтөлбөр» хэсэг: нээсэн, үдэшлэгийн дэлгэц, суфлер, хэвлэсэн, GIF татсан |
 | `togloom-nemeh` | Тоглоомын сангаас хөтөлбөрт тоглоом нэмсэн |
 | `/ar`, `ar-qr`, `ar-kamer`, `ar-kamergui` | AR хуудас нээсэн, QR-ийн AR горим дарсан, AR-д камер асаасан / камергүй үзсэн |
+| `hamtran-holboos`, `hamtran-holboos-huulah`, `hamtran-kod-huulah`, `hamtran-shine-kod`, `hamtran-neesen` | Хамтран зохион байгуулах: холбоос үүсгэсэн, холбоос / нууц код хуулсан, шинэ код үүсгэсэн, ирсэн хөтөлбөрийг нээсэн |
 | `holboos-huulah`, `tekst-huulah` | Холбоос, мессеж хуулсан |
 | `zagvar-…` | Татсан урилгын загвар (жишээ нь `zagvar-trans-truck`) |
 | `zochin-oorooo-hiih` | Зочин «Өөрөө урилга хийх» дарсан |
