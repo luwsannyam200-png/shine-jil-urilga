@@ -14,6 +14,9 @@ const GC=[];const stubGC=async c=>{await c.exposeFunction('__gcrec',x=>GC.push(x
  ok(blank>20,'урилга зурагдсан (өнгө: '+blank+')');
  // урилга үүсгэх: 3-р алхам — газар, гарчиг солих
  await p.click('#steps button[data-s="2"]');await p.fill('#place','Тест ресторан');
+ await p.locator('#time').click();await p.keyboard.press('Control+A');await p.keyboard.type('2130');await p.locator('#place').click();await p.waitForTimeout(200);
+ const t24=await p.evaluate(()=>({v:document.getElementById('time').value,s:JSON.parse(localStorage.getItem('ny-urilga-v1')||'{}').time}));
+ ok(t24.v==='21:30'&&t24.s==='21:30','24 цагийн формат: '+JSON.stringify(t24));
  await p.click('#steps button[data-s="3"]');await p.fill('#title','Туршилтын үдэшлэг');await p.waitForTimeout(300);
  await p.screenshot({path:path.join(out,'editor.png')});
  // PNG

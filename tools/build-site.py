@@ -14,6 +14,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Сайт дээрх «загвар захиалах бол холбогдоорой» хэсгийн имэйл (artifact-ын утгыг үргэлж дарна)
 CONTACT = 'luwsannyam210@gmail.com'
 
+# Хэрэглэгчийн хүссэн үгийн засвар (artifact-д байвал сайтад солино)
+TEXT_FIX = [('квиз', 'күйз'), ('Квиз', 'Күйз')]
+
 DESC = ('Хэдэн асуултад хариулаад шинэ жилийн урилгаа зураг, видео болгон татаж, '
         'уншуулахад дуутай 3D урилга нээгддэг QR код хийгээрэй.')
 
@@ -90,6 +93,15 @@ def transform(html, url):
     # Холбоо барих имэйл: artifact дахь утгыг сайтын тохиргоогоор солино
     if re.search(r"const CONTACT='[^']*';", html):
         html = sub(html, r"const CONTACT='[^']*';", f"const CONTACT='{CONTACT}';", 'CONTACT', literal=False)
+
+    # 24 цагийн формат: <input type="time"> нь утасны хэлээр AM/PM гардаг тул текст талбар болгоно
+    n_time = html.count('type="time"')
+    html = html.replace('type="time"', 'type="text" inputmode="numeric" maxlength="5" placeholder="ЦЦ:ММ" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" data-t24')
+    if n_time:
+        html = html.replace('<script src="analytics.js" defer></script>', '<script src="analytics.js" defer></script>\n<script src="time24.js"></script>', 1)
+
+    for a, b in TEXT_FIX:
+        html = html.replace(a, b)
 
     # artifact hot-reload hook -> шууд эхлүүлэх
     html = sub(html, r"window\.claude\?\.hot\?\.snapshot[^\n]*\n[^\n]*window\.claude\?\.hot\?\.ready[^\n]*\n",
