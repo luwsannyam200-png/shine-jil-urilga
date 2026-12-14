@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Шинэ жилийн урилга</title>
 <script src="analytics.js" defer></script>
+<script src="time24.js"></script>
 <meta name="description" content="Хэдэн асуултад хариулаад шинэ жилийн урилгаа зураг, видео болгон татаж, уншуулахад дуутай 3D урилга нээгддэг QR код хийгээрэй.">
 <meta name="theme-color" content="#b0102c">
 <meta property="og:type" content="website">
@@ -314,7 +315,7 @@ html.pgopen{overflow:hidden}
       <p class="hint">Жишээ мэдээлэл бөглөсөн байгаа — өөрийнхөөрөө солиорой. Хоосон үлдээсэн мөр урилга дээр гарахгүй.</p>
       <div class="row">
         <label>Огноо<input type="date" id="date"></label>
-        <label>Эхлэх цаг<input type="time" id="time"></label>
+        <label>Эхлэх цаг<input type="text" inputmode="numeric" maxlength="5" placeholder="ЦЦ:ММ" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" data-t24 id="time"></label>
       </div>
       <label>Газар<input id="place" autocomplete="off"></label>
       <label>Хаяг, нэмэлт тайлбар<input id="addr" autocomplete="off"></label>
@@ -436,8 +437,8 @@ html.pgopen{overflow:hidden}
     <div class="grid" id="pgty"></div>
     <label style="margin-top:16px">Байгууллага, гэр бүлийн нэр<input id="pg-org" autocomplete="off" maxlength="80"></label>
     <div class="row">
-      <label>Эхлэх цаг<input id="pg-start" type="time"></label>
-      <label>Дуусах цаг<input id="pg-end" type="time"></label>
+      <label>Эхлэх цаг<input id="pg-start" type="text" inputmode="numeric" maxlength="5" placeholder="ЦЦ:ММ" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" data-t24></label>
+      <label>Дуусах цаг<input id="pg-end" type="text" inputmode="numeric" maxlength="5" placeholder="ЦЦ:ММ" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" data-t24></label>
       <label>Хүний тоо<input id="pg-n" type="number" min="2" max="2000" inputmode="numeric"></label>
     </div>
     <h3>Өнгө аяс</h3>
@@ -5305,7 +5306,7 @@ const PG=(()=>{
 
  /* ---- тоглоомын сан: mode phone|screen|none, aud: хэнд, min: минут ---- */
  const GAMES=[
-  {id:'quiz',n:'Шинэ жилийн квиз',mode:['screen','phone'],aud:['corp','friends','family','school'],min:25,kids:1,elders:1,props:'Дэлгэц, асуултын жагсаалт, баг бүрт цаас үзэг',rule:'4–6 баг. Дэлгэц дээр асуулт гарна, багууд хариултаа цаасан дээр бичнэ (утастай бол утсаар). Асуулт: «{prev} онд юу болсон бэ», «Монголын шинэ жилийн заншил», «Манай хамт олны түүх».'},
+  {id:'quiz',n:'Шинэ жилийн күйз',mode:['screen','phone'],aud:['corp','friends','family','school'],min:25,kids:1,elders:1,props:'Дэлгэц, асуултын жагсаалт, баг бүрт цаас үзэг',rule:'4–6 баг. Дэлгэц дээр асуулт гарна, багууд хариултаа цаасан дээр бичнэ (утастай бол утсаар). Асуулт: «{prev} онд юу болсон бэ», «Монголын шинэ жилийн заншил», «Манай хамт олны түүх».'},
   {id:'bingo',n:'Хамт олны бинго',mode:['none'],aud:['corp','friends'],min:20,kids:0,elders:1,props:'Хэвлэсэн бинго карт, үзэг',rule:'Нүд бүрт тохирох хүнийг олж гарын үсэг зуруулна. Эхэлж мөр бөглөсөн нь «Бинго!» гэж хашгирна. Танилцуулахад хамгийн сайн.'},
   {id:'awards',n:'Оны шагнал',mode:['screen','none'],aud:['corp','friends'],min:15,kids:0,elders:1,props:'Номинацын жагсаалт, жижиг шагнал, өргөмжлөл',rule:'Хөгжилтэй номинацад урьдчилан санал авна: «Хамгийн их кофе уусан», «“Нэг минут” гэж хамгийн олон хэлсэн», «Оны эерэг хүн».'},
   {id:'yeruul',n:'Ерөөлийн уралдаан',mode:['none'],aud:['corp','family','friends','school'],min:10,kids:1,elders:1,props:'Микрофон',rule:'Сайн дураараа 4–6 хүн шинэ оны ерөөл хэлнэ. Алга ташилтаар ялагчийг шалгаруулна. Монгол уламжлал.'},
