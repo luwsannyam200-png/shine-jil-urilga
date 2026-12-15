@@ -130,10 +130,22 @@ const p2=n=>String(n).padStart(2,'0');
 const EVT=['Гэр бүлийн шинэ жил','Шинэ оны хүлээн авалт','Шинэ жилийн үдэшлэг','Хүүхдийн шинэ жилийн баяр','Ангийнхны шинэ жил'];
 const PALS=[['#b0102c','#fff6f3'],['#1747d6','#ffffff'],['#0b5a43','#fffaf2'],['#d8126a','#ffffff'],['#ff8a1f','#2a1000'],['#f5f8ff','#0e1a3a'],['#073b3a','#ecfffa']];
 const PRE=['Хүндэт','Эрхэм','Хайрт',''];
-const STYI=['fire','snow','fir','khee','ball','conf','trans','prof'],VEHI=['truck','train','plane','ship'],
+const STYI=['fire','snow','fir','khee','ball','conf','trans','prof','decor','wrapg','santa'],VEHI=['truck','train','plane','ship'],
  VMSI={truck:['pickup','lorry','hatch'],train:['steam','bullet','diesel'],plane:['prop','jet','jumbo'],ship:['steamer','sail','box']},
  SCNI=['carry','orbit','go'],SECI=['edu','med','build','mine'],STKI=['ger','snowman','gift','bauble','bell','star','tree','flake','clock','hat'],
  FXI=['snow','conf','spark','fw','lights','ulzii','aurora','gleam'];
+/* урилгын гацуурын төрөл/өнгө (TREES.SCH-тэй ижил) */
+const TTYI=['classic','flocked','natural','scandi','geometric','spiral','papercut','retro','baubles','gifts','neon','mongol'],
+ SCHC={classic:{body:'#1f6b3a',body2:'#2f8a4c',acc:['#e63946','#ffd166','#f1faee','#e9b949'],star:'#ffd166',light:'#ffe8a3'},
+ flocked:{body:'#e9eef3',body2:'#ffffff',acc:['#b8c4d6','#d9a441','#ffffff','#9ad0ff'],star:'#d9a441',light:'#fff6d8'},
+ pinkgold:{body:'#f2b5c8',body2:'#f7cfdc',acc:['#d4a24c','#ffffff','#e07a9a','#f6e3b4'],star:'#d4a24c',light:'#fff1c9'},
+ burgundy:{body:'#1d2b4f',body2:'#2a3d6b',acc:['#7d1d3f','#c9a14a','#e8d8c4','#a8324e'],star:'#c9a14a',light:'#ffd9a0'},
+ champagne:{body:'#d9c7a3',body2:'#e8dcc2',acc:['#5fb8b2','#c9a24d','#ffffff','#8fd3cf'],star:'#c9a24d',light:'#fff3cf'},
+ ice:{body:'#5d8fc9',body2:'#86b3e3',acc:['#e8f4ff','#c0c8d6','#ffffff','#9ad0ff'],star:'#e8f4ff',light:'#dff3ff'},
+ blackgold:{body:'#151515',body2:'#2a2a2a',acc:['#d4af37','#f2d27a','#a8862b','#ffffff'],star:'#f2d27a',light:'#ffe4a0'},
+ pastel:{body:'#8fd3b5',body2:'#b4e6cf',acc:['#ff9fb2','#ffd57e','#9ad0ff','#c7a2ff'],star:'#ffd57e',light:'#fff0c0'},
+ mongol:{body:'#1b4f8a',body2:'#2a66a8',acc:['#d62839','#f2c14e','#ffffff','#2a9d8f'],star:'#f2c14e',light:'#ffe7a8'}},
+ TSCI=[...Object.keys(SCHC),'site'];
 function unpackLite(b){try{
  if(!b||b.length<8)return null;let c=7;for(let i=0;i<b.length-1;i++)c=(c*31+b[i])%251;if(c!==b[b.length-1])return null;
  const r=br(b.slice(0,-1)),u=r.u,s=r.s;if(u()!==1)return null;
@@ -142,11 +154,11 @@ function unpackLite(b){try{
  const tm=u(),time=tm?`${p2(Math.floor((tm-1)/60)%24)}:${p2((tm-1)%60)}`:'',dn=u();u();
  const date=dn?new Date(Math.floor(dn/416)+2000,Math.floor(dn/32)%13-1,dn%32):null;
  const fl=u(),title=fl&1?s():(EVT[ev]||EVT[2]);if(fl&2)s();const name=s(),place=s();
- const V={pal,palI:PALS[palI]?palI:0,pre,time,date,title,name,place,st,fx,seed,stk:[],veh:'truck',vm:'pickup',sc:'carry',sec:'edu'};
+ const V={pal,palI:PALS[palI]?palI:0,pre,time,date,title,name,place,st,fx,seed,stk:[],veh:'truck',vm:'pickup',sc:'carry',sec:'edu',tt:'classic',tc:'classic'};
  try{for(let k=0;k<5;k++)s();
   const np=u();if(np>40)throw 0;for(let i=0;i<np;i++){if(!u())s()}
   const ns=u();if(ns>60)throw 0;for(let i=0;i<ns;i++){const k=STKI[u()]||'ger',x=u()/1000,y=u()/1000;u();u();V.stk.push({k,x,y})}
-  if(r.more()){V.veh=VEHI[u()]||'truck';if(r.more()){V.vm=(VMSI[V.veh]||VMSI.truck)[u()]||VMSI[V.veh][0];if(r.more()){V.sc=SCNI[u()]||'carry';if(r.more()&&u())s();if(r.more())V.sec=SECI[u()]||'edu'}}}
+  if(r.more()){V.veh=VEHI[u()]||'truck';if(r.more()){V.vm=(VMSI[V.veh]||VMSI.truck)[u()]||VMSI[V.veh][0];if(r.more()){V.sc=SCNI[u()]||'carry';if(r.more()&&u())s();if(r.more()){V.sec=SECI[u()]||'edu';if(r.more()){u();if(r.more()){V.tt=TTYI[u()]||'classic';if(r.more())V.tc=TSCI[u()]||'classic'}}}}}}
  }catch(e){}
  if(!VMSI[V.veh].includes(V.vm))V.vm=VMSI[V.veh][0];
  return V}catch(e){return null}}
@@ -351,6 +363,24 @@ const hemiL=scene.children.find(o=>o.isHemisphereLight);
 const VV=INV||{st:'trans',veh:'truck',vm:'pickup',seed:3,palI:0,sec:'edu',stk:[],fx:[],pal:PALS[0]};
 const PF=(typeof PALF!=='undefined'&&PALF[VV.palI])||{bg:'#b0102c',b2:'#ffd3dc',ac:'#3ef0bd',ink:'#fff6f3',sh:'#5e0313',fl:'#ffffff',dc:['#3ef0bd','#ffd3dc','#ffffff','#ff8a9a']};
 let DIO=null;
+function treeScheme(id){const hx=(a,b,t)=>'#'+new T.Color(a).lerp(new T.Color(b),t).getHexString();
+ if(id==='site'){const d=PF.dc||[PF.ac,PF.ac,PF.fl,PF.fl];return{body:hx(d[1],PF.sh,.35),body2:hx(d[1],PF.fl,.1),acc:d,star:PF.ac,light:hx(PF.ac,'#ffffff',.5)}}
+ return SCHC[id]||null}
+function treeTint(g,M,id){const Sc=treeScheme(id);if(!Sc)return;
+ const b1=new T.Color(Sc.body),b2=new T.Color(Sc.body2),acc=Sc.acc.map(c=>new T.Color(c)),lt=new T.Color(Sc.light),stc=new T.Color(Sc.star),c=new T.Color(),hsl={};
+ for(const o of g.children){
+  if(o.isMesh&&o.material===M.fir&&Math.hypot(o.position.x,o.position.z)<.05&&o.geometry.attributes.color){
+   o.geometry=o.geometry.clone();const ca=o.geometry.attributes.color,A=ca.array,n=ca.count,L=new Float32Array(n),sn=new Uint8Array(n);let lo=1e9,hi=-1e9,sum=0,cnt=0;
+   for(let i=0;i<n;i++){const r=A[i*3],gg=A[i*3+1],b=A[i*3+2],mx=Math.max(r,gg,b),mn=Math.min(r,gg,b),l=(r+gg+b)/3;L[i]=l;if(mx>0&&(mx-mn)/mx<.22&&l>.35){sn[i]=1;continue}lo=Math.min(lo,l);hi=Math.max(hi,l);sum+=l;cnt++}
+   const av=cnt?sum/cnt:1;
+   for(let i=0;i<n;i++){if(sn[i])continue;const t=hi>lo?(L[i]-lo)/(hi-lo):.5,f=Math.min(1.6,Math.max(.45,L[i]/av));c.copy(b1).lerp(b2,t).multiplyScalar(f);A[i*3]=c.r;A[i*3+1]=c.g;A[i*3+2]=c.b}
+   ca.needsUpdate=true}
+  if(o.isGroup&&o.userData.star){let k=0;
+   o.traverse(x=>{
+    if(x.isInstancedMesh&&x.instanceColor){const bulb=x.material===M.bulb;for(let i=0;i<x.count;i++){c.copy(bulb?(i%3?lt:acc[i%4]):acc[(k++)%4]);if(bulb)c.multiplyScalar(1.5);x.setColorAt(i,c)}x.instanceColor.needsUpdate=true}
+    if(x.isPoints&&x.userData.base){const B=x.userData.base,ca=x.geometry.attributes.color;for(let i=0;i<B.length/3;i++){c.copy(i%3?lt:acc[i%4]);B[i*3]=c.r;B[i*3+1]=c.g;B[i*3+2]=c.b}if(ca){ca.array.set(B);ca.needsUpdate=true}}
+    if(x.isMesh&&x.material===M.star){x.material=x.material.clone();x.material.color.copy(stc);x.material.emissive.copy(stc).multiplyScalar(.6)}
+    if(x.isSprite)x.material=Object.assign(x.material.clone(),{color:lt.clone()})})}}}
 function buildDio(){
  if(typeof r3Kit!=='function')return null;
  try{
@@ -376,6 +406,8 @@ function buildDio(){
   const mk={ger:()=>K.ev('ger')(2.2,2),snowman:i=>K.ev('snowman')(7+i,PF),gift:i=>K.ev('gift')(1.1,.9,1.1,PF.dc[i%4],PF.dc[(i+2)%4]),tree:i=>K.ev('fir')(4,1.4,40+i,.5)};
   const want=[...new Set(V.stk.map(x=>x.k).filter(x=>mk[x]))].slice(0,5);
   want.forEach((key,i)=>{try{const o=mk[key](i),a=-Math.PI*(.2+.15*i),r=.98/k;o.position.set(Math.cos(a)*r,0,Math.sin(a)*r);o.rotation.y=-a+Math.PI/2;g.add(o)}catch(e){}});
+  /* урилгад сонгосон гацуурын өнгө (V.tc) → навч, бөмбөлөг, гэрэл, од */
+  try{const id=QS_.get('tc')||V.tc;if(id&&id!=='classic')treeTint(g,M,id)}catch(e){console.warn('AR tint:',e)}
   return{g,S,k,nst:want.length};
  }catch(e){console.warn('AR 3D:',e);return null}}
 DIO=buildDio();
@@ -559,7 +591,7 @@ function tapAR(e){if(!running||chestOpen||!anchor.visible||e.target.closest('but
  ray.setFromCamera({x,y},cam);if(ray.intersectObject(chest.g,true).length){openChest();return}
  chest.g.getWorldPosition(_w);_w.project(cam);if(Math.hypot((_w.x-x)*r.width/2,(_w.y-y)*r.height/2)<90)openChest()}
 $('ar').addEventListener('click',tapAR);
-window.__chest=()=>openChest();
+window.__chest=()=>openChest();window.__arTree=()=>INV&&{tt:INV.tt,tc:INV.tc};
 
 function restart(){T0=performance.now()/1000-(RM.matches?30:0);resetChest()}
 function animate(now,dt){

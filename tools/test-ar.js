@@ -11,5 +11,10 @@ const base=process.argv[2]||'http://localhost:8765/',out=process.argv[3]||'/tmp/
  await p.goto(base+'ar.html?sim',{waitUntil:'networkidle'});await p.waitForTimeout(9000);
  const st=await p.evaluate(()=>window.__ar);await p.screenshot({path:path.join(out,'ar-sim.png')});
  console.log((st&&st.found>0?'OK   ':'FAIL ')+'AR симуляцид маркер илэрлээ: '+JSON.stringify(st&&{found:st.found,vis:st.vis,ms:st.ms,fps:st.fps}));
+ {const ix=await b.newPage({viewport:{width:1280,height:900}});await ix.route('**/gc.zgo.at/count.js',r=>r.fulfill({contentType:'text/javascript',body:''}));await ix.goto(base,{waitUntil:'networkidle'});
+  await ix.evaluate(()=>{document.querySelector('#tts [data-v="spiral"]').click();document.querySelector('#tcs [data-v="pinkgold"]').click()});await ix.waitForTimeout(300);
+  const hh=await ix.evaluate(()=>'#u'+toDigits(pack('')));await ix.close();await p.goto('about:blank');await p.goto(base+'ar.html'+hh,{waitUntil:'networkidle'});
+  const tr=await p.evaluate(()=>window.__arTree&&window.__arTree());const tok=tr&&tr.tt==='spiral'&&tr.tc==='pinkgold';if(!tok)errs.push('tree '+JSON.stringify(tr));
+  console.log((tok?'OK   ':'FAIL ')+'AR урилгын гацуурын төрөл/өнгийг уншина: '+JSON.stringify(tr))}
  console.log((errs.length?'FAIL ':'OK   ')+'AR console алдаагүй'+(errs.length?': '+errs.join(' | '):''));
  await b.close();process.exit(errs.length||!(st&&st.found>0)||!hiOk?1:0)})();

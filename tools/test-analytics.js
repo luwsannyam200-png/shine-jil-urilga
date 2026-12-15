@@ -30,4 +30,6 @@ const OLDH='#u000000000000513003302829981697096595288721653190940147787520186507
  await dl();g=await gc(q);ok(g.includes('tatah-qr')&&!g.includes('tatah-qr-ar'),'AR унтраалттай QR → зөвхөн tatah-qr');
  await q.click('#qar');await q.waitForTimeout(400);await dl();g=await gc(q);
  ok(g.filter(x=>x==='tatah-qr').length===2&&g.filter(x=>x==='tatah-qr-ar').length===1,'AR асаалттай QR → tatah-qr + tatah-qr-ar');
+ await q.evaluate(()=>{document.querySelector('#tts [data-v="neon"]').click();document.querySelector('#tcs [data-v="ice"]').click()});await q.waitForTimeout(300);g=await gc(q);
+ ok(g.includes('gacuur-torol/neon')&&g.includes('gacuur-ongo/ice'),'гацуурын төрөл/өнгө → gacuur-torol/neon, gacuur-ongo/ice');
  await b.close();process.exit(bad?1:0)})();

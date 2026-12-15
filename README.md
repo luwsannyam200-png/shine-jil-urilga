@@ -95,6 +95,7 @@ https://claude.ai/artifact/…#u0000…  →  https://<таны-нэр>.github.i
 | `ar-marker-tatah`, `ar-dahin` | AR маркер татсан, AR дахин тоглуулсан |
 | `ar-kamer-aldaa/NotAllowedError`, `/NoApi`, `/busad` | AR: камер нээгдсэнгүй (зөвшөөрөл өгөөгүй / хөтөч дэмжихгүй / бусад) |
 | `tatah-qr-ar` | AR горим асаалттай QR татсан (`tatah-qr`-ээс гадна тусад нь) |
+| `gacuur-torol/<төрөл>`, `gacuur-ongo/<өнгө>` | Урилгын гацуурын төрөл (classic, spiral, neon…) ба өнгө (pinkgold, ice…) сонгосон |
 | `hamtran-holboos`, `hamtran-holboos-huulah`, `hamtran-kod-huulah`, `hamtran-shine-kod`, `hamtran-neesen` | Хамтран зохион байгуулах: холбоос үүсгэсэн, холбоос / нууц код хуулсан, шинэ код үүсгэсэн, ирсэн хөтөлбөрийг нээсэн |
 | `holboos-huulah`, `tekst-huulah` | Холбоос, мессеж хуулсан |
 | `zagvar-…` | Татсан урилгын загвар (жишээ нь `zagvar-trans-truck`) |
