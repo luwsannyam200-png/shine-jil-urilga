@@ -72,6 +72,9 @@ def transform(html, url):
                      r"async function saveFile\(fn,data\)\{.*?\n\}\n", SAVE_JS + '\n', 'dlx/saveFile', literal=False)
     html = sub(html, r"if\(dlx\)\{try\{await dlx\.save\(\{filename:(`[^`]*`),data:z\}\);.*?\}\}\}\n",
                '', 'ZIP dlx.save', literal=False)
+    # «Илгээх» (зочин бүрт): хуваалцах боломжгүй үед зургийг татах
+    html = sub(html, r"if\(dlx\)\{try\{await dlx\.save\(\{filename:fn,data:b\}\);saved=true\}.*?\}\}\}",
+               'saved=await saveFile(fn,b);', 'send dlx.save', literal=False)
     # ZIP: dlx хэсгийг арилгасан тул оронд нь saveFile дуудна
     html = sub(html, " const z=zipStore(files);\n",
                " const z=zipStore(files);\n if(await saveFile(`shine-jiliin-urilga-${files.length}-zochin.zip`,z))return;\n",
@@ -85,9 +88,9 @@ def transform(html, url):
                'SITE', literal=False)
     html = sub(html, r'placeholder="https://claude\.ai/artifact/[^"]*"',
                'placeholder="https://…"', 'site placeholder', literal=False)
-    html = sub(html, r'Зочид нээж чадахын тулд энэ хуудсыг claude\.ai дээрх Share цэснээс нийтэд нээлттэй болгоно уу\. ',
+    html = sub(html, r'Зочид нээж чадахын тулд (?:энэ хуудсыг claude\.ai дээрх Share цэснээс нийтэд нээлттэй болгоно уу|claude\.ai дээрх «Share» \(Хуваалцах\) товчоор энэ хуудсыг нийтэд нээлттэй болгоорой)\. ',
                'QR код энэ сайтын хаягаар нээгдэх тул зочид нэвтрэх шаардлагагүй. ', 'share hint', literal=False)
-    html = sub(html, r'<summary>Хуваалцсан холбоос өөр бол</summary>',
+    html = sub(html, r'<summary>(?:Хуваалцсан холбоос өөр бол|Нийтийн холбоос тань өөр бол энд оруулна уу)</summary>',
                '<summary>Сайт өөр хаягаар нээгддэг бол</summary>', 'site summary', literal=False)
 
     # Холбоо барих имэйл: artifact дахь утгыг сайтын тохиргоогоор солино
@@ -128,6 +131,10 @@ def vendorize(html):
     if 'gifenc@1.0.3' in html:
         html = sub(html, "'https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.esm.js'",
                    "new URL('vendor/gifenc-1.0.3.esm.js',location.href).href", 'gifenc CDN')
+    # 1797328474+ : #u зочны хурдан нээлт — three.js-ийг урьдчилан ачаалах modulepreload
+    if "l.rel='modulepreload'" in html:
+        html = sub(html, "l.href='https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'",
+                   "l.href='vendor/three-0.170.0.module.min.js'", 'three modulepreload')
     if 'cdn.jsdelivr.net' in html:
         sys.exit('[build-site] jsdelivr хаяг үлдсэн байна: vendorize()-д нэмнэ үү.')
     return html
