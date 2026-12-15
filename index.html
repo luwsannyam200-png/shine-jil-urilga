@@ -282,6 +282,52 @@ input[aria-invalid=true]{border-color:#d1123f;box-shadow:0 0 0 1.5px #d1123f}
 .pgcf-box .pgm{margin:0 0 12px}.pgcf-box label{margin-bottom:10px}
 .pgcf-box .pgbtns .link{margin-right:auto}
 @media(max-width:599px){.pgrow{grid-template-columns:44px minmax(0,1fr) auto;gap:4px;padding:6px 2px}.pgt{font-size:14px}.pgdet{padding:4px 8px 14px}.pgib{min-width:34px;padding:0 4px}.pgsw{margin-left:2px}.pgfl{min-width:100%}.pgsel{padding:4px 2px}}
+/* хөгжим */
+.pgmx{background:#14121a;color:#fff;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 24px rgba(0,0,0,.28);text-align:left}
+.pgmx-a{display:flex;align-items:center;gap:8px;min-width:0}
+.pgmx .vb{min-height:44px;padding:8px 12px;font-size:13px}
+.pgmx .pgmx-pp{min-width:52px;font-size:18px}
+.pgmx .vb[aria-pressed=true]{background:#fff;color:#14121a}
+.pgmx .pgmx-fz{background:#d61f3a;border-color:#d61f3a}
+.pgmx .pgmx-fz[aria-pressed=true]{background:#ffd166;border-color:#ffd166;color:#14121a}
+.pgmx-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.pgmx-t b,.pgmx-t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pgmx-t b{font-size:14px}.pgmx-t span{font-size:12px;opacity:.78}
+.pgmx-v{display:flex;align-items:center;gap:4px;margin:0;color:#fff;font-size:14px;font-weight:600}
+.pgmx-v input{width:96px;min-height:44px;accent-color:#ffd166;margin:0;padding:0;border:0;background:none}
+.pgmx-b,.pgmx-c{display:flex;flex-wrap:wrap;gap:6px}
+.pgmxh{margin:4px 0 14px}
+.pgs-mxh{position:relative;width:min(760px,calc(100% - 24px));margin:0 auto 4px}
+.pgp-mxh{margin:0 12px}
+.pgmxm{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 24px))}
+.pgmxm .pgmx-b{display:none}
+.pgfz{position:absolute;inset:0;z-index:1;background:rgba(8,6,12,.42);display:flex;align-items:center;justify-content:center;pointer-events:none;font:800 clamp(80px,22vw,300px)/1 Unbounded,Montserrat,sans-serif;color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.6);animation:pgfz .45s ease-out}
+.pgfz[hidden]{display:none}
+@keyframes pgfz{from{transform:scale(1.35);opacity:0}}
+.pgmxl,.pgown,.pglib,.pglk{list-style:none;padding:0;margin:0 0 8px}
+.pgmxl li{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1.3fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.pgmxl select{width:100%;min-width:0}
+.pgmxl-t{overflow-wrap:anywhere;font-weight:600}
+.pgown li{padding:10px 0;border-bottom:1px solid var(--line)}
+.pgown-h{display:flex;align-items:center;gap:6px}
+.pgown-h b{flex:1;min-width:0;overflow-wrap:anywhere}
+.pgown-h .pgm{white-space:nowrap}
+.pgown .chips{margin-top:6px;gap:6px}
+.pgown .chip{min-height:36px;padding:5px 11px;font-size:13px}
+.pgown-sp{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:14px}
+.pgown-sp select{width:auto;min-width:0}
+.pglib li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.pglib li>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.pglib-t{display:flex;flex-wrap:wrap;justify-content:flex-end;max-width:45%}
+.pglk li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.pglk a{font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.pglk .pgm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pgwarn{font-weight:700;margin:4px 0}
+.pglkf{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:8px}
+.pglkf label{margin:0}
+.vmus{margin:4px 0 0}
+@media(max-width:599px){.pgmxl li{grid-template-columns:44px minmax(0,1fr) auto}.pgmxl select{grid-column:1/-1;grid-row:2}.pglib li{flex-wrap:wrap}.pglib-t{max-width:none;width:100%;justify-content:flex-start;padding-left:52px}.pglkf{grid-template-columns:minmax(0,1fr)}.pgmx-v input{width:72px}}
+@media (prefers-reduced-motion:reduce){.pgfz{animation:none}}
 /* @@pgcss-end */
 </style>
 <script>if(/^#u\d{8,}$/.test(location.hash))document.documentElement.classList.add('viewing')</script>
@@ -432,7 +478,7 @@ input[aria-invalid=true]{border-color:#d1123f;box-shadow:0 0 0 1.5px #d1123f}
       <div class="qrbox" id="qrbox"><canvas id="qrc" width="300" height="300" aria-label="QR кодын харагдац"></canvas><p class="qinfo" id="qinfo"></p></div>
       <div id="qviewl" hidden>
         <h3>Хөгжим</h3>
-        <p class="hint">Урилга нээгдэхэд эгшиглэнэ. Сонгоход хэдэн секунд сонсогдоно.</p>
+        <p class="hint">3D урилга нээгдэхэд болон видео урилгад эгшиглэнэ. Сонгоход хэдэн секунд сонсогдоно.</p>
         <div class="chips" id="muss" data-k="mus"></div>
         <label style="margin-top:16px">Дуут мэндчилгээний холбоос (заавал биш)<input id="voice" inputmode="url" placeholder="https://..." autocomplete="off"></label>
         <p class="hint">Мэндчилгээгээ утсаараа бичээд Google Drive, YouTube, SoundCloud-д байршуулж холбоосыг нь энд тавибал зочин «Мэндчилгээ сонсох» товчтой болно.</p>
@@ -479,6 +525,7 @@ input[aria-invalid=true]{border-color:#d1123f;box-shadow:0 0 0 1.5px #d1123f}
       <div class="final">
         <button type="button" class="btn primary big" id="dl2">Урилгыг зураг болгож татах</button>
         <button type="button" class="btn big" id="vid2">Видео татах · 6 сек</button>
+        <label class="vmus">Видеоны хөгжим<select id="vmus"></select></label>
         <button type="button" class="btn" id="dlall" aria-describedby="dlallh">Бүх зочны урилгыг татах</button>
         <p class="hint" id="dlallh" style="margin:0">Зочин бүрийн нэртэй, өөрийн QR кодтой урилга нэг ZIP файлд орно.</p>
         <button type="button" class="btn" id="qdl2">QR кодыг татах</button>
@@ -545,13 +592,18 @@ input[aria-invalid=true]{border-color:#d1123f;box-shadow:0 0 0 1.5px #d1123f}
     <div class="pgtabs" id="pgtabs" role="tablist" aria-label="Хөтөлбөрийн хэсгүүд"></div>
     <div class="pgout" id="pg-out" role="tabpanel"></div>
   </section>
+  <div class="pgmxm" id="pgmxm" hidden></div>
+  <input type="file" id="pg-mxf" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac" multiple hidden>
 </main>
 
 <div class="pgov pgs" id="pgs" role="dialog" aria-modal="true" aria-label="Үдэшлэгийн дэлгэц" hidden>
   <canvas id="pgfx" aria-hidden="true"></canvas>
+  <div class="pgfz" id="pgfz" aria-hidden="true" hidden>ЗОГС!</div>
   <div class="pgs-top"><span id="pgs-t"></span><button type="button" class="vb" id="pgs-x">Хаах ✕</button></div>
   <div class="pgs-m" id="pgs-m" aria-live="polite"></div>
+  <div class="pgmxh pgs-mxh" id="pgs-mxh" hidden></div>
   <div class="pgs-bar">
+    <button type="button" class="vb" id="pgs-mx" aria-expanded="false" aria-controls="pgs-mxh">♪ Хөгжим</button>
     <button type="button" class="vb" data-scm="now">Одоо</button>
     <button type="button" class="vb" data-scm="clock">Шинэ он хүртэл</button>
     <button type="button" class="vb" data-scm="wheel">Сугалаа</button>
@@ -564,6 +616,7 @@ input[aria-invalid=true]{border-color:#d1123f;box-shadow:0 0 0 1.5px #d1123f}
 <div class="pgov pgp" id="pgp" role="dialog" aria-modal="true" aria-label="Хөтлөгчийн суфлер" hidden>
   <div class="pgp-top"><span id="pgp-pos"></span><b class="pgp-tm" id="pgp-tm" aria-label="Үлдсэн хугацаа"></b><button type="button" class="vb" id="pgp-x">Хаах ✕</button></div>
   <div class="pgp-b" id="pgp-b"></div>
+  <div class="pgmxh pgp-mxh" id="pgp-mxh"></div>
   <div class="pgp-bar"><button type="button" class="vb" id="pgp-prev">← Өмнөх</button><button type="button" class="vb" id="pgp-next">Дараах →</button></div>
 </div>
 <div class="pgov pgcf" id="pgcf" role="alertdialog" aria-modal="true" aria-labelledby="pgcf-t" aria-describedby="pgcf-m" hidden>
@@ -1265,7 +1318,8 @@ const QRT=[
  {id:'link',n:'Өөр холбоос',d:'Facebook арга хэмжээ, зураг, сайт',cap:'Дэлгэрэнгүй'},
  {id:'off',n:'QR-гүй',d:'Урилга дээр QR гарахгүй',cap:''}
 ];
-const MUS=[{id:'bell',n:'Хонхон ая'},{id:'joy',n:'Хөгжилтэй'},{id:'calm',n:'Намуухан'},{id:'none',n:'Хөгжимгүй'}];
+const MUS=[{id:'bell',n:'Хонхон ая'},{id:'joy',n:'Хөгжилтэй'},{id:'calm',n:'Намуухан'},{id:'none',n:'Хөгжимгүй'},{id:'jingle',n:'Jingle Bells'},{id:'wish',n:'We Wish You a Merry Christmas'},{id:'deck',n:'Deck the Halls'},{id:'tannen',n:'O Tannenbaum'},{id:'auld',n:'Auld Lang Syne'},{id:'danube',n:'Цэнхэр Дунай вальс'},{id:'march',n:'Модон цэргүүдийн марш'},{id:'ode',n:'Баяр баясгаланд'},{id:'twinkle',n:'Гялалзсан бяцхан од'},{id:'game',n:'Тоглоомын хэмнэл'},{id:'wait',n:'Хүлээлгийн аялгуу'}];
+const MUSO=()=>MUS.filter(m=>m.id!=='none').concat(MUS.filter(m=>m.id==='none'));
 const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
 const shadowEll=(c,y,rx)=>{c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(0,y,rx,rx*.12,0,0,TAU);c.fill()};
 const SD={
@@ -5709,7 +5763,7 @@ const PG=(()=>{
  const TY=[{id:'corp',n:'Байгууллага',d:'Хамт олны хүлээн авалт'},{id:'family',n:'Гэр бүл',d:'Шинэ жилийн шөнө гэртээ'},{id:'school',n:'Сургууль, цэцэрлэг',d:'Хүүхдийн баяр, наадам'},{id:'friends',n:'Найз нөхөд',d:'Дотны хүмүүсийн үдэшлэг'}];
  const TN=[{id:'formal',n:'Албан'},{id:'fun',n:'Хөгжилтэй'},{id:'bold',n:'Зоримог'}];
  const FL=[{id:'santa',n:'Өвлийн өвгөн ирнэ'},{id:'kids',n:'Хүүхэд оролцоно'},{id:'elders',n:'Ахмад олон'},{id:'phones',n:'Утсаар тоглож болно'},{id:'screen',n:'Проектор / ТВ бий'},{id:'lottery',n:'Сугалаатай'},{id:'outdoor',n:'Гадаа тоглох боломжтой'},{id:'online',n:'Онлайн оролцогчтой'}];
- const TABS=[{id:'plan',n:'Хуваарь'},{id:'mc',n:'Хөтлөгчийн үг'},{id:'santa',n:'Өвлийн өвгөн'},{id:'games',n:'Тоглоом'},{id:'prep',n:'Бэлтгэл'},{id:'bingo',n:'Бинго карт'}];
+ const TABS=[{id:'plan',n:'Хуваарь'},{id:'mc',n:'Хөтлөгчийн үг'},{id:'santa',n:'Өвлийн өвгөн'},{id:'games',n:'Тоглоом'},{id:'music',n:'Хөгжим'},{id:'prep',n:'Бэлтгэл'},{id:'bingo',n:'Бинго карт'}];
  const DEF={corp:{s:'18:30',d:270,n:40},family:{s:'21:00',d:210,n:15},school:{s:'10:00',d:120,n:60},friends:{s:'20:00',d:360,n:12}};
  const EVT={fam:'family',work:'corp',friends:'friends',kids:'school',class:'friends'};
  const toMin=t=>{const m=/^(\d{1,2}):(\d{2})/.exec(t||'');return m?(+m[1])*60+(+m[2]):null};
@@ -5853,10 +5907,15 @@ const PG=(()=>{
   if((type==='family'||type==='friends')&&s0>=12*60)e=Math.max(e,1440+30);
   return {type,org:S.host.trim()||'Манай хамт олон',n:Math.max(D.n,guests().length),start:fmt(s0),end:fmt(e),tone:S.tone==='formal'?'formal':'fun',
    host:'Хөтлөгч',lead:type==='corp'?'Захирал':'',santa:type!=='friends',kids:S.ev==='kids',elders:false,phones:false,screen:true,lottery:true,outdoor:false,online:false,names:guests().join('\n'),seed:1+Math.floor(Math.random()*9999),
-   plan:null,myGames:[],santaTx:null,giftTx:null};
+   plan:null,myGames:[],santaTx:null,giftTx:null,links:[]};
  }
  const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
- const GID=/^[\w-]{1,24}$/,IID=/^\w{1,14}$/,MYID=/^my\w{1,12}$/;
+ const GID=/^[\w-]{1,24}$/,IID=/^\w{1,14}$/,MYID=/^my\w{1,12}$/,MUV=/^(n|o|t:(arrive|meal|game|dance|feel|mid|gift|close)|s:[a-z]{2,8})$/;
+ /* тоглуулах жагсаалтын холбоос: зөвхөн https */
+ function validLinks(a){
+  if(!Array.isArray(a))return [];
+  return a.slice(0,8).filter(x=>{if(!x||typeof x.u!=='string'||x.u.length>400||!/^https:\/\/[^\s"'<>]+$/.test(x.u))return false;try{return new URL(x.u).protocol==='https:'}catch(e){return false}}).map(x=>({u:x.u,n:str(x.n,60).trim()}));
+ }
  const clamp5=(v,a,b)=>Math.min(b,Math.max(a,Math.round((+v||0)/5)*5));
  function validMy(a){
   if(!Array.isArray(a))return [];const seen=new Set();
@@ -5869,6 +5928,7 @@ const PG=(()=>{
    let id=typeof x.id==='string'&&IID.test(x.id)?x.id:'v'+i;while(seen.has(id))id='v'+i+'_'+seen.size;seen.add(id);
    const it={id,k:x.k,t:str(x.t,80)||(x.k==='game'?'Тоглоом':'Хэсэг'),dur:clamp5(x.dur,5,600),on:x.on!==false,mc:typeof x.mc==='string'?x.mc.slice(0,1000):null,tone:TN.some(t=>t.id===x.tone)?x.tone:null};
    if(typeof x.g==='string'&&GID.test(x.g))it.g=x.g;else if(x.k==='game')it.g=null;
+   if(typeof x.mu==='string'&&MUV.test(x.mu))it.mu=x.mu;
    if(x.x)it.x=1;return it});
   return r.length?r:null;
  }
@@ -5882,7 +5942,7 @@ const PG=(()=>{
   if(Number.isFinite(+p.n)&&+p.n>=2)o.n=Math.min(2000,Math.round(+p.n));
   for(const f of FL)if(typeof p[f.id]==='boolean')o[f.id]=p[f.id];
   if(Number.isFinite(p.seed))o.seed=p.seed;
-  o.myGames=validMy(p.myGames);o.plan=validPlan(p.plan);
+  o.myGames=validMy(p.myGames);o.plan=validPlan(p.plan);o.links=validLinks(p.links);
   for(const k of ['santaTx','giftTx'])o[k]=typeof p[k]==='string'?p[k].slice(0,k==='santaTx'?1500:1000):null;
   if(typeof p.code==='string'&&/^\d{8}$/.test(p.code))o.code=p.code;
   return o;
@@ -5936,7 +5996,7 @@ const PG=(()=>{
    let game=it.g?gById(it.g,o):null,auto=false;
    if(!game&&it.k==='game'&&it.on){game=pool.find(g=>!used.has(g.id)&&g.move!==pm)||pool.find(g=>!used.has(g.id))||null;if(game){used.add(game.id);auto=true}}
    if(it.k==='game'&&it.on&&game)pm=game.move||null;
-   return {id:it.id,k:it.k,raw:it.t,t:it.k==='game'?(game?gN(game,o):'Тоглоом — сонгоно уу'):it.t,dur:it.dur,on:it.on,start:T.starts[i],game,auto,g:it.g,mc:it.mc,tone:it.tone,x:it.x};
+   return {id:it.id,k:it.k,raw:it.t,t:it.k==='game'?(game?gN(game,o):'Тоглоом — сонгоно уу'):it.t,dur:it.dur,on:it.on,start:T.starts[i],game,auto,g:it.g,mc:it.mc,tone:it.tone,x:it.x,mu:it.mu};
   });
   const segs=all.filter(x=>x.on),games=[];segs.forEach(x=>{if(x.game&&!games.includes(x.game))games.push(x.game)});
   return {o,all,segs,games,T,edited:!!o.plan};
@@ -6077,6 +6137,9 @@ const PG=(()=>{
    if(print)h+=paras(santaText(o)).map(p=>`<blockquote>${br(p)}</blockquote>`).join('')+'<h4>Бэлэг гардуулах дараалал</h4><ol class="pgol">'+giftList(o).map(t=>`<li>${esc(t)}</li>`).join('')+'</ol>';
    else h+=`<label>Өвлийн өвгөний үг · засаж болно<textarea data-act="santa" maxlength="1500" rows="6">${esc(santaText(o))}</textarea></label><div class="pgbtns"><button type="button" class="link" data-act="santareset"${o.santaTx==null?' hidden':''}>↺ Анхны бичвэр</button></div>`+
     `<h4>Бэлэг гардуулах дараалал</h4><label>Мөр бүрт нэг алхам<textarea data-act="gift" maxlength="1000" rows="5">${esc(giftList(o).join('\n'))}</textarea></label><div class="pgbtns"><button type="button" class="link" data-act="giftreset"${o.giftTx==null?' hidden':''}>↺ Анхны жагсаалт</button></div>`;
+  }else if(tab==='music'){
+   if(!print)return musicTab(st);
+   h+=musicPrint(st);
   }else if(tab==='games'){
    if(!print)return gamesTab(st);
    h+='<h3 class="pgh">Сонгогдсон тоглоомууд</h3><div class="pggs">'+st.games.map(g=>gameCard(g,o,st,true)).join('')+'</div>';
@@ -6094,9 +6157,11 @@ const PG=(()=>{
  function render(){
   const out=q('pg-out'),ae=document.activeElement;let fk=null;
   if(ae&&out.contains(ae)){const li=ae.closest('[data-it]');fk={it:li&&li.dataset.it,act:ae.dataset.act,tn:ae.dataset.tn,ga:ae.dataset.ga,gid:ae.dataset.gid,fa:ae.dataset.fa,fv:ae.dataset.fv,id:ae.id}}
+  {const pn=q('pgmx');if(pn&&out.contains(pn))pn.remove()}
   out.innerHTML=section(tab,state(),false);if(tab==='games')renderCat();
   for(const b of q('pgtabs').children)b.setAttribute('aria-selected',String(b.dataset.tab===tab));
   for(const t of out.querySelectorAll('textarea[data-act]'))grow(t);
+  mxPlace();
   if(fk)refocus(fk);
  }
  function refocus(k){
@@ -6252,18 +6317,18 @@ const PG=(()=>{
  function scColors(){const Pl=byId(PAL,S.pal),s=q('pgs').style;s.setProperty('--p1',mix(Pl.nt,Pl.bg,.55));s.setProperty('--p2',Pl.nt);s.setProperty('--p3',mix(Pl.nt,'#000000',.6));s.setProperty('--pa',lum(Pl.ac)>110?Pl.ac:'#ffd166')}
  function openScreen(){
   state();lastFocus=document.activeElement;scColors();q('pgs').hidden=false;document.documentElement.classList.add('pgopen');q('pgs-t').textContent=`${P().org} · Шинэ оны үдэшлэг ${yr()}`;
-  sizeFx();cancelAnimationFrame(raf);loop();setMode('now');q('pgs-x').focus();
+  sizeFx();cancelAnimationFrame(raf);loop();setMode('now');mxPlace();mxKick();q('pgs-x').focus();
   try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>0)}catch(e){}
  }
- function closeScreen(){if(q('pgs').hidden)return;q('pgs').hidden=true;document.documentElement.classList.remove('pgopen');cancelAnimationFrame(raf);raf=0;gifKick();try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}lastFocus&&lastFocus.focus&&lastFocus.focus()}
+ function closeScreen(){if(q('pgs').hidden)return;q('pgs').hidden=true;document.documentElement.classList.remove('pgopen');cancelAnimationFrame(raf);raf=0;gifKick();mxPlace();try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}lastFocus&&lastFocus.focus&&lastFocus.focus()}
  function setMode(m){
   scm=m;const el=q('pgs-m');el._h=null;
   for(const b of document.querySelectorAll('#pgs [data-scm]'))b.setAttribute('aria-pressed',String(b.dataset.scm===m));
   if(m==='wheel'){el.innerHTML='<canvas id="pgw" width="600" height="600" role="img" aria-label="Сугалааны дугуй"></canvas><div id="pgwin" class="pgs-nx" aria-live="polite"></div><button type="button" class="vb pgs-go" id="pgspin">Эргүүлэх</button>';q('pgspin').addEventListener('click',spin);drawWheel()}
   else if(m==='mime'){el.innerHTML='<div class="pgs-nx">Үггүй дүрсэл — 60 секунд</div><div class="pgs-big" id="pgmw"></div><div class="pgs-clk" id="pgmt">60</div><button type="button" class="vb pgs-go" id="pgmn">Дараагийн үг</button>';q('pgmw').textContent=MIME[Math.floor(Math.random()*MIME.length)].toUpperCase();countT=performance.now();q('pgmn').addEventListener('click',()=>setMode('mime'))}
-  else if(m==='count'){countT=performance.now();el.innerHTML='<div class="pgs-big pgs-cd" id="pgcd">10</div>'}
+  else if(m==='count'){countT=performance.now();el.innerHTML='<div class="pgs-big pgs-cd" id="pgcd">10</div>';if(mxArm)MXE.cue('count')}
   else if(m==='wish'){wishN=0;el.innerHTML='<div class="pgs-nx">Цохилт бүрт нэг жимс — нэг хүсэл</div><div class="pgs-big" id="pgwn">0 / 12</div><button type="button" class="vb pgs-go" id="pgwb">Цохих</button>';
-   q('pgwb').addEventListener('click',()=>{wishN=Math.min(12,wishN+1);q('pgwn').textContent=wishN+' / 12';burst(14);if(wishN===12){q('pgwn').textContent='ШИНЭ ОНЫ МЭНД!';burst(120)}})}
+   q('pgwb').addEventListener('click',()=>{if(mxArm&&wishN<12)MXE.strike();wishN=Math.min(12,wishN+1);q('pgwn').textContent=wishN+' / 12';burst(14);if(wishN===12){q('pgwn').textContent='ШИНЭ ОНЫ МЭНД!';burst(120)}})}
   else el.innerHTML='';
  }
  const wNames=()=>{const n=names(P());return n.length?n:['Азтан 1','Азтан 2','Азтан 3','Азтан 4','Азтан 5','Азтан 6']};
@@ -6328,20 +6393,217 @@ const PG=(()=>{
  /* ---- суфлер ---- */
  let pi=0,pStart=0,pTimer=0;
  const pLines=()=>{const st=state();return st.segs.map(x=>({seg:x,line:mcLine(x,st.o)})).filter(x=>x.line)};
- function openP(){lastFocus=document.activeElement;pi=0;q('pgp').hidden=false;document.documentElement.classList.add('pgopen');showP();clearInterval(pTimer);pTimer=setInterval(tickP,1000);q('pgp-next').focus()}
- function closeP(){if(q('pgp').hidden)return;q('pgp').hidden=true;document.documentElement.classList.remove('pgopen');clearInterval(pTimer);gifKick();lastFocus&&lastFocus.focus&&lastFocus.focus()}
+ function openP(){lastFocus=document.activeElement;pi=0;q('pgp').hidden=false;document.documentElement.classList.add('pgopen');showP();clearInterval(pTimer);pTimer=setInterval(tickP,1000);mxPlace();q('pgp-next').focus()}
+ function closeP(){if(q('pgp').hidden)return;q('pgp').hidden=true;document.documentElement.classList.remove('pgopen');clearInterval(pTimer);gifKick();mxPlace();lastFocus&&lastFocus.focus&&lastFocus.focus()}
  function showP(){const L=pLines();if(!L.length)return;pi=Math.max(0,Math.min(L.length-1,pi));const c=L[pi],n=L[pi+1];pStart=Date.now();
   q('pgp-pos').textContent=`${pi+1} / ${L.length} · ${fmt(c.seg.start)} ${c.seg.t}`;
-  q('pgp-b').innerHTML=`<p>${br(c.line)}</p>`+(n?`<p class="pgp-nx">Дараа нь: ${esc(n.seg.t)} (${fmt(n.seg.start)})</p>`:'');tickP()}
+  q('pgp-b').innerHTML=`<p>${br(c.line)}</p>`+(n?`<p class="pgp-nx">Дараа нь: ${esc(n.seg.t)} (${fmt(n.seg.start)})</p>`:'');tickP();mxKick()}
  function tickP(){const L=pLines(),c=L[pi];if(!c)return;const left=c.seg.dur*60-Math.floor((Date.now()-pStart)/1000),a=Math.abs(left);
   const e=q('pgp-tm');e.textContent=(left<0?'+':'')+Math.floor(a/60)+':'+String(a%60).padStart(2,'0');e.classList.toggle('low',left<60)}
  /* ---- горим солих: урилга / хөтөлбөр ---- */
  function setPm(m){
   if(m==='pg'&&rec){toast('Видео бичигдэж дуусахыг хүлээнэ үү');return}
-  S.pm=m==='pg'?'pg':'inv';save();
+  S.pm=m==='pg'?'pg':'inv';save();if(S.pm!=='pg')mxOff();
   for(const b of document.querySelectorAll('[data-pm]'))b.setAttribute('aria-pressed',String(b.dataset.pm===S.pm));
   document.querySelector('main.app').hidden=S.pm==='pg';q('pg').hidden=S.pm!=='pg';
   if(S.pm==='pg')show();else{sync();draw()}
+  mxPlace();
+ }
+ /* ---- хөгжим: хэсэг бүрт тохирох аялгуу, өөрийн дуу (зөвхөн энэ төхөөрөмжид), удирдах самбар ---- */
+ const MT=[{id:'arrive',n:'Угтах'},{id:'meal',n:'Хоол'},{id:'game',n:'Тоглоом'},{id:'dance',n:'Бүжиг'},{id:'feel',n:'Сэтгэл хөдлөл'},{id:'mid',n:'00:00'},{id:'gift',n:'Бэлэг'},{id:'close',n:'Хаалт'}];
+ const KT={arrive:'arrive',open:'feel',lead:'feel',meal:'meal',game:'game',awards:'feel',santa:'gift',dance:'dance',yeruul:'feel',lottery:'gift',close:'close',shagai:'game',farewell:'feel',wish:'mid',midnight:'mid',riddle:'game',custom:'meal'};
+ const SPN=['Тайван','Дунд','Хурдан'],MXK='ny-urilga-mx';
+ const mq=id=>mxEl?mxEl.querySelector('#'+id):null;
+ const tagN=id=>(MT.find(t=>t.id===id)||{n:id}).n;
+ let mxEl=null,own=[],ownLd=null,ownMem=false,mxQ=[],mxQi=0,mxSeg=null,mxArm=false,mxFol=true,mxT=0;
+ const segTag=x=>KT[x.k]||'meal';
+ const ownIt=s=>({k:'o',id:s.id,n:s.name,blob:s.blob});
+ const libIt=id=>{const l=LIBM.find(x=>x.id===id);return l?{k:'s',id,n:l.n}:null};
+ const mb=n=>(n/1048576).toFixed(n<10485760?1:0)+' МБ';
+ function prefs(){try{localStorage.setItem(MXK,JSON.stringify({v:Math.round(MXE.vol*100),tim:MXE.tim,fol:mxFol}))}catch(e){}}
+ function loadPrefs(){try{const p=JSON.parse(localStorage.getItem(MXK)||'null');if(p&&typeof p==='object'){if(Number.isFinite(p.v))MXE.vol=Math.max(0,Math.min(1,p.v/100));if(typeof p.tim==='string')MXE.setTim(p.tim);if(typeof p.fol==='boolean')mxFol=p.fol}}catch(e){}}
+ function loadOwn(){
+  if(!ownLd)ownLd=MXDB.all().then(a=>{
+   own=a.filter(x=>x&&typeof x.id==='string'&&x.blob instanceof Blob).map(x=>({id:x.id,name:String(x.name||'Дуу').slice(0,80),tags:Array.isArray(x.tags)?MT.map(t=>t.id).filter(t=>x.tags.includes(t)):[],sp:[0,1,2].includes(x.sp)?x.sp:1,ord:+x.ord||0,size:+x.size||x.blob.size||0,blob:x.blob})).sort((a,b)=>a.ord-b.ord);
+   if(S&&S.pm==='pg'&&tab==='music')render();return own});
+  return ownLd;
+ }
+ const ownRec=s=>({id:s.id,name:s.name,tags:s.tags,sp:s.sp,ord:s.ord,size:s.size,blob:s.blob});
+ async function putOwn(s){const ok=await MXDB.put(ownRec(s));if(!ok&&!ownMem){ownMem=true;toast('Энэ хөтөч дууг хадгалж чадсангүй — хуудсаа хаавал дахин нэмэх хэрэгтэй')}return ok}
+ /* хэсгийн дараалал: өөрийн «тэмдэгтэй» дуу → тэмдэггүй дуу → сайтын аялгуу */
+ function queueFor(x){
+  const mu=(x&&x.mu)||'a';if(mu==='n')return [];
+  if(mu.startsWith('s:')){const it=libIt(mu.slice(2));if(it)return [it]}
+  if(mu==='o'&&own.length)return own.map(ownIt);
+  const tg=mu.startsWith('t:')?mu.slice(2):x?segTag(x):'meal';
+  let L=own.filter(s=>s.tags.includes(tg));if(!L.length&&!mu.startsWith('t:'))L=own.filter(s=>!s.tags.length);
+  if(L.length){const f=tg==='game'||tg==='dance',sl=tg==='meal'||tg==='feel'||tg==='arrive';return L.slice().sort((a,b)=>f?b.sp-a.sp:sl?a.sp-b.sp:0).map(ownIt)}
+  return LIBM.filter(l=>l.tags.includes(tg)).map(l=>libIt(l.id));
+ }
+ function segNow(){
+  const segs=state().segs;if(!segs.length)return null;
+  if(!q('pgp').hidden){const L=pLines(),c=L[Math.max(0,Math.min(L.length-1,pi))];if(c)return c.seg}
+  const m=nowM();for(const x of segs){const s0=x.start,s1=s0+x.dur;let mm=m%1440;if(s0>=1440&&mm<720)mm+=1440;if(mm>=s0&&mm<s1)return x}
+  return segs.find(s=>s.start>m%1440)||segs[0];
+ }
+ function mxStart(x,i,q0){
+  mxSeg=x?x.id:null;mxQ=q0||queueFor(x);mxQi=Math.max(0,Math.min(mxQ.length-1,i||0));
+  if(!mxQ.length){if(MXE.on)MXE.stop();mxUI();return false}
+  const ok=MXE.play(mxQ[mxQi]);mxUI();return ok;
+ }
+ function mxNext(user){
+  if(!mxQ.length)return mxStart(segNow());
+  if(mxQ.length===1&&user){const cur=mxQ[0],x=state().segs.find(s=>s.id===mxSeg),tg=x?segTag(x):'meal',more=LIBM.filter(l=>l.tags.includes(tg)&&l.id!==cur.id).map(l=>libIt(l.id));if(more.length)mxQ=mxQ.concat(more)}
+  if(mxQ.length===1&&mxQ[0].k==='s'&&MXE.on&&!MXE.paused)return;
+  mxQi=(mxQi+1)%mxQ.length;MXE.play(mxQ[mxQi]);mxUI();
+ }
+ function arm(){mxArm=true;if(!mxT)mxT=setInterval(mxTick,1000)}
+ function mxTick(){
+  if(!mxArm){clearInterval(mxT);mxT=0;return}
+  if(mxFol&&!MXE.paused){const x=segNow(),id=x?x.id:null;if(id!==mxSeg)mxStart(x)}
+  mxUI();
+ }
+ const mxKick=()=>{if(mxArm)mxTick()};
+ function mxOff(){mxArm=false;clearInterval(mxT);mxT=0;if(MXE.on)MXE.stop();mxSeg=null;mxQ=[];mxUI()}
+ function mxPP(){
+  if(!MXE.init()){toast('Энэ хөтөч дуу тоглуулах боломжгүй байна');return}
+  if(MXE.on&&!MXE.paused){mxArm=false;clearInterval(mxT);mxT=0;MXE.pause(false,'user');return}
+  arm();
+  if(MXE.on&&MXE.paused){if(MXE.resume(MXE.why!=='user'))return}
+  const x=segNow();if(!mxStart(x))toast(x?`«${x.t}» хэсэгт хөгжимгүй гэж тохируулсан байна`:'Хөтөлбөр хоосон байна');
+ }
+ function playNow(qq,i){if(!MXE.init()){toast('Энэ хөтөч дуу тоглуулах боломжгүй байна');return}arm();const x=segNow();mxStart(x,i,qq)}
+ function mxFz(){
+  if(!MXE.on){toast('Эхлээд ▶ товчоор хөгжмөө эхлүүлнэ үү');return}
+  if(MXE.paused){arm();MXE.resume(true)}else MXE.pause(true,'frz');
+ }
+ /* ---- удирдах самбар: нэг л элемент — дэлгэц, суфлер, «Хөгжим» хавтас, доод мөр хооронд зөөгдөнө ---- */
+ function mxBuild(){
+  const d=document.createElement('div');d.className='pgmx';d.id='pgmx';d.setAttribute('role','group');d.setAttribute('aria-label','Хөгжим удирдах самбар');
+  d.innerHTML='<div class="pgmx-a"><button type="button" class="vb pgmx-pp" id="mx-pp" aria-label="Тоглуулах">▶</button><button type="button" class="vb" id="mx-nx" aria-label="Дараагийн дуу">⏭</button>'+
+   '<div class="pgmx-t"><b id="mx-n">Хөгжим</b><span id="mx-s"></span></div><label class="pgmx-v"><span aria-hidden="true">🔊</span><input type="range" id="mx-vol" min="0" max="100" step="5" aria-label="Дууны хэмжээ"></label></div>'+
+   '<div class="pgmx-b"><button type="button" class="vb pgmx-fz" id="mx-fz" aria-pressed="false" title="Хөгжмийг гэнэт зогсооно — «Хөдөлгөөнгүй бүжиг», «Сандал булаалдах» тоглоомд">Зогсоо!</button>'+
+   '<button type="button" class="vb" id="mx-rnd" aria-pressed="false" title="Хөгжим 7–18 секунд тутам гэнэт зогсоод 4–6 секундын дараа үргэлжилнэ">Санамсаргүй зогсолт</button>'+
+   '<button type="button" class="vb" id="mx-dk" aria-pressed="false" title="Хөтлөгч ярих үед хөгжмийг намсгана">🎤 Намсгах</button>'+
+   '<button type="button" class="vb" id="mx-fl" aria-pressed="true" title="Хуваарийн хэсэг солигдоход тохирох хөгжим рүү 3 секундэд уусч шилжинэ">Хуваарийг дагах</button>'+
+   '<span class="pgmx-c" role="group" aria-label="Дохио"><button type="button" class="vb" data-cue="count" title="10 секундын тоолол">10→0</button><button type="button" class="vb" data-cue="roll" title="Шагнал, сугалааны өмнөх бөмбөрийн цохилт">Бөмбөр</button><button type="button" class="vb" data-cue="sleigh" title="Өвлийн өвгөн ирэхийн хонх">Хонх</button></span></div>';
+  d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+   if(b.dataset.cue){if(!MXE.cue(b.dataset.cue))toast('Энэ хөтөч дуу тоглуулах боломжгүй байна');return}
+   const id=b.id;
+   if(id==='mx-pp')mxPP();
+   else if(id==='mx-nx'){if(!MXE.init())return;if(!MXE.on){mxPP();return}arm();if(MXE.paused)MXE.resume(true);mxNext(true)}
+   else if(id==='mx-fz')mxFz();
+   else if(id==='mx-rnd'){MXE.setRnd(!MXE.rnd);if(MXE.rnd&&!MXE.on)toast('Хөгжим эгшиглэж байхад санамсаргүй зогсоно')}
+   else if(id==='mx-dk'){MXE.init();MXE.duck(!MXE.ducked)}
+   else if(id==='mx-fl'){mxFol=!mxFol;prefs();if(mxFol){mxSeg=null;mxKick()}mxUI()}
+  });
+  const v=d.querySelector('#mx-vol');v.value=String(Math.round(MXE.vol*100));
+  v.addEventListener('input',()=>{MXE.setVol(+v.value/100);prefs()});
+  return d;
+ }
+ function mxPlace(){
+  const P0=mxEl;if(!P0)return;let h=null;
+  if(!q('pgp').hidden)h=q('pgp-mxh');else if(!q('pgs').hidden)h=q('pgs-mxh');
+  else if(S&&S.pm==='pg'&&tab==='music'&&q('pg-mxh'))h=q('pg-mxh');
+  else if(S&&S.pm==='pg'&&(MXE.on||mxArm))h=q('pgmxm');
+  if(h){if(P0.parentNode!==h)h.appendChild(P0)}else if(P0.parentNode)P0.remove();
+  q('pgmxm').hidden=h!==q('pgmxm');
+ }
+ const setTx=(el,t)=>{if(el&&el.textContent!==t)el.textContent=t};
+ const setPr=(el,v)=>{if(el)el.setAttribute('aria-pressed',String(!!v))};
+ function mxUI(){
+  const it=MXE.item(),on=MXE.on&&!!it,pl=on&&!MXE.paused,fz=on&&MXE.paused&&(MXE.why==='frz'||MXE.why==='rnd'),x=mxSeg?state().segs.find(s=>s.id===mxSeg):null;
+  const pp=mq('mx-pp');if(pp){setTx(pp,pl?'⏸':'▶');pp.setAttribute('aria-label',pl?'Түр зогсоох':'Тоглуулах')}
+  setTx(mq('mx-n'),on?it.n:'Хөгжим');
+  setTx(mq('mx-s'),fz?'Зогсоов — «Үргэлжлүүлэх» дарна':on?(x?`${fmt(x.start)} · ${x.t}`:'Сонгосон дуу'):mxArm&&!mxQ.length?'Энэ хэсэгт хөгжимгүй':'Хуваарийн хэсэгт тохирох хөгжим эгшиглэнэ');
+  const f=mq('mx-fz');if(f){setPr(f,fz);setTx(f,fz?'Үргэлжлүүлэх':'Зогсоо!')}
+  setPr(mq('mx-rnd'),MXE.rnd);setPr(mq('mx-dk'),MXE.ducked);setPr(mq('mx-fl'),mxFol);
+  setTx(q('pgs-mx'),'♪ '+(on?it.n.slice(0,22):'Хөгжим'));
+  const z=q('pgfz');if(z)z.hidden=!fz;
+  mxPlace();
+ }
+ /* ---- «Хөгжим» хавтас ---- */
+ function muOpts(x){
+  const mu=x.mu||'a',a=queueFor(Object.assign({},x,{mu:'a'}))[0],sel=v=>mu===v?' selected':'';
+  let h=`<option value="a"${sel('a')}>Автомат — ${a?esc(a.n):'хөгжимгүй'}</option><option value="n"${sel('n')}>Хөгжимгүй</option>`;
+  if(own.length)h+='<optgroup label="Миний дуу"><option value="o"'+sel('o')+'>Миний бүх дуу</option>'+MT.map(t=>`<option value="t:${t.id}"${sel('t:'+t.id)}>«${t.n}» тэмдэгтэй дуу</option>`).join('')+'</optgroup>';
+  else if(mu==='o'||mu.startsWith('t:'))h+=`<option value="${esc(mu)}" selected>Миний дуу (энэ төхөөрөмжид алга)</option>`;
+  return h+'<optgroup label="Сайтын аялгуу">'+LIBM.map(l=>`<option value="s:${l.id}"${sel('s:'+l.id)}>${esc(l.n)}</option>`).join('')+'</optgroup>';
+ }
+ const lkHost=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
+ function musicTab(st){
+  const o=st.o,links=o.links||[];
+  let h='<h3 class="pgh">Хөгжим</h3><p class="pgm">Хуваарийн хэсэг бүрд тохирох хөгжим автоматаар сонгогдоно. «Үдэшлэгийн дэлгэц», «Хөтлөгчийн суфлер» дотроос ♪ самбараар удирдана: хэсэг солигдоход дуу 3 секундэд уусч шилжинэ.</p><div class="pgmxh" id="pg-mxh"></div>';
+  h+='<h4>Хуваарийн хөгжим</h4><ol class="pgmxl">'+st.segs.map(x=>`<li data-it="${x.id}"><b class="pgt">${fmt(x.start)}</b><span class="pgmxl-t">${esc(x.t)}</span><select class="pgsel" data-act="mu" aria-label="${esc(x.t)} — хөгжим">${muOpts(x)}</select><button type="button" class="pgib" data-act="muplay" aria-label="${esc(x.t)} — хөгжмийг одоо тоглуулах">▶</button></li>`).join('')+'</ol>';
+  h+='<h4>Миний дуу</h4><p class="pgwarn">Та зөвхөн өөрийн эрхтэй дуугаа ашиглана уу.</p><p class="pgm">Дуу зөвхөн энэ төхөөрөмжийн хөтчид хадгалагдана — хаашаа ч илгээгдэхгүй, хамтран зохион байгуулагчийн холбоост ч, видео урилгад ч орохгүй. Дуунд хэсгийн тэмдэг өгвөл тэр үед нь эгшиглэнэ; тэмдэггүй дуу бүх хэсэгт тоглогдоно.</p>'+
+   `<div class="pgbtns"><button type="button" class="btn" data-act="muadd">＋ Дуу нэмэх</button>${own.length?`<span class="pgm">${own.length} дуу · ${mb(own.reduce((a,s)=>a+s.size,0))}</span>`:''}</div>`;
+  if(own.length)h+='<ul class="pgown">'+own.map((s,i)=>`<li data-own="${s.id}"><div class="pgown-h"><button type="button" class="pgib" data-act="oplay" aria-label="«${esc(s.name)}» тоглуулах">▶</button><b>${esc(s.name)}</b><span class="pgm">${mb(s.size)}</span>`+
+   `<button type="button" class="pgib" data-act="oup" aria-label="Дээш"${i?'':' disabled'}>↑</button><button type="button" class="pgib" data-act="odn" aria-label="Доош"${i<own.length-1?'':' disabled'}>↓</button><button type="button" class="pgib" data-act="odel" aria-label="«${esc(s.name)}» устгах">✕</button></div>`+
+   `<div class="chips" role="group" aria-label="Хэсгийн тэмдэг">${MT.map(t=>`<button type="button" class="chip" data-act="otag" data-tg="${t.id}" aria-pressed="${s.tags.includes(t.id)}">${t.n}</button>`).join('')}</div>`+
+   `<label class="pgown-sp">Хэмнэл<select class="pgsel" data-act="osp">${SPN.map((n,k)=>`<option value="${k}"${s.sp===k?' selected':''}>${n}</option>`).join('')}</select></label></li>`).join('')+'</ul>';
+  h+='<h4>Сайтын аялгуу</h4><p class="pgm">Хөтөч дээр шууд нийлэгжинэ — интернэтгүй ч эгшиглэнэ. Сонгодог аялгуунууд нь зохиогчийн эрхийн хугацаа нь дууссан нийтийн өмч.</p>'+
+   `<label class="pgown-sp">Хөгжмийн зэмсэг<select class="pgsel" data-act="mutim"><option value="">Аялгуу бүрийн анхных</option>${Object.entries(TIM).map(([k,t])=>`<option value="${k}"${MXE.tim===k?' selected':''}>${t.n}</option>`).join('')}</select></label>`+
+   '<ul class="pglib">'+LIBM.map(l=>`<li><button type="button" class="pgib" data-act="lplay" data-lid="${l.id}" aria-label="«${esc(l.n)}» тоглуулах">▶</button><div><b>${esc(l.n)}</b><span class="pgm">${esc(l.src)}${l.pd?' · нийтийн өмч':''}</span></div><span class="pglib-t">${l.tags.map(t=>`<span class="pgtag">${tagN(t)}</span>`).join('')}</span></li>`).join('')+'</ul>';
+  h+='<h4>Тоглуулах жагсаалтын холбоос</h4><p class="pgm">Spotify, YouTube Music зэрэгт бэлдсэн жагсаалтаа энд хадгалаад үдэшлэг дээр нэг товшилтоор нээнэ — тэдгээр нь өөрийн апп, цонхонд тоглогдоно. Хамтран зохион байгуулагчид холбоос нь хамт очно.</p>';
+  if(links.length)h+='<ul class="pglk">'+links.map((l,i)=>`<li><a href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">${esc(l.n||lkHost(l.u))} ↗</a><span class="pgm">${esc(lkHost(l.u))}</span><button type="button" class="pgib" data-act="lkdel" data-i="${i}" aria-label="«${esc(l.n||lkHost(l.u))}» холбоосыг устгах">✕</button></li>`).join('')+'</ul>';
+  if(links.length<8)h+='<form class="pglkf" id="pg-lkf" novalidate><label>Холбоос<input id="pg-lku" inputmode="url" autocomplete="off" maxlength="400" placeholder="https://open.spotify.com/…"></label><label>Нэр (заавал биш)<input id="pg-lkn" autocomplete="off" maxlength="60" placeholder="Бүжгийн жагсаалт"></label><button type="submit" class="btn">Нэмэх</button></form>';
+  return h;
+ }
+ function musicPrint(st){
+  const links=st.o.links||[];
+  return '<h3 class="pgh">Хөгжмийн төлөвлөгөө</h3><ol class="pgtl">'+st.segs.map(x=>{const L=queueFor(x);return `<li><b class="pgt">${fmt(x.start)}</b><div><div class="pgti">${esc(x.t)}</div><div class="pgm">${L.length?esc(L.slice(0,3).map(i=>i.n).join(', '))+(L.length>3?` +${L.length-3}`:''):'Хөгжимгүй'}</div></div></li>`}).join('')+'</ol>'+
+   (links.length?'<h4>Тоглуулах жагсаалт</h4><ul>'+links.map(l=>`<li>${esc(l.n||lkHost(l.u))} — ${esc(l.u)}</li>`).join('')+'</ul>':'');
+ }
+ async function addFiles(fl){
+  const A=[...fl].filter(f=>/^audio\//.test(f.type)||/\.(mp3|m4a|aac|wav|ogg|oga|opus|flac|webm)$/i.test(f.name));
+  if(!A.length){toast('Дууны файл сонгогдсонгүй');return}
+  await loadOwn();let n=0,big=0;const room=Math.max(0,80-own.length);
+  for(const f of A.slice(0,room)){
+   if(f.size>80*1048576){big++;continue}
+   const s={id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),name:f.name.replace(/\.[^.]+$/,'').trim().slice(0,80)||'Дуу',tags:[],sp:1,ord:(own.length?own[own.length-1].ord:0)+1,size:f.size,blob:f};
+   own.push(s);n++;await putOwn(s);
+  }
+  if(n&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>0);
+  render();
+  toast(n?`${n} дуу нэмэгдлээ${big?` · ${big} файл 80 МБ-аас том тул алгаслаа`:''}${A.length>room?' · 80-аас олон дуу нэмэх боломжгүй':''}`:big?'Файл 80 МБ-аас том байна':'80-аас олон дуу нэмэх боломжгүй');
+ }
+ function mxAct(b,a){
+  if(a==='mu'||a==='osp'||a==='mutim')return true;
+  if(a==='muadd'){const f=q('pg-mxf');f.value='';f.click();return true}
+  if(a==='lplay'){const it=libIt(b.dataset.lid);if(it)playNow([it],0);return true}
+  if(a==='muplay'){const x=state().all.find(s=>s.id===b.closest('[data-it]').dataset.it);if(x){const L=queueFor(x);if(!L.length){toast('Энэ хэсэгт хөгжимгүй гэж тохируулсан байна');return true}playNow(L,0)}return true}
+  if(a==='lkdel'){const o=P();o.links=(o.links||[]).filter((l,i)=>i!==+b.dataset.i);changed();const n=q('pg-lku');n&&n.focus();return true}
+  const li=b.closest('[data-own]');if(!li||!['oplay','oup','odn','odel','otag'].includes(a))return false;
+  const i=own.findIndex(s=>s.id===li.dataset.own);if(i<0)return true;const s=own[i];
+  if(a==='oplay'){const L=own.map(ownIt);playNow(L,i);return true}
+  if(a==='otag'){const t=b.dataset.tg;s.tags=s.tags.includes(t)?s.tags.filter(x=>x!==t):MT.map(m=>m.id).filter(m=>m===t||s.tags.includes(m));putOwn(s);render();return true}
+  if(a==='oup'||a==='odn'){const j=a==='oup'?i-1:i+1;if(j<0||j>=own.length)return true;[own[i],own[j]]=[own[j],own[i]];own.forEach((x,k)=>x.ord=k+1);own.forEach(putOwn);render();
+   const nb=q('pg-out').querySelector(`[data-own="${s.id}"] [data-act="${a}"]`);if(nb&&!nb.disabled)nb.focus();else{const ob=q('pg-out').querySelector(`[data-own="${s.id}"] [data-act="${a==='oup'?'odn':'oup'}"]`);ob&&ob.focus()}return true}
+  if(a==='odel'){ask('Дууг устгах уу?',`«${s.name}» энэ төхөөрөмжөөс устгагдана.`,'Устгах').then(async y=>{if(!y)return;MXE.drop(s.id);own=own.filter(x=>x.id!==s.id);await MXDB.del(s.id);mxQ=mxQ.filter(x=>!(x.k==='o'&&x.id===s.id));render();toast('Дуу устгагдлаа');const n=q('pg-out').querySelector('[data-act="muadd"]');n&&n.focus()});return true}
+  return true;
+ }
+ function mxChange(el){
+  const a=el.dataset.act;
+  if(a==='mu'){const r=itemOf(el);if(!r)return true;if(el.value==='a')delete r.it.mu;else if(MUV.test(el.value))r.it.mu=el.value;if(mxSeg===r.it.id)mxSeg=null;changed();mxKick();return true}
+  if(a==='mutim'){MXE.setTim(el.value);prefs();return true}
+  if(a==='osp'){const li=el.closest('[data-own]'),s=li&&own.find(x=>x.id===li.dataset.own);if(s){s.sp=Math.max(0,Math.min(2,+el.value||0));putOwn(s)}return true}
+  return false;
+ }
+ function addLink(){
+  const o=P();let u=q('pg-lku').value.trim();const n=q('pg-lkn').value.trim().slice(0,60);
+  if(/^http:\/\//i.test(u))u='https://'+u.slice(7);else if(u&&!/^https:\/\//i.test(u))u='https://'+u;
+  const L=validLinks([{u,n}]);
+  if(!L.length){q('pg-lku').setAttribute('aria-invalid','true');q('pg-lku').focus();toast('Холбоосыг https://… хэлбэрээр бичнэ үү');return}
+  o.links=(o.links||[]).concat(L).slice(0,8);changed();toast('Холбоос хадгалагдлаа');const x=q('pg-lku');x&&x.focus();
+ }
+ function mxWire(){
+  loadPrefs();
+  mxEl=mxBuild();
+  MXE.sub(mxUI);
+  MXE.onEnd=()=>{if(mxQ.length===1&&mxQ[0].k==='s')return;mxNext(false)};
+  q('pg-mxf').addEventListener('change',e=>{const f=e.target.files;if(f&&f.length)addFiles(f)});
+  q('pgs-mx').addEventListener('click',()=>{const h=q('pgs-mxh');h.hidden=!h.hidden;q('pgs-mx').setAttribute('aria-expanded',String(!h.hidden));mxPlace();if(!h.hidden){const b=mq('mx-pp');b&&b.focus()}});
+  loadOwn();
  }
  function itemOf(el){const li=el.closest('[data-it]');if(!li)return null;const pl=ensurePlan(),i=pl.findIndex(it=>it.id===li.dataset.it);return i<0?null:{pl,i,it:pl[i],li}}
  function onClick(e){
@@ -6357,6 +6619,7 @@ const PG=(()=>{
    return;
   }
   const a=b.dataset.act;
+  if(mxAct(b,a))return;
   if(a==='on'||a==='title'||a==='mc'||a==='game'||a==='santa'||a==='gift')return;
   if(a==='open'){const id=b.closest('[data-it]').dataset.it;openId=openId===id?null:id;render();return}
   if(a==='addopen'){addOpen=true;render();q('pg-at').focus();return}
@@ -6383,6 +6646,7 @@ const PG=(()=>{
  }
  function onInput(e){
   const el=e.target;
+  if(el.id==='pg-lku'){el.removeAttribute('aria-invalid');return}
   if(el.id==='pg-gq'){flt.q=el.value.slice(0,40);hl=null;renderCat();return}
   const a=el.dataset.act;if(!a)return;const o=P();
   if(a==='santa'||a==='gift'){o[a==='santa'?'santaTx':'giftTx']=el.value.slice(0,a==='santa'?1500:1000);grow(el);const rb=q('pg-out').querySelector(`[data-act="${a}reset"]`);if(rb)rb.hidden=false;saveSoon();return}
@@ -6392,13 +6656,14 @@ const PG=(()=>{
   r.it.mc=el.value.slice(0,1000);grow(el);const rb=r.li.querySelector('[data-act="reset"]');if(rb)rb.hidden=false;saveSoon();
  }
  function onChange(e){
-  const el=e.target,a=el.dataset.act;if(a!=='on'&&a!=='game')return;
+  const el=e.target,a=el.dataset.act;if(mxChange(el))return;if(a!=='on'&&a!=='game')return;
   const r=itemOf(el);if(!r)return;
   if(a==='on')r.it.on=el.checked;
   else{const v=el.value;if(v==='@auto')r.it.g=null;else if(v==='')delete r.it.g;else r.it.g=v}
   changed();
  }
  function onSubmit(e){
+  if(e.target.id==='pg-lkf'){e.preventDefault();addLink();return}
   const f=e.target;if(f.id!=='pg-addf'&&f.id!=='pg-myf')return;e.preventDefault();const o=P();
   if(f.id==='pg-addf'){
    const t=q('pg-at').value.trim().slice(0,80);if(!t){q('pg-at').setAttribute('aria-invalid','true');q('pg-at').focus();toast('Хэсгийн нэрийг бичнэ үү');return}
@@ -6454,11 +6719,12 @@ const PG=(()=>{
   document.addEventListener('keydown',e=>{
    for(const id of ['pgsh','pgop'])if(!q(id).hidden&&q('pgcf').hidden){if(e.key==='Escape'){e.preventDefault();id==='pgop'?cancelOpen():dlgClose(id)}else if(e.key==='Tab')trap(e,q(id));return}
    if(!q('pgcf').hidden){if(e.key==='Escape'){askDone(false);e.preventDefault()}else if(e.key==='Tab'){const a=q('pgcf-no'),b=q('pgcf-ok');e.preventDefault();(document.activeElement===a?b:a).focus()}return}
-   if(!q('pgp').hidden){if(e.key==='Escape')closeP();else if(e.key==='ArrowRight'||e.key===' '){pi++;showP();e.preventDefault()}else if(e.key==='ArrowLeft'){pi--;showP();e.preventDefault()}return}
+   if(!q('pgp').hidden){if(e.key!=='Escape'&&e.target&&e.target.closest&&e.target.closest('#pgmx'))return;if(e.key==='Escape')closeP();else if(e.key==='ArrowRight'||e.key===' '){pi++;showP();e.preventDefault()}else if(e.key==='ArrowLeft'){pi--;showP();e.preventDefault()}return}
    if(!q('pgs').hidden&&e.key==='Escape')closeScreen();
   });
   addEventListener('resize',()=>{if(!q('pgs').hidden)sizeFx()});
-  window.__pg={generate,state:()=>state(),P,setPm,printHtml,openScreen,closeScreen,openP,closeP,setMode,TY,LIB,FAC,ensurePlan,fitEnd,tplItems,mcLine,gameOk,ask,askDone,render,hash,openShare,seal,unseal,get flt(){return flt}};
+  mxWire();
+  window.__pg={generate,state:()=>state(),P,setPm,printHtml,openScreen,closeScreen,openP,closeP,setMode,TY,LIB,FAC,ensurePlan,fitEnd,tplItems,mcLine,gameOk,ask,askDone,render,hash,openShare,seal,unseal,get flt(){return flt},queueFor,segNow,mxPP,loadOwn,addFiles,get mxe(){return MXE},get au(){return AU},get mx(){return {arm:mxArm,q:mxQ.map(x=>x.k+':'+x.id),qi:mxQi,seg:mxSeg,fol:mxFol,own:own.map(s=>({id:s.id,name:s.name,tags:s.tags,sp:s.sp}))}}};
  }
  return {wire,setPm,valid,show,hash};
 })();
@@ -6477,7 +6743,7 @@ function build(){
  $('fxs').innerHTML=FXN.map(f=>chip(f.id,f.n)).join('');
  $('tts').innerHTML=TTY.map(t=>`<button type="button" class="opt" data-v="${t.id}"><canvas width="150" height="170" aria-hidden="true"></canvas><b>${t.n}</b></button>`).join('');
  $('tcs').innerHTML=TSC.map(t=>`<button type="button" class="opt" data-v="${t.id}"><span class="dots"><i></i><i></i><i></i></span><b>${t.n}</b></button>`).join('');
- $('muss').innerHTML=MUS.map(m=>chip(m.id,m.n)).join('');
+ $('muss').innerHTML=MUSO().map(m=>chip(m.id,m.n)).join('');$('vmus').innerHTML=MUSO().map(m=>`<option value="${m.id}">${esc(m.n)}</option>`).join('');
  $('vehs').innerHTML=VEH.map(v=>chip(v.id,v.n)).join('');vmChips();
  $('scs').innerHTML=SCN.map(v=>chip(v.id,v.n)).join('');$('secs').innerHTML=SEC.map(v=>chip(v.id,v.n)).join('');
  $('inks').innerHTML=INKS.map(v=>`<button type="button" class="chip" data-v="${v.id}">${v.id?`<i class="sw" style="background:${v.id}"></i>`:''}${esc(v.n)}</button>`).join('');
@@ -6504,6 +6770,7 @@ function qrPanel(){
 function sync(){
  const on={evs:S.ev,sts:S.st,fms:S.fm,pals:S.pal,fonts:S.font,tones:S.tone,dress:S.dress,pres:S.pre,gch:String(S.gi),qrs:S.qr,muss:S.mus,vehs:S.veh,vms:S.vm,scs:S.sc,tts:S.tt,tcs:S.tc,inks:S.ink,secs:S.sec,mmrs:S.mmR,mmls:String(S.mmL)};
  {const ci=$('inkc'),cv=S.ink||byId(PAL,S.pal).ink;if(ci.value!==cv)ci.value=cv}
+ {const vm=$('vmus');if(vm&&vm.value!==S.mus)vm.value=S.mus}
  for(const [id,v] of Object.entries(on))for(const b of $(id).children)b.setAttribute('aria-pressed',String(b.dataset.v===v));
  for(const b of $('prog').children)b.setAttribute('aria-pressed',String(S.prog.includes(b.dataset.v)));
  for(const b of $('fxs').children)b.setAttribute('aria-pressed',String(S.fx.includes(b.dataset.v)));
@@ -6626,20 +6893,26 @@ async function qrDownload(){
 function busy(b){for(const id of ['vid','vid2'])$(id).disabled=b}
 async function video(){
  if(rec)return;
+ const wantAu=S.mus!=='none'&&!!SONG[S.mus]&&AU.init();
  if(is3(S.st))await r3Ready();
  const cv=$('cv');
  if(!cv.captureStream||typeof MediaRecorder==='undefined'){overlay('Видео','Энэ хөтөч видео бичих боломжгүй байна. Chrome, Edge эсвэл Safari-ийн шинэ хувилбараар оролдоорой.');return}
  if(!S.fx.length&&!isM(S.st))toast('Хөдөлгөөн сонгоогүй тул видео бараг хөдөлгөөнгүй гарна');
- const type=['video/mp4;codecs=avc1.640028','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
- let mr,stream;
- try{stream=cv.captureStream(30);mr=new MediaRecorder(stream,type?{mimeType:type,videoBitsPerSecond:8e6}:{videoBitsPerSecond:8e6})}
- catch(e){overlay('Видео','Видео бичиж эхэлж чадсангүй. Өөр хөтчөөр оролдоорой.');return}
- const chunks=[],done=new Promise(r=>{mr.onstop=r});mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ const VT=['video/mp4;codecs=avc1.640028','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'],
+  AT=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+ let mr,stream=null,done,chunks=[],type='',au=wantAu?recAudio(S.mus):null;
+ const mk=a=>{chunks=[];type=(a?AT:VT).find(t=>MediaRecorder.isTypeSupported(t))||'';const vs=cv.captureStream(30);stream=a?new MediaStream([...vs.getVideoTracks(),a.track]):vs;
+  mr=new MediaRecorder(stream,type?{mimeType:type,videoBitsPerSecond:8e6}:{videoBitsPerSecond:8e6});done=new Promise(r=>{mr.onstop=r});mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)}};
+ const noAu=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());if(au)au.stop();au=null;mk(null)};
+ try{try{mk(au)}catch(e){if(!au)throw e;noAu()}}
+ catch(e){if(au)au.stop();overlay('Видео','Видео бичиж эхэлж чадсангүй. Өөр хөтчөөр оролдоорой.');return}
  const me=S.mmV&&mmOk(S.mm[0])?S.mm[0]:null;if(me)await mmFontsReady();
  sel=-1;epoch=performance.now();rec={t0:epoch,d:LOOP+(me?3:0),mm:me,T:me?mmT(me):null};$('recp').hidden=false;busy(true);kick();
- mr.start(500);
+ try{try{mr.start(500)}catch(e){if(!au)throw e;noAu();mr.start(500)}}
+ catch(e){if(stream)stream.getTracks().forEach(t=>t.stop());if(au)au.stop();rec=null;$('recp').hidden=true;busy(false);kick();overlay('Видео','Видео бичиж эхэлж чадсангүй. Өөр хөтчөөр оролдоорой.');return}
+ if(au)au.go(LOOP+(me?3:0));
  await new Promise(r=>setTimeout(r,(LOOP+(me?3:0))*1000+150));
- mr.stop();await done;stream.getTracks().forEach(t=>t.stop());rec=null;$('recp').hidden=true;busy(false);kick();
+ mr.stop();await done;stream.getTracks().forEach(t=>t.stop());if(au)au.stop();rec=null;$('recp').hidden=true;busy(false);kick();
  const mt=mr.mimeType||type||'video/webm',ext=/mp4/.test(mt)?'mp4':'webm',blob=new Blob(chunks,{type:mt.split(';')[0]});
  if(!blob.size){overlay('Видео','Видео бичигдсэнгүй. Хуудсаа нээлттэй байлгаад дахин оролдоорой.');return}
  if(await saveFile(fname(ext),blob))return;
@@ -6816,7 +7089,184 @@ const AU={c:null,m:null,mu:null,rv:null,nz:null,on:true,timer:0,song:null,step:0
    s.acc(this,this.next,s.ch[bar],sb,sp);for(const e of s.ev[st]||[])s.lead(this,this.next,e[0],e[1]*sp*2);this.step++;this.next+=sp}},
  mute(on){this.on=on;if(this.c){const t=this.c.currentTime;this.m.gain.cancelScheduledValues(t);this.m.gain.setValueAtTime(this.m.gain.value,t);this.m.gain.linearRampToValueAtTime(on?1:0,t+.25)}}
 };
-document.addEventListener('visibilitychange',()=>{if(!AU.c)return;if(document.hidden)AU.c.suspend().catch(()=>{});else AU.c.resume().catch(()=>{})});
+/* @@mus-begin */
+/* ---------- хөгжмийн сан: нийтийн өмчийн аялгуу, сайтын өөрийн аялгуу (Web Audio-оор нийлэгжинэ), өөрийн дуу (зөвхөн энэ хөтчид) ---------- */
+const NBX={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const nmid=s=>{const m=/^([A-G])([#b]?)(\d)$/.exec(s);return m?12*(+m[3]+1)+NBX[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0):60};
+const CQ={'':[0,4,7],m:[0,3,7],'7':[0,4,7,10],m7:[0,3,7,10],maj7:[0,4,7,11],'6':[0,4,7,9],dim:[0,3,6,9]};
+const chd=n=>{const m=/^([A-G][#b]?)(.*)$/.exec(n)||['','C',''],r=nmid(m[1]+'4')%12,iv=CQ[m[2]]||CQ[''];return [36+r,...iv.map(i=>60+(r+i)%12).sort((a,b)=>a-b)]};
+/* зэмсэг: l — аялгуу, c — дагалдах акорд, tg — аялгууг шилжүүлэх дундаж өндөр */
+const TIM={
+ box:{n:'Хөгжмийн хайрцаг',tg:80,l(A,t,n,d){A.tone(t,mtof(n),{v:.1,a:.002,d:1.1+Math.min(.8,d*.5),parts:[[1,1],[2,.1],[3.01,.2],[5.4,.06]],bus:A.mu,wet:.5})},c(A,t,n){A.tone(t,mtof(n+12),{v:.022,a:.002,d:.6,parts:[[1,1],[3,.15]],bus:A.mu,wet:.4})}},
+ piano:{n:'Төгөлдөр хуур',tg:72,l(A,t,n,d){A.tone(t,mtof(n),{type:'triangle',v:.15,a:.004,d:.5+Math.min(1.6,d*1.3),parts:[[1,1],[2,.3],[3,.1],[4,.05]],lp:3200,bus:A.mu,wet:.25})},c(A,t,n){A.tone(t,mtof(n),{type:'triangle',v:.032,a:.004,d:.5,parts:[[1,1],[2,.2]],lp:1800,bus:A.mu,wet:.2})}},
+ chip:{n:'8-бит',tg:76,l(A,t,n,d){A.tone(t,mtof(n),{type:'square',v:.05,a:.003,d:Math.max(.09,d*.9),lp:4200,bus:A.mu,wet:.06})},c(A,t,n){A.tone(t,mtof(n),{type:'square',v:.011,a:.002,d:.12,lp:2400,bus:A.mu,wet:.05})}},
+ bells:{n:'Хонх',tg:77,l(A,t,n,d){A.bell(t,n,.14,1.2+Math.min(1.2,d))},c(A,t,n){A.bell(t,n+12,.028,.9)}}
+};
+/* дагалдах хэв маяг: sb — 16-ны алхам, Q — хэмжүүрт ногдох 16-ны тоо, cs — хэмжүүрийн акордууд (тэнцүү хуваана) */
+const STY=(()=>{const cur=(cs,sb,Q)=>cs[Math.floor(sb*cs.length/Q)],chg=(cs,sb,Q)=>sb%(Q/cs.length)===0;
+ const waltz=(A,t,cs,sb,sp,T,Q)=>{const ch=cur(cs,sb,Q);if(chg(cs,sb,Q))A.bass(t,ch[0],sp*5);if(sb%4===0&&sb%Q)for(const n of ch.slice(1))T.c(A,t,n)};
+ const march=(A,t,cs,sb,sp,T,Q)=>{const ch=cur(cs,sb,Q);if(sb%4===0)A.bass(t,ch[0]+((sb/4)%2?7:0),sp*3);else if(sb%4===2)for(const n of ch.slice(1))T.c(A,t,n)};
+ return {waltz,march,
+  sleigh:(A,t,cs,sb,sp,T,Q)=>{march(A,t,cs,sb,sp,T,Q);if(sb%2===0)A.shake(t,sb%4?.012:.022)},
+  pad:(A,t,cs,sb,sp,T,Q)=>{const ch=cur(cs,sb,Q),L=Q/cs.length;if(chg(cs,sb,Q)){A.pad(t,ch.slice(1),sp*L,.018);A.bass(t,ch[0]+12,sp*L*.9)}else if(sb%4===2)T.c(A,t,ch[1+(sb>>2)%(ch.length-1)])},
+  drive:(A,t,cs,sb,sp,T,Q)=>{const ch=cur(cs,sb,Q);if(sb%8===0)A.kick(t);if(sb%8===4)A.clap(t);if(sb%2===0)A.bass(t,ch[0]+(sb%4?12:0),sp*1.6);if(sb%4===2)for(const n of ch.slice(1))T.c(A,t,n);A.shake(t,sb%2?.008:.016)}};
+})();
+/* нот: «E5/4» — нот, октав / 16-ны тоо; «r» — завсарлага; хэмжүүрийг «|»-ээр, акордыг хоосон зайгаар («F,C» — хэмжүүрийг хуваана) */
+function tune(o){
+ const Q=o.b*4,ev=[],bars=o.m.split('|');let st=0,sum=0,cnt=0;
+ for(const bar of bars){let q=0;for(const tk of bar.trim().split(/\s+/)){const [p,d]=tk.split('/'),k=+d||0;if(p!=='r'){const n=nmid(p);(ev[st+q]=ev[st+q]||[]).push([n,k/2]);sum+=n;cnt++}q+=k}st+=Q}
+ const ch=o.ch.trim().split(/\s+/).map(x=>x.split(',').map(chd)),avg=cnt?sum/cnt:72,sty=STY[o.sty]||STY.march,tm=A=>TIM[A.tim]||TIM[o.tim];
+ return {bpm:o.bpm*2,bpb:o.b*2,len:st,ch,ev,tim:o.tim,
+  acc:(A,t,cs,sb,sp)=>sty(A,t,cs||ch[0],sb,sp,tm(A),Q),
+  lead:(A,t,n,d)=>{const T=tm(A);T.l(A,t,n+12*Math.round((T.tg-avg)/12),d)}};
+}
+Object.assign(SONG,{
+ jingle:tune({bpm:116,b:4,sty:'sleigh',tim:'bells',ch:'C C C C F C D7 G C C C C F C G7 C',
+  m:'E5/4 E5/4 E5/8|E5/4 E5/4 E5/8|E5/4 G5/4 C5/6 D5/2|E5/16|F5/4 F5/4 F5/6 F5/2|F5/4 E5/4 E5/4 E5/2 E5/2|E5/4 D5/4 D5/4 E5/4|D5/8 G5/8|E5/4 E5/4 E5/8|E5/4 E5/4 E5/8|E5/4 G5/4 C5/6 D5/2|E5/16|F5/4 F5/4 F5/6 F5/2|F5/4 E5/4 E5/4 E5/2 E5/2|G5/4 G5/4 F5/4 D5/4|C5/16'}),
+ wish:tune({bpm:150,b:3,sty:'waltz',tim:'box',ch:'C F D7 G E7 Am F,G7 C',
+  m:'C5/4 C5/2 D5/2 C5/2 B4/2|A4/4 A4/4 A4/4|D5/4 D5/2 E5/2 D5/2 C5/2|B4/4 G4/4 G4/4|E5/4 E5/2 F5/2 E5/2 D5/2|C5/4 A4/4 G4/2 G4/2|A4/4 D5/4 B4/4|C5/8 G4/4'}),
+ deck:tune({bpm:112,b:4,sty:'march',tim:'piano',ch:'C C G7,C G7,C C C G7,C G7,C G7 C,G Em,D7 G C C F,C G7,C',
+  m:'G5/6 F5/2 E5/4 D5/4|C5/4 D5/4 E5/4 C5/4|D5/2 E5/2 F5/2 D5/2 E5/6 D5/2|C5/4 B4/4 C5/8|G5/6 F5/2 E5/4 D5/4|C5/4 D5/4 E5/4 C5/4|D5/2 E5/2 F5/2 D5/2 E5/6 D5/2|C5/4 B4/4 C5/8|D5/6 E5/2 F5/4 D5/4|E5/6 F5/2 G5/4 D5/4|E5/2 F#5/2 G5/4 A5/2 B5/2 C6/4|B5/4 A5/4 G5/8|G5/6 F5/2 E5/4 D5/4|C5/4 D5/4 E5/4 C5/4|A5/2 A5/2 A5/2 A5/2 G5/6 F5/2|E5/4 D5/4 C5/8'}),
+ tannen:tune({bpm:92,b:3,sty:'waltz',tim:'box',ch:'G G Am,D7,D7 D7,G,G G,C,C D7 Am,D7,D7 D7,G,G G G Am,D7,D7 D7,G,G',
+  m:'G4/3 G4/1 G4/4 A4/4|B4/3 B4/1 B4/6 G4/2|A4/2 B4/2 C5/4 F#4/4|A4/4 G4/4 r/2 B4/2|D5/2 B4/2 E5/6 D5/2|D5/3 C5/1 C5/6 C5/2|C5/2 A4/2 D5/6 C5/2|C5/3 B4/1 B4/4 D4/4|G4/3 G4/1 G4/4 A4/4|B4/3 B4/1 B4/6 G4/2|A4/2 B4/2 C5/4 F#4/4|A4/4 G4/4 D4/4'}),
+ auld:tune({bpm:80,b:4,sty:'pad',tim:'piano',ch:'F C7 F Bb F C7 Dm,C7 F',
+  m:'F4/6 F4/2 F4/4 A4/4|G4/6 F4/2 G4/4 A4/4|F4/6 F4/2 A4/4 C5/4|D5/12 D5/4|C5/6 A4/2 A4/4 F4/4|G4/6 F4/2 G4/4 A4/4|F4/6 D4/2 D4/4 C4/4|F4/12 C4/4'}),
+ danube:tune({bpm:168,b:3,sty:'waltz',tim:'box',ch:'C C C C C G7 G7 G7 G7 G7 G7 G7 G7 C C C C C C C C Dm Dm Dm Dm G7 G7 C C F G C C',
+  m:'C4/4 E4/4 G4/4|G4/8 G5/4|G5/8 E5/4|E5/8 C4/4|C4/4 E4/4 G4/4|G4/8 G5/4|G5/8 F5/4|F5/8 B3/4|B3/4 D4/4 A4/4|A4/8 A5/4|A5/8 F5/4|F5/8 B3/4|B3/4 D4/4 A4/4|A4/8 A5/4|A5/8 E5/4|E5/8 C4/4|C4/4 E4/4 G4/4|C5/8 C6/4|C6/8 G5/4|G5/8 C4/4|C4/4 E4/4 G4/4|C5/8 C6/4|C6/8 A5/4|A5/8 D4/4|D4/4 F4/4 A4/4|A4/12|A4/4 F#4/4 G4/4|E5/12|E5/4 C5/4 E4/4|E4/8 D4/4|A4/8 G4/4|C4/6 C5/2 C5/4|C5/4 r/4 C4/4'}),
+ march:(()=>{const A1='D5/2 r/2 D5/2 r/2|B4/3 A#4/1 B4/2 r/1 C#5/1|D5/2 r/2 D5/2 r/2|B4/3 A#4/1 B4/2 r/1 C#5/1|D5/2 r/2 E5/2 r/2|F#5/2 r/2 F#5/2 r/2|',
+   B1='A4/2 r/2 A4/2 r/2|Bb4/3 A4/1 Bb4/2 r/1 G#4/1|A4/2 r/2 A4/2 r/2|Bb4/3 A4/1 Bb4/2 r/1 G#4/1|A4/2 r/2 B4/2 r/2|C#5/2 r/2 C#5/2 r/2|';
+  return tune({bpm:132,b:2,sty:'march',tim:'chip',ch:'D G D G D D D A D G D G D D E7 A A Dm A Dm A,E C#,F#m Bm E7 A Dm A Dm A,E C#,F#m Bm,E A D G D G D D D A D G D G D D,Bm G,A7 D',
+   m:A1+'G5/2 r/1 F#5/1 E5/2 r/1 D5/1|E5/2 r/6|'+A1+'E5/2 r/1 D5/1 C#5/2 r/1 B4/1|A4/2 r/6|'+B1+'D5/2 r/1 C#5/1 B4/2 r/1 A4/1|G#4/2 r/6|'+B1+'D5/2 r/1 C#5/1 B4/2 r/1 C#5/1|A4/2 r/6|'+A1+'G5/2 r/1 F#5/1 E5/2 r/1 D5/1|E5/2 r/6|'+A1+'E5/2 r/1 D#5/1 E5/2 r/1 F#5/1|D5/2 r/6'})})(),
+ ode:tune({bpm:104,b:4,sty:'pad',tim:'piano',ch:'C G C G C G C G7,C G,C G7,C G7 C,G C G C G7,C',
+  m:'E5/4 E5/4 F5/4 G5/4|G5/4 F5/4 E5/4 D5/4|C5/4 C5/4 D5/4 E5/4|E5/6 D5/2 D5/8|E5/4 E5/4 F5/4 G5/4|G5/4 F5/4 E5/4 D5/4|C5/4 C5/4 D5/4 E5/4|D5/6 C5/2 C5/8|D5/4 D5/4 E5/4 C5/4|D5/4 E5/2 F5/2 E5/4 C5/4|D5/4 E5/2 F5/2 E5/4 D5/4|C5/4 D5/4 G4/8|E5/4 E5/4 F5/4 G5/4|G5/4 F5/4 E5/4 D5/4|C5/4 C5/4 D5/4 E5/4|D5/6 C5/2 C5/8'}),
+ twinkle:tune({bpm:96,b:4,sty:'march',tim:'box',ch:'C F,C F,C G7,C C,F C,G7 C,F C,G7 C F,C F,C G7,C',
+  m:'C4/4 C4/4 G4/4 G4/4|A4/4 A4/4 G4/8|F4/4 F4/4 E4/4 E4/4|D4/4 D4/4 C4/8|G4/4 G4/4 F4/4 F4/4|E4/4 E4/4 D4/8|G4/4 G4/4 F4/4 F4/4|E4/4 E4/4 D4/8|C4/4 C4/4 G4/4 G4/4|A4/4 A4/4 G4/8|F4/4 F4/4 E4/4 E4/4|D4/4 D4/4 C4/8'}),
+ game:tune({bpm:132,b:4,sty:'drive',tim:'chip',ch:'Am F C G Am F C G',
+  m:'A4/2 C5/2 E5/2 A5/2 G5/2 E5/2 C5/2 E5/2|F5/2 E5/2 C5/2 A4/2 C5/4 D5/4|E5/2 G5/2 C6/2 G5/2 E5/2 G5/2 E5/2 C5/2|D5/4 B4/2 G4/2 B4/4 D5/4|A5/2 G5/2 E5/2 C5/2 A4/4 C5/4|F5/4 A5/4 G5/2 F5/2 E5/4|E5/2 D5/2 C5/2 E5/2 G5/4 E5/4|D5/4 B4/4 G4/8'}),
+ wait:tune({bpm:72,b:4,sty:'pad',tim:'piano',ch:'Fmaj7 Em7 Dm7 Cmaj7 Fmaj7 Em7 Dm7 G7',
+  m:'A4/6 C5/2 E5/8|D5/4 B4/4 G4/8|F4/6 A4/2 C5/4 E5/4|D5/4 E5/4 B4/8|A4/6 C5/2 F5/8|E5/4 D5/4 B4/8|C5/4 A4/4 F4/4 A4/4|B4/4 D5/4 G5/8'})
+});
+/* сангийн жагсаалт: pd — нийтийн өмч (зохиогч нас бараад 70+ жил), own — энэ сайтын өөрийн аялгуу */
+const LIBM=[
+ {id:'jingle',n:'Jingle Bells',src:'Ж. Л. Пиерпонт, 1857',pd:1,tags:['game','dance','gift']},
+ {id:'wish',n:'We Wish You a Merry Christmas',src:'Английн ардын аялгуу',pd:1,tags:['arrive','gift','close']},
+ {id:'deck',n:'Deck the Halls (Nos Galan)',src:'Уэльсийн шинэ оны ардын аялгуу',pd:1,tags:['arrive','meal']},
+ {id:'tannen',n:'O Tannenbaum',src:'Германы ардын аялгуу, 1824',pd:1,tags:['meal','feel']},
+ {id:'auld',n:'Auld Lang Syne',src:'Шотландын ардын аялгуу',pd:1,tags:['mid','close','feel']},
+ {id:'danube',n:'Цэнхэр Дунай вальс',src:'Иоганн Штраус II, 1867',pd:1,tags:['dance','meal','arrive']},
+ {id:'march',n:'Модон цэргүүдийн марш',src:'П. И. Чайковский, 1878',pd:1,tags:['game','arrive']},
+ {id:'ode',n:'Баяр баясгаланд',src:'Л. ван Бетховен, 9-р симфони, 1824',pd:1,tags:['mid','feel','close']},
+ {id:'twinkle',n:'Гялалзаж буй бяцхан од',src:'Францын ардын аялгуу',pd:1,tags:['gift','feel']},
+ {id:'game',n:'Тоглоомын хэмнэл',src:'Сайтын өөрийн аялгуу',tags:['game','dance']},
+ {id:'wait',n:'Хүлээлгийн аялгуу',src:'Сайтын өөрийн аялгуу',tags:['arrive','meal']},
+ {id:'bell',n:'Хонхон ая',src:'Сайтын өөрийн аялгуу',tags:['arrive','gift']},
+ {id:'joy',n:'Хөгжилтэй',src:'Сайтын өөрийн аялгуу',tags:['game','dance']},
+ {id:'calm',n:'Намуухан',src:'Сайтын өөрийн аялгуу',tags:['meal','feel']}
+];
+/* ---- өөрийн дуу: IndexedDB (файл энэ төхөөрөмжөөс гарахгүй) ---- */
+const MXDB={p:null,ok:true,
+ open(){if(this.p)return this.p;this.p=new Promise(res=>{try{const r=indexedDB.open('ny-urilga-mus',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('songs'))r.result.createObjectStore('songs',{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>{this.ok=false;res(null)};r.onblocked=()=>{this.ok=false;res(null)}}catch(e){this.ok=false;res(null)}});return this.p},
+ async tx(mode,f){const db=await this.open();if(!db)return null;return new Promise(res=>{try{const t=db.transaction('songs',mode),st=t.objectStore('songs'),r=f(st);t.oncomplete=()=>res(r&&'result' in r?r.result:true);t.onerror=t.onabort=()=>res(null)}catch(e){res(null)}})},
+ all(){return this.tx('readonly',s=>s.getAll()).then(a=>Array.isArray(a)?a:[])},
+ put(x){return this.tx('readwrite',s=>s.put(x))},
+ del(id){return this.tx('readwrite',s=>s.delete(id))}
+};
+/* ---- тоглуулагч: хоёр тавцан (3 сек уусгалт), хэмжээ, хөтлөгч ярихад намсгах, «Зогсоо!», санамсаргүй зогсолт, дохио ---- */
+const MXE={on:false,paused:false,why:'',vol:.8,tim:'',xf:3,rnd:false,ducked:false,d:null,ci:0,ls:[],urls:new Map(),onEnd:null,rAt:0,rRes:0,tk:0,
+ init(){
+  if(!AU.init())return false;if(this.out)return true;const c=AU.c;
+  try{const out=c.createGain(),cg=c.createGain(),dk=c.createGain(),cp=c.createDynamicsCompressor();out.gain.value=this.vol*this.vol;cp.threshold.value=-12;cp.ratio.value=3;
+   dk.connect(cg);cg.connect(out);out.connect(cp);cp.connect(c.destination);
+   const rv=c.createConvolver();rv.buffer=AU.rv.buffer;const rg=c.createGain();rg.gain.value=.3;rv.connect(rg);rg.connect(dk);
+   Object.assign(this,{out,cg,dk,rv});this.d=[this.mk(),this.mk()];
+   const cA=Object.create(AU),cq=c.createGain(),cw=c.createGain();cq.connect(out);cw.connect(rv);cA.mu=cA.m=cq;cA.rv=cw;this.cA=cA;
+   return true}catch(e){this.out=null;return false}},
+ mk(){const c=AU.c,g=c.createGain(),w=c.createGain();g.gain.value=0;w.gain.value=0;g.connect(this.dk);w.connect(this.rv);
+  const A=Object.create(AU);A.mu=A.m=g;A.rv=w;A.timer=0;A.song=null;
+  const el=new Audio();el.preload='auto';let src=null;try{src=c.createMediaElementSource(el);src.connect(g)}catch(e){}
+  const D={g,w,A,el,src,it:null,to:0,pt:0,endF:false};
+  el.addEventListener('ended',()=>{if(this.d[this.ci]===D&&!D.endF){D.endF=true;this.fin()}});
+  el.addEventListener('error',()=>{if(this.d[this.ci]===D&&D.it&&D.it.k==='o'&&!D.endF){D.endF=true;toast('Энэ дууг тоглуулж чадсангүй — дараагийнх руу шилжлээ');this.fin()}});
+  return D},
+ cur(){return this.d?this.d[this.ci]:null},
+ item(){const D=this.cur();return D&&D.it},
+ live(){return this.on&&!this.paused},
+ sub(f){this.ls.push(f)},
+ emit(){for(const f of this.ls)try{f()}catch(e){}},
+ url(it){if(!it.blob)return '';let u=this.urls.get(it.id);if(!u){u=URL.createObjectURL(it.blob);this.urls.set(it.id,u)}return u},
+ drop(id){const u=this.urls.get(id);if(u){URL.revokeObjectURL(u);this.urls.delete(id)}const D=this.cur();if(D&&D.it&&D.it.k==='o'&&D.it.id===id)this.stop()},
+ ramp(D,v,s){const t=AU.c.currentTime;for(const p of [D.g.gain,D.w.gain]){p.cancelScheduledValues(t);p.setValueAtTime(p.value,t);p.linearRampToValueAtTime(v,t+Math.max(.02,s))}},
+ halt(D){clearInterval(D.A.timer);D.A.timer=0;D.A.song=null;try{D.el.pause()}catch(e){}},
+ run(D){const A=D.A;clearInterval(A.timer);A.next=AU.c.currentTime+.05;A.timer=setInterval(()=>A.sched(),30);A.sched()},
+ load(D,it){
+  D.it=it;D.endF=false;D.t0=performance.now();
+  if(it.k==='s'){const s=SONG[it.id];if(!s)return false;D.A.tim=this.tim;D.A.song=s;D.A.step=0;this.run(D);return true}
+  const u=this.url(it);if(!u)return false;if(!D.src)D.el.volume=Math.min(1,this.vol);D.el.src=u;try{D.el.currentTime=0}catch(e){}
+  const p=D.el.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='NotAllowedError')toast('Дуу эхлэхийн тулд ▶ товчийг дахин дарна уу');else if(this.d[this.ci]===D&&!D.endF){D.endF=true;this.fin()}});return true},
+ play(it,xf){
+  if(!it||!this.init())return false;
+  const old=this.d[this.ci],D=this.d[this.ci^=1],s=xf??this.xf;clearTimeout(D.to);clearTimeout(D.pt);this.halt(D);
+  if(!this.load(D,it)){this.ci^=1;return false}
+  const fresh=!this.on||this.paused||!old.it;
+  this.ramp(D,1,fresh?.25:s);
+  if(old.it){this.ramp(old,0,fresh?.1:s);clearTimeout(old.to);old.to=setTimeout(()=>{this.halt(old);old.it=null},((fresh?.1:s)+.2)*1000)}
+  this.on=true;this.paused=false;this.why='';this.rAt=0;this.tick0();this.emit();return true},
+ pause(quick,why){
+  const D=this.cur();if(!this.on||!D||!D.it||this.paused)return;this.paused=true;this.why=why||'user';
+  const o=this.d[this.ci^1];if(o.it){clearTimeout(o.to);this.ramp(o,0,.05);this.halt(o);o.it=null}
+  this.ramp(D,0,quick?.05:.35);clearTimeout(D.pt);D.pt=setTimeout(()=>{if(!this.paused)return;clearInterval(D.A.timer);D.A.timer=0;try{D.el.pause()}catch(e){}},(quick?.07:.4)*1000);this.emit()},
+ resume(quick){
+  const D=this.cur();if(!D||!D.it||!this.paused||!this.init())return false;this.paused=false;this.why='';clearTimeout(D.pt);
+  if(D.it.k==='s'){if(D.A.song!==SONG[D.it.id]){D.A.song=SONG[D.it.id];D.A.step=0}if(!D.A.timer)this.run(D)}else{const p=D.el.play();p&&p.catch&&p.catch(()=>0)}
+  this.ramp(D,1,quick?.05:.4);this.rAt=0;this.tick0();this.emit();return true},
+ stop(){if(!this.d)return;for(const D of this.d){clearTimeout(D.to);clearTimeout(D.pt);if(D.it){this.ramp(D,0,.6);D.to=setTimeout(()=>{this.halt(D);D.it=null},800)}}this.on=false;this.paused=false;this.why='';clearInterval(this.tk);this.tk=0;this.emit()},
+ fin(){if(this.onEnd)this.onEnd();else this.stop()},
+ setVol(v){this.vol=Math.max(0,Math.min(1,v));if(this.out){const t=AU.c.currentTime,g=this.out.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(this.vol*this.vol,t+.15)}if(this.d)for(const D of this.d)if(!D.src)D.el.volume=this.vol},
+ duck(on){this.ducked=!!on;if(this.dk){const t=AU.c.currentTime,g=this.dk.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(on?.22:1,t+(on?.4:.9))}this.emit()},
+ setTim(id){this.tim=TIM[id]?id:'';if(this.d)for(const D of this.d)D.A.tim=this.tim;this.emit()},
+ setRnd(on){this.rnd=!!on;this.rAt=0;if(!on&&this.paused&&this.why==='rnd')this.resume(true);this.tick0();this.emit()},
+ tick0(){if(!this.tk&&this.on)this.tk=setInterval(()=>this.tick(),250)},
+ tick(){
+  if(!this.on){clearInterval(this.tk);this.tk=0;return}
+  const now=performance.now(),D=this.cur();if(!D||!D.it)return;
+  if(this.rnd){
+   if(!this.paused){if(!this.rAt)this.rAt=now+7000+Math.random()*11000;else if(now>=this.rAt){this.pause(true,'rnd');this.rRes=now+3500+Math.random()*2500;this.rAt=0}}
+   else if(this.why==='rnd'&&now>=this.rRes){this.resume(true);this.rAt=now+7000+Math.random()*11000}
+  }
+  if(this.paused||D.endF)return;
+  if(D.it.k==='s'){const s=D.A.song;if(s&&D.A.step>=s.len*2&&now-D.t0>45000){D.endF=true;this.fin()}}
+  else{const el=D.el;if(el.duration&&isFinite(el.duration)&&el.duration>this.xf*3&&el.duration-el.currentTime<this.xf+.3){D.endF=true;this.fin()}}
+ },
+ /* дохио: 10→0 тоолол, бөмбөрийн цохилт, хонх — хөгжмийг түр намсгана */
+ cue(id){
+  if(!this.init())return 0;const A=this.cA,c=AU.c,t=c.currentTime+.05;let L=0;
+  if(id==='count'){for(let i=0;i<10;i++){const v=i>6?.2:.12;A.tone(t+i,mtof(72+i),{v,a:.003,d:.25,parts:[[1,1],[2,.3]],bus:A.mu,wet:.2});A.noise(t+i,{type:'bandpass',f:1800,q:4,v:.08,d:.04,bus:A.mu,wet:.05})}
+   [72,76,79,84,88].forEach((n,k)=>A.bell(t+10+k*.07,n,.13,2.2));A.noise(t+10,{type:'highpass',f:3000,v:.12,a:.01,d:1.2,bus:A.mu,wet:.4});L=12}
+  else if(id==='roll'){for(let k=0;k<64;k++){const x=k/64;A.noise(t+k*.05,{type:'bandpass',f:1500+x*600,q:.9,v:.025+x*.11,a:.002,d:.07,bus:A.mu,wet:.15})}
+   A.kick(t+3.2);A.noise(t+3.2,{type:'highpass',f:2500,v:.22,a:.005,d:1.6,bus:A.mu,wet:.45});L=4.6}
+  else if(id==='sleigh'){for(let k=0;k<24;k++)A.shake(t+k*.125,k%2?.03:.055);[74,78,81,86,90,93].forEach((n,k)=>A.tone(t+3+k*.075,mtof(n),{v:.09,d:1.6,parts:[[1,1],[2.76,.2]],bus:A.mu,wet:.6}));L=4.6}
+  else return 0;
+  const g=this.cg.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t-.04);g.linearRampToValueAtTime(.28,t+.3);g.setValueAtTime(.28,t+L-1);g.linearRampToValueAtTime(1,t+L);
+  return L},
+ /* хөтөлбөрийн дэлгэцийн «12 хүсэл» цохилт */
+ strike(){if(!this.init())return;this.cA.bell(AU.c.currentTime+.01,79,.16,2.4)}
+};
+document.addEventListener('visibilitychange',()=>{if(!AU.c)return;if(document.hidden){if(!MXE.live())AU.c.suspend().catch(()=>{})}else AU.c.resume().catch(()=>{})});
+/* видео бичлэгт урилгын аялгууг дуу болгон оруулна (өөрийн файл хэзээ ч орохгүй) */
+function recAudio(id){
+ if(!id||id==='none'||!SONG[id]||!AU.init())return null;const c=AU.c;if(!c.createMediaStreamDestination)return null;
+ try{const dst=c.createMediaStreamDestination(),g=c.createGain(),w=c.createGain(),rv=c.createConvolver(),rg=c.createGain(),mon=c.createGain();
+  rv.buffer=AU.rv.buffer;rg.gain.value=.3;g.gain.value=0;mon.gain.value=AU.on?.7:0;w.connect(rv);rv.connect(rg);rg.connect(g);g.connect(dst);g.connect(mon);mon.connect(c.destination);
+  const A=Object.create(AU);A.mu=A.m=g;A.rv=w;A.timer=0;A.song=null;
+  const tr=dst.stream.getAudioTracks()[0];if(!tr)return null;
+  return {track:tr,
+   go(secs){const t=c.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.9,t+.25);g.gain.setValueAtTime(.9,t+Math.max(.5,secs-1.3));g.gain.linearRampToValueAtTime(0,t+Math.max(.6,secs-.15));
+    A.song=SONG[id];A.step=0;A.next=t+.05;clearInterval(A.timer);A.timer=setInterval(()=>A.sched(),30);A.sched()},
+   stop(){clearInterval(A.timer);A.timer=0;A.song=null;setTimeout(()=>{try{g.disconnect();mon.disconnect();rg.disconnect()}catch(e){}},1500)}}}
+ catch(e){return null}
+}
+{const vm=document.getElementById('vmus');if(vm)vm.addEventListener('change',e=>{const v=e.target.value;if(!MUS.some(m=>m.id===v))return;S.mus=v;save();sync();if(v==='none')AU.stop();else if(AU.init())AU.play(v,7)})}
+/* @@mus-end */
 
 /* ---------- 3D viewer ---------- */
 const VW={on:false,V:null,ed:false,stage:null,req:false};
