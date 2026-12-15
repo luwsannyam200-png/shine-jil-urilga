@@ -71,6 +71,9 @@ https://claude.ai/artifact/…#u0000…  →  https://<таны-нэр>.github.i
    (cd site && python3 -m http.server 8765) &
    NODE_PATH=$(npm root -g) node tools/test-site.js http://localhost:8765/
    NODE_PATH=$(npm root -g) node tools/test-ar.js http://localhost:8765/   # ar.html (AR туршилт)
+   NODE_PATH=$(npm root -g) node tools/test-analytics.js http://localhost:8765/   # тоолуурын туршилт
+
+   AR тавцангийн сэдэв: `ar.html?th=snow|toys|mongol`. Заагаагүй бол урилгын загвараас автоматаар сонгоно (хээ эсвэл гэр стикер → mongol, бөмбөлөг/конфетти → toys, бусад → snow).
    ```
    Урилга зурах, PNG/QR/ZIP/видео татах, QR холбоосоор 3D урилга нээх, 404 шилжилт, console алдааг шалгана.
 
