@@ -27,6 +27,7 @@
     var b=e.target.closest&&e.target.closest('button,a');if(!b||b.disabled)return;
     if(b.hasAttribute('data-gif')){send('tatah-gif',T['tatah-gif'],true);return}
     if(b.getAttribute('data-pm')==='pg'&&b.getAttribute('aria-pressed')!=='true'){send('hotolbor-neeh',T['hotolbor-neeh'],true);return}
+    var tp=b.parentElement&&b.parentElement.id;if((tp==='tts'||tp==='tcs')&&b.dataset.v&&b.getAttribute('aria-pressed')!=='true'){send((tp==='tts'?'gacuur-torol/':'gacuur-ongo/')+b.dataset.v,tp==='tts'?'Гацуурын төрөл сонгосон':'Гацуурын өнгө сонгосон',true);return}
     if(b.getAttribute('data-ga')==='add'){send('togloom-nemeh',T['togloom-nemeh'],true);return}
     if(b.id==='qar'&&b.getAttribute('aria-pressed')==='true')return; /* унтрааж буй үед тоолохгүй */
     if(b.id==='go-cam'&&!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))send('ar-kamer-aldaa/NoApi',T['ar-kamer-aldaa'],true);
