@@ -102,3 +102,9 @@ https://claude.ai/artifact/…#u0000…  →  https://<таны-нэр>.github.i
 | `zochin-oorooo-hiih` | Зочин «Өөрөө урилга хийх» дарсан |
 
 Өөр GoatCounter бүртгэл ашиглах бол `static/analytics.js` доторх `CODE`-ийг солино.
+
+## Хөгжмийн бичлэгүүд (`src/audio/`)
+
+Artifact-ын `audio/*.mp3` файлууд; build үед `site/audio/` руу хуулагдана. Бүгд нийтийн өмч:
+- Grieg (Morning, In the Hall of the Mountain King), Tchaikovsky (March) — Czech National Symphony Orchestra, Musopen 2012 (Public Domain Mark), archive.org/details/MusopenCollectionAsFlac
+- Tchaikovsky (Trepak) — U.S. Marine Band «The President's Own» (АНУ-ын засгийн газрын бүтээл), archive.org/details/TrepakFromTheNutcracker

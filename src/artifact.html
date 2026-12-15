@@ -5891,7 +5891,7 @@ const PG=(()=>{
    plan:null,myGames:[],santaTx:null,giftTx:null,links:[]};
  }
  const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
- const GID=/^[\w-]{1,24}$/,IID=/^\w{1,14}$/,MYID=/^my\w{1,12}$/,MUV=/^(n|o|t:(arrive|meal|game|dance|feel|mid|gift|close)|s:[a-z]{2,8})$/;
+ const GID=/^[\w-]{1,24}$/,IID=/^\w{1,14}$/,MYID=/^my\w{1,12}$/,MUV=/^(n|o|t:(arrive|meal|game|dance|feel|mid|gift|close)|[sr]:[a-z]{2,8})$/;
  /* тоглуулах жагсаалтын холбоос: зөвхөн https */
  function validLinks(a){
   if(!Array.isArray(a))return [];
@@ -6400,6 +6400,9 @@ const PG=(()=>{
  const segTag=x=>KT[x.k]||'meal';
  const ownIt=s=>({k:'o',id:s.id,n:s.name,blob:s.blob});
  const libIt=id=>{const l=LIBM.find(x=>x.id===id);return l?{k:'s',id,n:l.n}:null};
+ const recIt=id=>{const l=RECM.find(x=>x.id===id);return l&&!RBAD.has(id)?{k:'r',id,n:l.n,u:l.f}:null};
+ /* сайтын дараалал: бичлэг (ачаалж чадсан бол) → нийлэгжүүлсэн аялгуу */
+ const siteQ=tg=>RECM.filter(l=>l.tags.includes(tg)).map(l=>recIt(l.id)).filter(Boolean).concat(LIBM.filter(l=>l.tags.includes(tg)).map(l=>libIt(l.id)));
  const mb=n=>(n/1048576).toFixed(n<10485760?1:0)+' МБ';
  function prefs(){try{localStorage.setItem(MXK,JSON.stringify({v:Math.round(MXE.vol*100),tim:MXE.tim,fol:mxFol}))}catch(e){}}
  function loadPrefs(){try{const p=JSON.parse(localStorage.getItem(MXK)||'null');if(p&&typeof p==='object'){if(Number.isFinite(p.v))MXE.vol=Math.max(0,Math.min(1,p.v/100));if(typeof p.tim==='string')MXE.setTim(p.tim);if(typeof p.fol==='boolean')mxFol=p.fol}}catch(e){}}
@@ -6415,11 +6418,12 @@ const PG=(()=>{
  function queueFor(x){
   const mu=(x&&x.mu)||'a';if(mu==='n')return [];
   if(mu.startsWith('s:')){const it=libIt(mu.slice(2));if(it)return [it]}
+  if(mu.startsWith('r:')){const it=recIt(mu.slice(2));if(it)return [it]}
   if(mu==='o'&&own.length)return own.map(ownIt);
   const tg=mu.startsWith('t:')?mu.slice(2):x?segTag(x):'meal';
   let L=own.filter(s=>s.tags.includes(tg));if(!L.length&&!mu.startsWith('t:'))L=own.filter(s=>!s.tags.length);
   if(L.length){const f=tg==='game'||tg==='dance',sl=tg==='meal'||tg==='feel'||tg==='arrive';return L.slice().sort((a,b)=>f?b.sp-a.sp:sl?a.sp-b.sp:0).map(ownIt)}
-  return LIBM.filter(l=>l.tags.includes(tg)).map(l=>libIt(l.id));
+  return siteQ(tg);
  }
  function segNow(){
   const segs=state().segs;if(!segs.length)return null;
@@ -6434,7 +6438,7 @@ const PG=(()=>{
  }
  function mxNext(user){
   if(!mxQ.length)return mxStart(segNow());
-  if(mxQ.length===1&&user){const cur=mxQ[0],x=state().segs.find(s=>s.id===mxSeg),tg=x?segTag(x):'meal',more=LIBM.filter(l=>l.tags.includes(tg)&&l.id!==cur.id).map(l=>libIt(l.id));if(more.length)mxQ=mxQ.concat(more)}
+  if(mxQ.length===1&&user){const cur=mxQ[0],x=state().segs.find(s=>s.id===mxSeg),tg=x?segTag(x):'meal',more=siteQ(tg).filter(i=>i.id!==cur.id);if(more.length)mxQ=mxQ.concat(more)}
   if(mxQ.length===1&&mxQ[0].k==='s'&&MXE.on&&!MXE.paused)return;
   mxQi=(mxQi+1)%mxQ.length;MXE.play(mxQ[mxQi]);mxUI();
  }
@@ -6509,6 +6513,7 @@ const PG=(()=>{
   let h=`<option value="a"${sel('a')}>Автомат — ${a?esc(a.n):'хөгжимгүй'}</option><option value="n"${sel('n')}>Хөгжимгүй</option>`;
   if(own.length)h+='<optgroup label="Миний дуу"><option value="o"'+sel('o')+'>Миний бүх дуу</option>'+MT.map(t=>`<option value="t:${t.id}"${sel('t:'+t.id)}>«${t.n}» тэмдэгтэй дуу</option>`).join('')+'</optgroup>';
   else if(mu==='o'||mu.startsWith('t:'))h+=`<option value="${esc(mu)}" selected>Миний дуу (энэ төхөөрөмжид алга)</option>`;
+  h+='<optgroup label="Бичлэг">'+RECM.map(l=>`<option value="r:${l.id}"${sel('r:'+l.id)}>${esc(l.n)}</option>`).join('')+'</optgroup>';
   return h+'<optgroup label="Сайтын аялгуу">'+LIBM.map(l=>`<option value="s:${l.id}"${sel('s:'+l.id)}>${esc(l.n)}</option>`).join('')+'</optgroup>';
  }
  const lkHost=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
@@ -6522,6 +6527,8 @@ const PG=(()=>{
    `<button type="button" class="pgib" data-act="oup" aria-label="Дээш"${i?'':' disabled'}>↑</button><button type="button" class="pgib" data-act="odn" aria-label="Доош"${i<own.length-1?'':' disabled'}>↓</button><button type="button" class="pgib" data-act="odel" aria-label="«${esc(s.name)}» устгах">✕</button></div>`+
    `<div class="chips" role="group" aria-label="Хэсгийн тэмдэг">${MT.map(t=>`<button type="button" class="chip" data-act="otag" data-tg="${t.id}" aria-pressed="${s.tags.includes(t.id)}">${t.n}</button>`).join('')}</div>`+
    `<label class="pgown-sp">Хэмнэл<select class="pgsel" data-act="osp">${SPN.map((n,k)=>`<option value="${k}"${s.sp===k?' selected':''}>${n}</option>`).join('')}</select></label></li>`).join('')+'</ul>';
+  h+='<h4>Бичлэг</h4><p class="pgm">Найрал хөгжмийн жинхэнэ бичлэг — зохиол, гүйцэтгэл хоёулаа нийтийн өмч. Сайттай хамт интернэтээр ачаалагдана; ачаалж чадахгүй бол сайтын аялгуу эгшиглэнэ.</p>'+
+   '<ul class="pglib">'+RECM.map(l=>`<li><button type="button" class="pgib" data-act="rplay" data-rid="${l.id}" aria-label="«${esc(l.n)}» тоглуулах">▶</button><div><b>${esc(l.n)}</b><span class="pgm">${esc(l.src)}</span><span class="pgm">${esc(l.by)} · нийтийн өмч${RBAD.has(l.id)?' · ачаалж чадсангүй':''}</span></div><span class="pglib-t">${l.tags.map(t=>`<span class="pgtag">${tagN(t)}</span>`).join('')}</span></li>`).join('')+'</ul>';
   h+='<h4>Сайтын аялгуу</h4><p class="pgm">Хөтөч дээр шууд нийлэгжинэ — интернэтгүй ч эгшиглэнэ. Сонгодог аялгуунууд нь зохиогчийн эрхийн хугацаа нь дууссан нийтийн өмч.</p>'+
    `<label class="pgown-sp">Хөгжмийн зэмсэг<select class="pgsel" data-act="mutim"><option value="">Аялгуу бүрийн анхных</option>${Object.entries(TIM).map(([k,t])=>`<option value="${k}"${MXE.tim===k?' selected':''}>${t.n}</option>`).join('')}</select></label>`+
    '<ul class="pglib">'+LIBM.map(l=>`<li><button type="button" class="pgib" data-act="lplay" data-lid="${l.id}" aria-label="«${esc(l.n)}» тоглуулах">▶</button><div><b>${esc(l.n)}</b><span class="pgm">${esc(l.src)}${l.pd?' · нийтийн өмч':''}</span></div><span class="pglib-t">${l.tags.map(t=>`<span class="pgtag">${tagN(t)}</span>`).join('')}</span></li>`).join('')+'</ul>';
@@ -6552,6 +6559,7 @@ const PG=(()=>{
   if(a==='mu'||a==='osp'||a==='mutim')return true;
   if(a==='muadd'){const f=q('pg-mxf');f.value='';f.click();return true}
   if(a==='lplay'){const it=libIt(b.dataset.lid);if(it)playNow([it],0);return true}
+  if(a==='rplay'){const it=recIt(b.dataset.rid);if(it)playNow([it],0);else toast('Энэ бичлэгийг ачаалж чадсангүй — интернэтээ шалгаад хуудсаа дахин нээнэ үү');return true}
   if(a==='muplay'){const x=state().all.find(s=>s.id===b.closest('[data-it]').dataset.it);if(x){const L=queueFor(x);if(!L.length){toast('Энэ хэсэгт хөгжимгүй гэж тохируулсан байна');return true}playNow(L,0)}return true}
   if(a==='lkdel'){const o=P();o.links=(o.links||[]).filter((l,i)=>i!==+b.dataset.i);changed();const n=q('pg-lku');n&&n.focus();return true}
   const li=b.closest('[data-own]');if(!li||!['oplay','oup','odn','odel','otag'].includes(a))return false;
@@ -7144,6 +7152,14 @@ const LIBM=[
  {id:'joy',n:'Хөгжилтэй',src:'Сайтын өөрийн аялгуу',tags:['game','dance']},
  {id:'calm',n:'Намуухан',src:'Сайтын өөрийн аялгуу',tags:['meal','feel']}
 ];
+/* ---- бичлэг: artifact-ын өөрийн audio/*.mp3 файл, бүгд нийтийн өмч (зохиол ба гүйцэтгэл) ---- */
+const RECM=[
+ {id:'morning',n:'Өглөө',src:'Э. Григ, «Пер Гюнт», 1875',by:'Чехийн Үндэсний симфони найрал хөгжим · Musopen, 2012',f:'audio/grieg-morning.mp3',tags:['arrive','meal']},
+ {id:'mking',n:'Уулын хааны танхимд',src:'Э. Григ, «Пер Гюнт», 1875',by:'Чехийн Үндэсний симфони найрал хөгжим · Musopen, 2012',f:'audio/grieg-mountain-king.mp3',tags:['game']},
+ {id:'trepak',n:'Трепак',src:'П. И. Чайковский, «Щелкунчик» балет, 1892',by:'АНУ-ын Тэнгисийн явган цэргийн хөгжим «The President’s Own» · АНУ-ын засгийн газрын бүтээл',f:'audio/tchaikovsky-trepak.mp3',tags:['dance','game']},
+ {id:'pmarch',n:'Марш — 6-р симфони',src:'П. И. Чайковский, 1893, III хэсгийн төгсгөл',by:'Чехийн Үндэсний симфони найрал хөгжим · Musopen, 2012',f:'audio/tchaikovsky-march.mp3',tags:['gift','close']}
+];
+const RBAD=new Set();
 /* ---- өөрийн дуу: IndexedDB (файл энэ төхөөрөмжөөс гарахгүй) ---- */
 const MXDB={p:null,ok:true,
  open(){if(this.p)return this.p;this.p=new Promise(res=>{try{const r=indexedDB.open('ny-urilga-mus',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('songs'))r.result.createObjectStore('songs',{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>{this.ok=false;res(null)};r.onblocked=()=>{this.ok=false;res(null)}}catch(e){this.ok=false;res(null)}});return this.p},
@@ -7167,14 +7183,14 @@ const MXE={on:false,paused:false,why:'',vol:.8,tim:'',xf:3,rnd:false,ducked:fals
   const el=new Audio();el.preload='auto';let src=null;try{src=c.createMediaElementSource(el);src.connect(g)}catch(e){}
   const D={g,w,A,el,src,it:null,to:0,pt:0,endF:false};
   el.addEventListener('ended',()=>{if(this.d[this.ci]===D&&!D.endF){D.endF=true;this.fin()}});
-  el.addEventListener('error',()=>{if(this.d[this.ci]===D&&D.it&&D.it.k==='o'&&!D.endF){D.endF=true;toast('Энэ дууг тоглуулж чадсангүй — дараагийнх руу шилжлээ');this.fin()}});
+  el.addEventListener('error',()=>{const it=D.it;if(it&&it.k==='r')RBAD.add(it.id);if(this.d[this.ci]===D&&it&&(it.k==='o'||it.k==='r')&&!D.endF){D.endF=true;toast(it.k==='r'?'Бичлэгийг ачаалж чадсангүй (интернэт?) — дараагийнх руу шилжлээ':'Энэ дууг тоглуулж чадсангүй — дараагийнх руу шилжлээ');this.fin()}});
   return D},
  cur(){return this.d?this.d[this.ci]:null},
  item(){const D=this.cur();return D&&D.it},
  live(){return this.on&&!this.paused},
  sub(f){this.ls.push(f)},
  emit(){for(const f of this.ls)try{f()}catch(e){}},
- url(it){if(!it.blob)return '';let u=this.urls.get(it.id);if(!u){u=URL.createObjectURL(it.blob);this.urls.set(it.id,u)}return u},
+ url(it){if(it.u)return it.u;if(!it.blob)return '';let u=this.urls.get(it.id);if(!u){u=URL.createObjectURL(it.blob);this.urls.set(it.id,u)}return u},
  drop(id){const u=this.urls.get(id);if(u){URL.revokeObjectURL(u);this.urls.delete(id)}const D=this.cur();if(D&&D.it&&D.it.k==='o'&&D.it.id===id)this.stop()},
  ramp(D,v,s){const t=AU.c.currentTime;for(const p of [D.g.gain,D.w.gain]){p.cancelScheduledValues(t);p.setValueAtTime(p.value,t);p.linearRampToValueAtTime(v,t+Math.max(.02,s))}},
  halt(D){clearInterval(D.A.timer);D.A.timer=0;D.A.song=null;try{D.el.pause()}catch(e){}},

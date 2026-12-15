@@ -202,6 +202,15 @@ def main():
     static = os.path.join(ROOT, 'static')
     for name in os.listdir(static):
         shutil.copy2(os.path.join(static, name), os.path.join(a.out, name))
+    # Artifact-ын нийтийн өмчийн бичлэгүүд (audio/*.mp3) — хуудас харьцангуй замаар ачаална
+    adir = os.path.join(a.out, 'audio')
+    shutil.rmtree(adir, ignore_errors=True)
+    asrc = os.path.join(ROOT, 'src', 'audio')
+    if os.path.isdir(asrc):
+        shutil.copytree(asrc, adir)
+        refs = set(re.findall(r'audio/[\w.-]+\.mp3', html))
+        miss = [r for r in refs if not os.path.exists(os.path.join(a.out, r))]
+        assert not miss, f'audio файл дутуу: {miss}'
     print(f'[build-site] {a.out}/index.html ({len(html.encode())//1024} KB) + {len(os.listdir(static))} статик файл')
 
 
