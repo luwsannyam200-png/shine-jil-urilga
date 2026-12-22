@@ -161,7 +161,7 @@ function unpackLite(b){try{
   const ns=u();if(ns>60)throw 0;for(let i=0;i<ns;i++){const k=STKI[u()]||'ger',x=u()/1000,y=u()/1000;u();u();V.stk.push({k,x,y})}
   if(r.more()){V.veh=VEHI[u()]||'truck';if(r.more()){V.vm=(VMSI[V.veh]||VMSI.truck)[u()]||VMSI[V.veh][0];if(r.more()){V.sc=SCNI[u()]||'carry';if(r.more()&&u())s();if(r.more()){V.sec=SECI[u()]||'edu';if(r.more()){u();if(r.more()){V.tt=TTYI[u()]||'classic';if(r.more())V.tc=TSCI[u()]||'classic';
    /* ачаа (байт) ба багийн дүрүүд (хүн тус бүр 3 байт; K.pnum задална) */
-   if(r.more()){const x=u();V.cg=['','fir','gifts'][x&3]||'';V.gn=((x>>2)&3)||1;V.fk=Math.min(160,60+((x>>4)&15)*10)/100;if(r.more()){const n=u();if(n<=6)for(let i=0;i<n;i++)V.pn.push(r.raw()*65536+r.raw()*256+r.raw())}}}}}}}}
+   if(r.more()){const x=u();V.cg=['','fir','gifts'][x&3]||'';V.gn=((x>>2)&3)||1;V.fk=Math.min(160,60+((x>>4)&15)*10)/100;if(r.more()){const n=u();if(n<=10){for(let i=0;i<n;i++)V.pn.push(r.raw()*65536+r.raw()*256+r.raw());if(r.more())for(let i=0;i<n;i++)V.pn[i]+=r.raw()*16777216}}}}}}}}}
  }catch(e){}
  if(!VMSI[V.veh].includes(V.vm))V.vm=VMSI[V.veh][0];
  return V}catch(e){return null}}
