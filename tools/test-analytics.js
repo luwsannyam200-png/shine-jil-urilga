@@ -22,7 +22,7 @@ const OLDH='#u000000000000513003302829981697096595288721653190940147787520186507
  const raw2=await p.evaluate(()=>window.__gc||[]);
  ok(raw2.some(o=>o.path==='ar-dahin'),'#again → ar-dahin');
  ok(!leak(raw2),'AR-аас #u цифр/зочны мэдээлэл илгээгдэхгүй');
- const ctx2=await b.newContext({viewport:{width:1280,height:900}});await ctx2.route('**/gc.zgo.at/count.js',r=>r.fulfill({contentType:'text/javascript',body:'window.goatcounter={count:function(o){(window.__gc=window.__gc||[]).push(o)}}'}));const q=await ctx2.newPage();await q.goto(base,{waitUntil:'networkidle'});await q.waitForTimeout(400);await q.click('#steps button[data-s="5"]');await q.waitForTimeout(300);
+ const ctx2=await b.newContext({viewport:{width:1280,height:900}});await ctx2.route('**/gc.zgo.at/count.js',r=>r.fulfill({contentType:'text/javascript',body:'window.goatcounter={count:function(o){(window.__gc=window.__gc||[]).push(o)}}'}));const q=await ctx2.newPage();await q.goto(base,{waitUntil:'networkidle'});await q.waitForTimeout(400);{const hf=await q.$('#hfull');if(hf&&await hf.isVisible()){await hf.click();await q.waitForTimeout(400)}} /* 1797973808+: шинэ хэрэглэгчийн нүүр (#home) */await q.click('#steps button[data-s="5"]');await q.waitForTimeout(300);
  await q.click('#qar');await q.waitForTimeout(200);
  await q.click('#qar');await q.waitForTimeout(200);
  g=await gc(q);ok(g.filter(x=>x==='ar-qr').length===1,'#qar асаах/унтраах → ar-qr зөвхөн 1 удаа ('+g.filter(x=>x==='ar-qr').length+')');

@@ -98,6 +98,7 @@ https://claude.ai/artifact/…#u0000…  →  https://<таны-нэр>.github.i
 | `gacuur-torol/<төрөл>`, `gacuur-ongo/<өнгө>` | Урилгын гацуурын төрөл (classic, spiral, neon…) ба өнгө (pinkgold, ice…) сонгосон |
 | `hamtran-holboos`, `hamtran-holboos-huulah`, `hamtran-kod-huulah`, `hamtran-shine-kod`, `hamtran-neesen` | Хамтран зохион байгуулах: холбоос үүсгэсэн, холбоос / нууц код хуулсан, шинэ код үүсгэсэн, ирсэн хөтөлбөрийг нээсэн |
 | `hamt-zurag-neeh`, `hamt-zurag-tatah`, `hamt-zurag-video` | «Хамт олны зургаар QR-тэй зураг»: цонх нээсэн, PNG татсан, видео татсан |
+| `nuur-hurdan`, `nuur-buten` | Шинэ хэрэглэгчийн нүүр: 3 алхмын хурдан горим / 8 алхмаар нарийвчлан сонгосон |
 | `holboos-huulah`, `tekst-huulah` | Холбоос, мессеж хуулсан |
 | `zagvar-…` | Татсан урилгын загвар (жишээ нь `zagvar-trans-truck`) |
 | `zochin-oorooo-hiih` | Зочин «Өөрөө урилга хийх» дарсан |

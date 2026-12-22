@@ -9,7 +9,7 @@ const GC=[];const stubGC=async c=>{await c.exposeFunction('__gcrec',x=>GC.push(x
  const watch=p=>{p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});p.on('pageerror',e=>errs.push('pageerror: '+e.message));
   p.on('requestfailed',r=>errs.push('requestfailed: '+r.url()+' '+(r.failure()||{}).errorText))};
  await stubGC(ctx);const p=await ctx.newPage();watch(p);
- await p.goto(base,{waitUntil:'networkidle'});await p.waitForTimeout(800);
+ await p.goto(base,{waitUntil:'networkidle'});await p.waitForTimeout(800);{const hf=await p.$('#hfull');if(hf&&await hf.isVisible()){await hf.click();await p.waitForTimeout(400)}} /* 1797973808+: шинэ хэрэглэгчийн нүүр (#home) */
  const blank=await p.evaluate(()=>{const c=document.getElementById('cv'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=new Set();for(let i=0;i<d.length;i+=4*997)n.add(d[i]+','+d[i+1]+','+d[i+2]);return n.size});
  ok(blank>20,'урилга зурагдсан (өнгө: '+blank+')');
  // урилга үүсгэх: 3-р алхам — газар, гарчиг солих
