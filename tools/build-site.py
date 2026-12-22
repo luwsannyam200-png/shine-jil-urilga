@@ -135,6 +135,10 @@ def vendorize(html):
     if "l.rel='modulepreload'" in html:
         html = sub(html, "l.href='https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'",
                    "l.href='vendor/three-0.170.0.module.min.js'", 'three modulepreload')
+    # 1797962768+ : face-api — сайт face/face-api.js-ийг өөрөө өгдөг тул CDN нөөц хэрэггүй
+    if '@vladmandic/face-api' in html:
+        html = sub(html, "catch(e){await fqScript('https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js')}",
+                   "catch(e){throw e}", 'face-api CDN')
     if 'cdn.jsdelivr.net' in html:
         sys.exit('[build-site] jsdelivr хаяг үлдсэн байна: vendorize()-д нэмнэ үү.')
     return html
@@ -218,6 +222,15 @@ def main():
         refs = set(re.findall(r'audio/[\w.-]+\.mp3', html))
         miss = [r for r in refs if not os.path.exists(os.path.join(a.out, r))]
         assert not miss, f'audio файл дутуу: {miss}'
+    # 1797962768+ : «Хамт олны зургаар QR-тэй зураг» — face/*.js (face-api MIT, LICENSES.txt-тэй)
+    fdir = os.path.join(a.out, 'face')
+    shutil.rmtree(fdir, ignore_errors=True)
+    fsrc = os.path.join(ROOT, 'src', 'face')
+    if os.path.isdir(fsrc):
+        shutil.copytree(fsrc, fdir)
+        refs = set(re.findall(r"face/[\w.-]+\.js", html))
+        miss = [r for r in refs if not os.path.exists(os.path.join(a.out, r))]
+        assert not miss, f'face файл дутуу: {miss}'
     print(f'[build-site] {a.out}/index.html ({len(html.encode())//1024} KB) + {len(os.listdir(static))} статик файл')
 
 

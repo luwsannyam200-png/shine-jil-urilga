@@ -199,6 +199,32 @@ html.viewing .vw{display:block}html.viewing body>header,html.viewing main,html.v
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .adv summary{cursor:pointer;color:var(--mut);font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}
 @media(prefers-reduced-motion:reduce){.vopen,.vload{animation:none}}
+/* @@facecss-begin */
+.fq{position:fixed;inset:0;background:rgba(10,8,20,.72);display:grid;place-items:center;padding:12px;z-index:8}
+.fq[hidden]{display:none}
+.fqbox{background:var(--card);color:var(--ink);border-radius:18px;padding:18px;width:min(880px,100%);max-height:100%;overflow:auto;display:grid;gap:12px;overscroll-behavior:contain}
+.fqhd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fqhd h2{margin:0;font-size:20px;line-height:1.25}
+.fqhd h2:focus{outline:none}
+.fqbox .hint{margin:0}
+.fqgrid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:780px){.fqgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.fqcol{display:grid;gap:10px;min-width:0}
+.fqcol h3{margin:6px 0 0}
+#fqf{max-width:100%}
+.fqst{margin:0;font-size:14px;color:var(--mut);min-height:1.2em}
+#fqed{display:grid;gap:8px}
+#fqpc{width:100%;height:auto;border-radius:10px;cursor:crosshair;background:var(--soft);display:block;touch-action:manipulation}
+#fqcv{width:100%;max-width:380px;height:auto;border-radius:12px;display:block;margin:0 auto;background:#26242f}
+.fql{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.fql button{position:relative;width:48px;height:48px;padding:0;border-radius:50%;overflow:hidden;border:2px solid var(--line);background:var(--soft);cursor:pointer}
+.fql canvas{width:100%;height:100%;display:block}
+.fql span{position:absolute;right:0;bottom:0;background:#ffd166;color:#111;font-size:11px;font-weight:800;line-height:1;padding:2px 4px;border-radius:6px}
+.fqw{color:light-dark(#b3261e,#ff8a80);font-weight:600}
+.fqbtns{display:flex;flex-wrap:wrap;gap:8px}
+.fqbtns .btn{flex:1 1 160px}
+.fqcr{font-size:12px;color:var(--mut)}
+/* @@facecss-end */
 /* @@pgcss-begin */
 /* хөтөлбөр */
 .pmode{display:flex;gap:4px;padding:4px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--gi) 45%,transparent)}
@@ -567,6 +593,7 @@ input[aria-invalid=true]{border-color:#d1123f;box-shadow:0 0 0 1.5px #d1123f}
         <button type="button" class="btn" id="qdl2">QR кодыг татах</button>
         <button type="button" class="btn" id="lcopy">Холбоос хуулах</button>
         <button type="button" class="btn" id="copy">Мессежийн текст хуулах</button>
+        <button type="button" class="btn" id="fqo" aria-haspopup="dialog">📷 Хамт олны зургаар QR-тэй зураг</button>
         <button type="button" class="btn" data-pm="pg">Үдэшлэгийн хөтөлбөр гаргах →</button>
       </div>
       <h3 id="remh">Зочдод сануулга</h3>
@@ -582,6 +609,43 @@ input[aria-invalid=true]{border-color:#d1123f;box-shadow:0 0 0 1.5px #d1123f}
   </section>
 </main>
 
+<!-- @@facehtml-begin -->
+<div class="fq" id="fq" role="dialog" aria-modal="true" aria-labelledby="fqh" hidden>
+  <div class="fqbox">
+    <div class="fqhd"><h2 id="fqh" tabindex="-1">Хамт олны зургаар QR-тэй зураг</h2><button type="button" class="btn" id="fqx">Хаах</button></div>
+    <p class="hint">Хамт олны зургаа сонгоход хүмүүсийн царайг олж, QR кодтой хөдөлгөөнт зураг бэлдэнэ. <b>Зураг энэ хөтчөөс гадагш явахгүй.</b> Зураг дээрх хүмүүсээсээ зөвшөөрөл аваарай.</p>
+    <div class="fqgrid">
+      <div class="fqcol">
+        <label>Хамт олны зураг<input type="file" id="fqf" accept="image/*"></label>
+        <p class="fqst" id="fqs" role="status" aria-live="polite"></p>
+        <div id="fqed" hidden>
+          <canvas id="fqpc" role="img" aria-label="Сонгосон зураг, олдсон царайнууд дугаартай хүрээтэй"></canvas>
+          <p class="hint">Царай дээр дарвал хасна, хүний царайны төв дээр дарвал нэмнэ.</p>
+          <label>Нэмэх царайны хэмжээ<input type="range" id="fqsz" min="24" max="1200" step="1"></label>
+          <ul class="fql" id="fql" aria-label="Олдсон хүмүүс"></ul>
+          <p class="hint" id="fqn"></p>
+        </div>
+        <h3>Зохиомж</h3>
+        <div class="chips" id="fqsc"></div>
+        <p class="hint" id="fqph" hidden>«Зураг + малгай» зохиомжид эхлээд зургаа сонгоно уу.</p>
+        <h3>Хэмжээ</h3>
+        <div class="chips" id="fqfm"></div>
+        <p class="hint" id="fqsqh" hidden>«Зураг + малгай» зохиомжийг дөрвөлжин хэмжээнд хийхэд QR жижиг гарна. Утсаар уншуулахад хэцүү байж магадгүй тул Пост эсвэл Story-г сонгоорой.</p>
+        <label>Гарчиг<input id="fqt" maxlength="80" autocomplete="off"></label>
+        <label>Дэд мөр<input id="fqsub" maxlength="100" autocomplete="off"></label>
+      </div>
+      <div class="fqcol">
+        <canvas id="fqcv" width="540" height="675" role="img" aria-label="Урьдчилан харах: QR кодтой зохиомж"></canvas>
+        <p class="hint fqw" id="fqw" hidden></p>
+        <p class="hint" id="fqg"></p>
+        <div class="fqbtns"><button type="button" class="btn primary" id="fqpng">Зураг татах</button><button type="button" class="btn" id="fqvid">Видео татах · 6 сек</button></div>
+        <p class="hint">Царай зөвхөн энд татсан зураг, видеон дээр гарна. Зочны 3D урилгад гарахгүй. Зураг, царай хаана ч хадгалагдахгүй.</p>
+        <p class="hint fqcr">Царай таних: face-api (MIT) · TensorFlow.js (Apache 2.0)</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- @@facehtml-end -->
 <!-- @@pghtml-begin -->
 <main class="pgapp" id="pg" hidden>
   <section class="panel" aria-labelledby="pgh2">
@@ -7181,6 +7245,160 @@ async function video(){
  overlay('Видеогоо хадгалах','Видео дээр хулганы баруун товчоор дарж хадгална уу. Утсанд хадгалагдахгүй бол компьютерээс татаарай.',null,null,URL.createObjectURL(blob));
 }
 
+/* @@face-begin */
+/* ---------- «Хамт олны зургаар» QR-тэй зураг: царайг хөтөч дотор танина, зураг гадагш явахгүй, хаана ч хадгалахгүй ---------- */
+const FQS={on:false,img:null,F:[],H:[],sc:'wait',fm:'post',sz:60,busy:false,rec:false,raf:0,back:null,inr:[],qrP:null,faceP:null,url:null,qn:0,t0:0};
+window.__fq=FQS; /* тест, оношлогоонд */
+const FQSC=[{id:'wait',n:'Хүлээж байна'},{id:'fireworks',n:'Салют'},{id:'bus',n:'Шинэ жилийн автобус'},{id:'tree',n:'Гацуур'},{id:'photo',n:'Зураг + малгай'}];
+const FQFM=[{id:'post',n:'Пост 4:5',h:1350},{id:'story',n:'Story 9:16',h:1920},{id:'sq',n:'Дөрвөлжин',h:1080}];
+const FQT={wait:'Хамт олон тань таныг хүлээж байна!',fireworks:'Шинэ оныг хамтдаа угтъя!',bus:'Шинэ он руу хамтдаа!',tree:'Манай хамт олны гацуур',photo:'Бид таныг хүлээж байна!'};
+/* face-qr.js-ийн «tree» зохиомж энэ функцийг дуудна: хэрэглэгчийн сонгосон гацуур, өнгөөр зурна */
+window.drawTree=(c,cx,by,th,ty,sid,u)=>TREES.draw(c,cx,by,th,S.tt||ty||'classic',S.tc||sid||'classic',u,byId(PAL,S.pal));
+const fqScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.async=false;s.onload=()=>res();s.onerror=()=>{s.remove();rej(new Error(src))};document.head.appendChild(s)});
+/* зохиомжид зөвхөн face-qr.js (19 KB) хэрэгтэй; царай танихад face-api (1.3 MB) + жин — зөвхөн энэ цонхыг нээхэд ачаална */
+const fqQR=()=>FQS.qrP||(FQS.qrP=(window.FACEQR?Promise.resolve():fqScript('face/face-qr.js')).catch(e=>{FQS.qrP=null;throw e}));
+const fqFace=()=>FQS.faceP||(FQS.faceP=(async()=>{
+ await fqQR();
+ if(!window.faceapi){try{await fqScript('face/face-api.js')}catch(e){throw e}}
+ if(!window.FACE_W)await fqScript('face/face-weights.js');
+ await FACEQR.load();
+})().catch(e=>{FQS.faceP=null;throw e}));
+const fqH=()=>byId(FQFM,FQS.fm).h;
+const fqSt=m=>{$('fqs').textContent=m};
+const fqSub=()=>{const d=pd(S.date);return [d?md(d):'',hhmm(S.time)||'',S.place.trim()].filter(Boolean).join(' · ')};
+/* QR = одоо сонгосон зочны 3D урилгын холбоос (хэт урт бол null) */
+function fqUrl(){
+ const g=curGuest(),d=okDigits(g);FQS.url=d?siteBase()+'#u'+d:null;FQS.qn=0;
+ if(FQS.url&&window.FACEQR&&QRL){try{FQS.qn=FACEQR.qr(FQS.url).n}catch(e){FQS.url=null}}
+ const w=$('fqw');
+ if(!QRL){w.textContent='QR кодын сан ачаалагдсангүй (интернэт?). Хуудсаа дахин ачаалаад оролдоорой.';w.hidden=false}
+ else if(!FQS.url){w.textContent=TOO_LONG;w.hidden=false}
+ else if(FQS.qn>57){w.textContent='QR хэт нягт: утасны дэлгэцээс уншигдахгүй байж магадгүй. Урилгын текстээ товчлоорой.';w.hidden=false}
+ else w.hidden=true;
+ $('fqg').textContent=`QR код нь ${g?'«'+g+'»':'ерөнхий'} урилгын 3D холбоос. Өөр зочных хэрэгтэй бол цонхыг хаагаад «Хэний урилгыг харах вэ?» хэсгээс сонгоно уу.`;
+}
+function fqOpts(){
+ if(!window.FACEQR||!QRL||!FQS.url)return null;if(FQS.sc==='photo'&&!FQS.img)return null;
+ return {heads:FQS.H,qr:FQS.url,title:$('fqt').value.trim(),sub:$('fqsub').value.trim()||fqSub(),img:FQS.img,faces:FQS.F};
+}
+function fqPaint(c,W,H,u){const o=fqOpts();if(!o)return false;FACEQR.scene(FQS.sc,c,W,H,u,o);brand(c,16,14);return true}
+/* урьдчилан харах: 540 өргөн; хөдөлгөөн багасгах / «Хөдөлгөөн зогсоох» үед нэг кадр (u=.6) */
+function fqFrame(){
+ FQS.raf=0;if(!FQS.on)return;const cv=$('fqcv'),H=fqH()/2;if(cv.width!==540||cv.height!==H){cv.width=540;cv.height=H}
+ const c=cv.getContext('2d'),still1=still||RM.matches,u=still1?.6:((performance.now()-FQS.t0)%6000)/6000;
+ let ok=false;try{ok=fqPaint(c,540,H,u)}catch(e){console.warn('FACEQR',e)}
+ if(!ok){c.fillStyle='#26242f';c.fillRect(0,0,540,H);c.fillStyle='#fff';c.font='600 20px Montserrat, sans-serif';c.textAlign='center';
+  c.fillText(!window.FACEQR?'Ачаалж байна…':FQS.sc==='photo'&&!FQS.img?'Эхлээд зургаа сонгоно уу':'QR код бэлдэх боломжгүй',270,H/2)}
+ $('fqpng').disabled=$('fqvid').disabled=!ok||FQS.busy||FQS.rec;
+ if(ok&&!still1&&!FQS.rec)FQS.raf=requestAnimationFrame(fqFrame);
+}
+const fqKick=()=>{if(FQS.on&&!FQS.raf)FQS.raf=requestAnimationFrame(fqFrame)};
+const fqRedraw=()=>{cancelAnimationFrame(FQS.raf);FQS.raf=0;fqKick()};
+function fqUI(){
+ $('fqsc').innerHTML=FQSC.map(s=>`<button type="button" class="chip" data-fqsc="${s.id}" aria-pressed="${s.id===FQS.sc}"${s.id==='photo'&&!FQS.img?' aria-describedby="fqph"':''}>${s.n}</button>`).join('');
+ $('fqfm').innerHTML=FQFM.map(s=>`<button type="button" class="chip" data-fqfm="${s.id}" aria-pressed="${s.id===FQS.fm}">${s.n}</button>`).join('');
+ $('fqph').hidden=!!FQS.img||FQS.sc!=='photo';$('fqsqh').hidden=!(FQS.sc==='photo'&&FQS.fm==='sq');
+ $('fqt').placeholder=FQT[FQS.sc];$('fqsub').placeholder=fqSub()||'Огноо · цаг · газар';
+ $('fqf').disabled=FQS.busy;
+}
+/* зургийн засварлагч: олдсон царайг хүрээгээр харуулна; дарж хасах/нэмэх */
+function fqEd(){
+ const ed=$('fqed');ed.hidden=!FQS.img;if(!FQS.img)return;
+ const im=FQS.img,k=Math.min(1,900/im.width),cv=$('fqpc');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);
+ const c=cv.getContext('2d');c.drawImage(im,0,0,cv.width,cv.height);c.lineWidth=Math.max(2,cv.width/300);c.font=`700 ${Math.max(14,cv.width/40)|0}px Montserrat, sans-serif`;c.textBaseline='bottom';
+ FQS.F.forEach((f,i)=>{const x=f.x*k,y=f.y*k,w=f.w*k,h=f.h*k;c.strokeStyle='rgba(0,0,0,.6)';c.strokeRect(x+1,y+1,w,h);c.strokeStyle=i<10?'#ffd166':'#bbb';c.strokeRect(x,y,w,h);
+  const t=String(i+1),tw=c.measureText(t).width+8;c.fillStyle=i<10?'#ffd166':'#bbb';c.fillRect(x,y-c.lineWidth-18,tw,20);c.fillStyle='#111';c.fillText(t,x+4,y-c.lineWidth+1)});
+ const sz=$('fqsz'),mx=Math.round(Math.max(im.width,im.height)*.5);sz.min=Math.max(24,Math.round(Math.max(im.width,im.height)*.02));sz.max=mx;sz.value=FQS.sz;
+ $('fql').innerHTML=FQS.F.map((f,i)=>`<li><button type="button" data-fqrm="${i}" aria-label="${i+1}-р хүнийг хасах" title="${i+1}-р хүнийг хасах"><canvas width="96" height="96"></canvas><span aria-hidden="true">${i+1}</span></button></li>`).join('');
+ $('fql').querySelectorAll('canvas').forEach((x,i)=>{const h=FQS.H[i];if(h)x.getContext('2d').drawImage(h.cv,40,20,240,240,0,0,96,96)});
+ $('fqn').textContent=FQS.F.length>10?'Зохиомжид зүүн талаас эхний 10 хүн орно (шар хүрээтэй).':'';
+}
+const fqSort=()=>{const z=FQS.F.map((f,i)=>[f,FQS.H[i]]).sort((a,b)=>a[0].x-b[0].x);FQS.F=z.map(p=>p[0]);FQS.H=z.map(p=>p[1])};
+const fqDone=()=>{fqSort();fqEd();fqRedraw()};
+async function fqFile(f){
+ if(!f||FQS.busy)return;if(f.type&&!/^image\//.test(f.type)){fqSt('Зураг файл (JPG, PNG) сонгоно уу.');return}
+ FQS.busy=true;fqUI();fqSt('Зургийг уншиж байна…');
+ let bm=null;try{bm=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){try{bm=await createImageBitmap(f)}catch(e2){}}
+ if(!bm){FQS.busy=false;fqUI();fqSt('Энэ зургийг уншиж чадсангүй. JPG эсвэл PNG зураг сонгоно уу.');return}
+ const k=Math.min(1,2400/Math.max(bm.width,bm.height)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(bm.width*k));cv.height=Math.max(1,Math.round(bm.height*k));
+ cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);if(bm.close)bm.close();
+ FQS.img=cv;FQS.F=[];FQS.H=[];FQS.sz=Math.round(Math.min(cv.width,cv.height)*.15);fqEd();fqUI();fqRedraw();
+ fqSt('Царай хайж байна… Эхний удаа хэдэн секунд болно.');
+ try{await fqFace();FQS.F=await FACEQR.detect(cv);FQS.H=FQS.F.map(x=>FACEQR.cut(cv,x))}
+ catch(e){console.warn('FACEQR',e);FQS.busy=false;fqUI();fqEd();fqRedraw();fqSt('Энэ хөтөч царай танихыг дэмжихгүй байна. Зохиомжууд зурсан дүрүүдтэй гарна, «Зураг + малгай» зохиомж зургаараа гарна.');return}
+ if(FQS.F.length){const w=FQS.F.map(x=>x.w).sort((a,b)=>a-b);FQS.sz=Math.round(w[w.length>>1])}
+ FQS.busy=false;fqUI();fqDone();
+ fqSt(FQS.F.length?`${FQS.F.length} царай оллоо. Буруу олдсоныг дээр нь дарж хасаарай, дутсан хүний царайны төв дээр дарж нэмээрэй.`:'Царай олдсонгүй. Зураг дээр хүн бүрийн царайны төв дээр дарж нэмээрэй.');
+}
+async function fqPick(e){
+ if(!FQS.img||FQS.busy)return;const cv=$('fqpc'),r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*FQS.img.width,y=(e.clientY-r.top)/r.height*FQS.img.height;
+ const i=FQS.F.findIndex(f=>x>=f.x&&x<=f.x+f.w&&y>=f.y&&y<=f.y+f.h);
+ if(i>=0){FQS.F.splice(i,1);FQS.H.splice(i,1);fqDone();fqSt(`Царай хаслаа. Одоо ${FQS.F.length} хүн.`);return}
+ FQS.busy=true;fqUI();fqSt('Царай нэмж байна…');
+ try{await fqFace();const f=await FACEQR.at(FQS.img,x,y,FQS.sz);FQS.F.push(f);FQS.H.push(FACEQR.cut(FQS.img,f));fqSt(`Царай нэмлээ. Одоо ${FQS.F.length} хүн.`)}
+ catch(err){console.warn('FACEQR',err);fqSt('Энд царай нэмж чадсангүй. Царайны төв дээр дарна уу.')}
+ FQS.busy=false;fqUI();fqDone();
+}
+const fqName=ext=>`shine-jiliin-urilga-hamt-olon-${FQS.sc}.${ext}`;
+async function fqPng(){
+ fqUrl();const W=1080,H=fqH(),cv=document.createElement('canvas');cv.width=W;cv.height=H;
+ let ok=false;try{ok=fqPaint(cv.getContext('2d'),W,H,.6)}catch(e){console.warn('FACEQR',e)}
+ if(!ok){toast(FQS.url?'Зураг бэлдэж чадсангүй':TOO_LONG);return}
+ const b=await toBlob(cv);if(b&&await saveFile(fqName('png'),b))return;
+ overlay('Зургаа хадгалах','Зураг дээр удаан дарж (утсанд) эсвэл баруун товшоод (компьютерт) хадгална уу.',cv.toDataURL('image/png'));
+}
+async function fqVideo(){
+ if(FQS.rec||rec)return;fqUrl();if(!fqOpts()){toast(FQS.url?'Зураг бэлдэж чадсангүй':TOO_LONG);return}
+ const W=1080,H=fqH(),cv=document.createElement('canvas');cv.width=W;cv.height=H;
+ if(!cv.captureStream||typeof MediaRecorder==='undefined'){overlay('Видео','Энэ хөтөч видео бичих боломжгүй байна. Chrome, Edge эсвэл Safari-ийн шинэ хувилбараар оролдоорой.');return}
+ cv.setAttribute('aria-hidden','true');cv.style.cssText='position:fixed;left:-99999px;top:0;width:2px;height:2px;pointer-events:none';document.body.appendChild(cv);
+ const VT=['video/mp4;codecs=avc1.640028','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'],
+  AT=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+ const c=cv.getContext('2d'),D=LOOP*1000;let au=S.mus!=='none'&&!!SONG[S.mus]&&AU.init()?recAudio(S.mus):null,mr,stream,done,chunks=[],type='';
+ const mk=a=>{chunks=[];type=(a?AT:VT).find(t=>MediaRecorder.isTypeSupported(t))||'';const vs=cv.captureStream(30);stream=a?new MediaStream([...vs.getVideoTracks(),a.track]):vs;
+  mr=new MediaRecorder(stream,type?{mimeType:type,videoBitsPerSecond:8e6}:{videoBitsPerSecond:8e6});done=new Promise(r=>{mr.onstop=r});mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)}};
+ const fail=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());if(au)au.stop();cv.remove();FQS.rec=false;$('fqvid').textContent='Видео татах · 6 сек';fqRedraw();overlay('Видео','Видео бичиж эхэлж чадсангүй. Өөр хөтчөөр оролдоорой.')};
+ try{fqPaint(c,W,H,0);try{mk(au)}catch(e){if(!au)throw e;au.stop();au=null;mk(null)}}catch(e){fail();return}
+ FQS.rec=true;fqRedraw();const btn=$('fqvid');let t0=0,left=-1;
+ const step=()=>{if(!FQS.rec)return;const t=performance.now()-t0,u=Math.min(1,t/D);try{fqPaint(c,W,H,u)}catch(e){}const s=Math.max(0,Math.ceil((D-t)/1000));if(s!==left){left=s;btn.textContent=`Бичиж байна… ${s} с`}if(t<D+150)requestAnimationFrame(step)};
+ try{mr.start(500)}catch(e){fail();return}
+ if(au)au.go(LOOP);t0=performance.now();requestAnimationFrame(step);
+ await new Promise(r=>setTimeout(r,D+200));
+ mr.stop();await done;stream.getTracks().forEach(t=>t.stop());if(au)au.stop();cv.remove();FQS.rec=false;btn.textContent='Видео татах · 6 сек';fqRedraw();
+ const mt=mr.mimeType||type||'video/webm',ext=/mp4/.test(mt)?'mp4':'webm',blob=new Blob(chunks,{type:mt.split(';')[0]});
+ if(!blob.size){overlay('Видео','Видео бичигдсэнгүй. Хуудсаа нээлттэй байлгаад дахин оролдоорой.');return}
+ if(await saveFile(fqName(ext),blob))return;
+ overlay('Видеогоо хадгалах','Видео дээр хулганы баруун товчоор дарж хадгална уу. Утсанд хадгалагдахгүй бол компьютерээс татаарай.',null,null,URL.createObjectURL(blob));
+}
+function fqOpen(){
+ if(FQS.on)return;const d=$('fq');FQS.back=document.activeElement;
+ FQS.inr=[...document.body.children].filter(e=>e!==d&&e.id!=='toast'&&e.id!=='ov'&&e.tagName!=='SCRIPT'&&!e.inert&&!e.matches('[aria-live],[role=status]'));
+ for(const e of FQS.inr)e.inert=true;
+ d.hidden=false;FQS.on=true;FQS.t0=performance.now();fqUrl();fqUI();fqEd();$('fqh').focus({preventScroll:true});fqRedraw();
+ fqQR().then(()=>{fqUrl();fqRedraw()},()=>fqSt('Зохиомжийн файлыг ачаалж чадсангүй (интернэт?). Хуудсаа дахин ачаалаад оролдоорой.'));
+ fqFace().catch(()=>{}); /* царай таних санг урьдчилж ачаална */
+}
+function fqClose(){
+ if(!FQS.on)return;$('fq').hidden=true;FQS.on=false;cancelAnimationFrame(FQS.raf);FQS.raf=0;
+ for(const e of FQS.inr)e.inert=false;FQS.inr=[];const b=FQS.back;FQS.back=null;if(b&&b.isConnected&&b!==document.body)b.focus();
+}
+$('fqo').addEventListener('click',fqOpen);
+$('fqx').addEventListener('click',fqClose);
+$('fq').addEventListener('click',e=>{if(e.target===$('fq'))fqClose()});
+$('fqf').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';fqFile(f)});
+$('fqpc').addEventListener('click',fqPick);
+$('fqsz').addEventListener('input',e=>{FQS.sz=+e.target.value});
+$('fql').addEventListener('click',e=>{const b=e.target.closest('[data-fqrm]');if(!b||FQS.busy)return;const i=+b.dataset.fqrm;FQS.F.splice(i,1);FQS.H.splice(i,1);fqDone();fqSt(`Царай хаслаа. Одоо ${FQS.F.length} хүн.`);
+ const n=$('fql').querySelectorAll('button');(n[Math.min(i,n.length-1)]||$('fqf')).focus()});
+$('fqsc').addEventListener('click',e=>{const b=e.target.closest('[data-fqsc]');if(!b)return;FQS.sc=b.dataset.fqsc;fqUI();fqRedraw();$('fqsc').querySelector(`[data-fqsc="${FQS.sc}"]`).focus()});
+$('fqfm').addEventListener('click',e=>{const b=e.target.closest('[data-fqfm]');if(!b)return;FQS.fm=b.dataset.fqfm;fqUI();fqRedraw();$('fqfm').querySelector(`[data-fqfm="${FQS.fm}"]`).focus()});
+$('fqt').addEventListener('input',fqRedraw);$('fqsub').addEventListener('input',fqRedraw);
+$('fqpng').addEventListener('click',fqPng);$('fqvid').addEventListener('click',fqVideo);
+document.addEventListener('keydown',e=>{
+ if(!FQS.on||!$('ov').hidden)return;if(e.key==='Escape'){e.preventDefault();fqClose();return}if(e.key!=='Tab')return;
+ const f=[...$('fq').querySelectorAll('button,input,select,textarea,[href],[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&!x.hidden&&x.offsetParent!==null);if(!f.length)return;
+ const a=f[0],z=f[f.length-1];if(e.shiftKey&&(document.activeElement===a||document.activeElement===$('fqh'))){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
+/* @@face-end */
 /* ---------- every guest at once: one ZIP of PNGs ---------- */
 let allBusy=false;
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();

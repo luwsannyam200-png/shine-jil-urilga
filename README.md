@@ -97,6 +97,7 @@ https://claude.ai/artifact/…#u0000…  →  https://<таны-нэр>.github.i
 | `tatah-qr-ar` | AR горим асаалттай QR татсан (`tatah-qr`-ээс гадна тусад нь) |
 | `gacuur-torol/<төрөл>`, `gacuur-ongo/<өнгө>` | Урилгын гацуурын төрөл (classic, spiral, neon…) ба өнгө (pinkgold, ice…) сонгосон |
 | `hamtran-holboos`, `hamtran-holboos-huulah`, `hamtran-kod-huulah`, `hamtran-shine-kod`, `hamtran-neesen` | Хамтран зохион байгуулах: холбоос үүсгэсэн, холбоос / нууц код хуулсан, шинэ код үүсгэсэн, ирсэн хөтөлбөрийг нээсэн |
+| `hamt-zurag-neeh`, `hamt-zurag-tatah`, `hamt-zurag-video` | «Хамт олны зургаар QR-тэй зураг»: цонх нээсэн, PNG татсан, видео татсан |
 | `holboos-huulah`, `tekst-huulah` | Холбоос, мессеж хуулсан |
 | `zagvar-…` | Татсан урилгын загвар (жишээ нь `zagvar-trans-truck`) |
 | `zochin-oorooo-hiih` | Зочин «Өөрөө урилга хийх» дарсан |
@@ -108,3 +109,7 @@ https://claude.ai/artifact/…#u0000…  →  https://<таны-нэр>.github.i
 Artifact-ын `audio/*.mp3` файлууд; build үед `site/audio/` руу хуулагдана. Бүгд нийтийн өмч:
 - Grieg (Morning, In the Hall of the Mountain King), Tchaikovsky (March) — Czech National Symphony Orchestra, Musopen 2012 (Public Domain Mark), archive.org/details/MusopenCollectionAsFlac
 - Tchaikovsky (Trepak) — U.S. Marine Band «The President's Own» (АНУ-ын засгийн газрын бүтээл), archive.org/details/TrepakFromTheNutcracker
+
+## Царай таних (`src/face/`)
+
+«Хамт олны зургаар QR-тэй зураг» функцийн файлууд; build үед `site/face/` руу хуулагдана. `face-api.js` нь npm `@vladmandic/face-api@1.7.15` `dist/face-api.js`-тэй (лицензийн 4 мөрийн толгойгоос бусад нь) байт бүрээрээ ижил. MIT / Apache 2.0, лиценз `face/LICENSES.txt`-д. Зураг, царай хөтчөөс гадагш явахгүй; сайт дээр CDN нөөц ашиглахгүй.
