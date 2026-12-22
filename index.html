@@ -109,7 +109,7 @@ html.home main.app,html.viewing .home{display:none}
 .hd1{background:var(--gi);color:var(--g);box-shadow:0 18px 40px -22px rgba(0,0,0,.55)}.hd1 svg{background:var(--g);color:var(--gi)}
 .hd2{background:color-mix(in srgb,var(--gi) 12%,transparent);color:var(--gi);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--gi) 50%,transparent)}.hd2 svg{background:color-mix(in srgb,var(--gi) 18%,transparent)}
 .hdoor:hover{filter:brightness(1.04)}#home .link{color:var(--gi);margin-top:14px}
-.qonly{display:none}.panel.qfast .qonly{display:block}.panel.qfast .qhide{display:none}
+.qonly{display:none}.panel.qfast .qonly{display:block}.panel.qfast .qhide{display:none}.qev{margin-bottom:24px}#qevh{margin-bottom:12px}
 #qmode{margin:-14px 0 10px;min-height:44px}
 .nav .btn[disabled]{opacity:.4;cursor:default}
 .final{display:grid;gap:10px;margin-top:22px}
@@ -458,6 +458,10 @@ input[aria-invalid=true]{border-color:#d1123f;box-shadow:0 0 0 1.5px #d1123f}
     </section>
 
     <section class="step" hidden>
+      <h2 class="qonly" id="qevh">Ямар баярт урих вэ?</h2>
+      <div class="qonly qev" role="group" aria-labelledby="qevh">
+        <div class="chips" id="qevs" data-k="ev"></div>
+      </div>
       <h2>Ямар загвартай байх вэ?</h2>
       <p class="hint">Арын зураг, чимэглэл солигдоно — бичсэн текст тань хэвээр үлдэнэ.</p>
       <div class="grid thumbs" id="sts" data-k="st"></div>
@@ -8131,6 +8135,7 @@ const PG=(()=>{
 
 function build(){
  $('evs').innerHTML=EV.map(e=>`<button type="button" class="opt" data-v="${e.id}"><b>${e.n}<span class="sr">,</span></b><span>${e.d}</span></button>`).join('');
+ $('qevs').innerHTML=[['friends'],['work','Байгууллага'],['fam'],['class'],['kids']].map(([i,n])=>chip(i,n||byId(EV,i).n)).join('');
  $('sts').innerHTML=STYN.filter(s=>PROF_ON||s.id!=='prof').map(s=>`<button type="button" class="opt" data-v="${s.id}"><canvas width="216" height="384" aria-hidden="true"></canvas><b>${s.n}</b></button>`).join('');
  $('fms').innerHTML=FMN.map(f=>chip(f.id,f.n)).join('');
  $('pals').innerHTML=PAL.map(p=>`<button type="button" class="opt" data-v="${p.id}"><span class="dots"><i style="background:${p.bg}"></i><i style="background:${p.ac}"></i><i style="background:${p.b2}"></i></span><b>${p.n}</b></button>`).join('');
@@ -8167,7 +8172,7 @@ function qrPanel(){
  const it=S.stk.find(i=>i.k==='qr');if(it)$('qsz').value=it.z;
 }
 function sync(){
- const on={evs:S.ev,sts:S.st,fms:S.fm,pals:S.pal,fonts:S.font,tones:S.tone,dress:S.dress,pres:S.pre,gch:String(S.gi),qrs:S.qr,muss:S.mus,vehs:S.veh,vms:S.vm,scs:S.sc,cgs:cgOf(S),gns:String(S.gn),tts:S.tt,tcs:S.tc,inks:S.ink,secs:S.sec,mmrs:S.mmR,mmls:String(S.mmL)};
+ const on={evs:S.ev,qevs:S.ev,sts:S.st,fms:S.fm,pals:S.pal,fonts:S.font,tones:S.tone,dress:S.dress,pres:S.pre,gch:String(S.gi),qrs:S.qr,muss:S.mus,vehs:S.veh,vms:S.vm,scs:S.sc,cgs:cgOf(S),gns:String(S.gn),tts:S.tt,tcs:S.tc,inks:S.ink,secs:S.sec,mmrs:S.mmR,mmls:String(S.mmL)};
  {const ci=$('inkc'),cv=S.ink||byId(PAL,S.pal).ink;if(ci.value!==cv)ci.value=cv}
  {const vm=$('vmus');if(vm&&vm.value!==S.mus)vm.value=S.mus}
  for(const [id,v] of Object.entries(on))for(const b of $(id).children)b.setAttribute('aria-pressed',String(b.dataset.v===v));
@@ -8183,7 +8188,7 @@ function sync(){
  PP.list();PP.run();$('vehw').hidden=S.st!=='trans';$('secw').hidden=S.st!=='prof';$('treew').hidden=!hasTree(S.st);$('sc2h').hidden=!is2(S.st);if(!$('treew').hidden)tThumbs();
  const qi=QS.indexOf(S.step),qk=S.qs&&qi>=0;$('panel').classList.toggle('qfast',S.qs);for(const b of $('steps').children)b.hidden=S.qs&&!QS.includes(+b.dataset.s);
  $('qmode').textContent=S.qs?'Нарийвчлан тохируулах (бүх 8 алхам) →':'Хурдан горим (3 алхам)';homeUI();
- $('stepn').textContent=qk?`${qi+1}/3 · ${$('steps').children[S.step].textContent}`:`${S.step+1}/${NS} · ${$('steps').children[S.step].textContent}`;
+ $('stepn').textContent=qk?`${qi+1}/3 · ${qi?$('steps').children[S.step].textContent:'Баяр, загвар'}`:`${S.step+1}/${NS} · ${$('steps').children[S.step].textContent}`;
  {const n=guests().length,b=$('dlall');b.hidden=$('dlallh').hidden=n<2;if(!allBusy)b.textContent=`Бүх зочны урилгыг татах (${n})`}
  $('bar').style.width=((qk?(qi+1)/3:(S.step+1)/NS)*100)+'%';$('prev').disabled=qk?qi===0:S.step===0;$('next').hidden=S.step===NS-1;
  const cv=$('cv'),ed=editable();if(!ed)sel=-1;cv.classList.toggle('edit',ed);cv.tabIndex=ed?0:-1;
@@ -8277,7 +8282,7 @@ function go(i){
  S.step=Math.max(0,Math.min(NS-1,i));if(S.qs&&!QS.includes(S.step))S.qs=false;sync();draw();
  if(!$('home').hidden){scrollTo(0,0);$('homeh').focus({preventScroll:true});return}
  const p=$('panel');if(p.getBoundingClientRect().top<0)p.scrollIntoView({block:'start',behavior:RM.matches?'auto':'smooth'});
- const h=p.querySelector('.step:not([hidden])>h2');if(h&&S.pm!=='pg'&&!VW.on&&$('ov').hidden){h.tabIndex=-1;h.focus({preventScroll:true})}
+ const h=[...p.querySelectorAll('.step:not([hidden])>h2')].find(x=>x.offsetParent);if(h&&S.pm!=='pg'&&!VW.on&&$('ov').hidden){h.tabIndex=-1;h.focus({preventScroll:true})}
 }
 /* toast: хоосолж байгаад дараагийн кадрт бичнэ — дэлгэц уншигч дахин зарлана; алдааны мессеж удаан харагдана */
 let tt=0,tRaf=0;const TERR=/чадсангүй|алдаа|буруу|дутуу|бүрэн биш|боломжгүй|дэмжихгүй|ажиллахгүй|хэт урт|бичнэ үү|оруулна уу|оролдоорой|ачаалагдсангүй/i;
