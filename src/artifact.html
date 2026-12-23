@@ -72,7 +72,7 @@ h3{font-size:15px;line-height:1.3;margin:22px 0 10px}
 label{display:grid;gap:6px;font-weight:600;font-size:14px;margin-bottom:14px}
 input,textarea{font:16px/1.45 Montserrat,sans-serif;color:var(--ink);background:var(--soft);border:1.5px solid light-dark(#827f91,#7a7789);border-radius:12px;padding:11px 13px;width:100%;min-height:46px}
 :root input[aria-invalid=true]{border-color:light-dark(#d1123f,#ff7a8f);box-shadow:0 0 0 1.5px light-dark(#d1123f,#ff7a8f)}:root .chip.zero{opacity:1;color:var(--mut);border-style:dashed}
-.fhelp{display:block;margin:-8px 0 14px;font-size:13px;line-height:1.35;color:var(--mut)}.row{align-items:start}
+.fhelp{display:block;margin:-8px 0 14px;font-size:13px;line-height:1.35;color:var(--mut)}.fhelp.on{color:var(--ink);font-weight:600}.plw{margin:0;color:var(--ink);font-weight:600}.plw .link{margin:0 0 0 4px;color:var(--ink)}.row{align-items:start}
 textarea{resize:vertical}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:0 12px}
 .add{display:flex;gap:8px;margin-top:10px}
@@ -179,7 +179,7 @@ html.viewing .vw{display:block}html.viewing body>header,html.viewing main,html.v
 .vtop{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
 .vtop>*{pointer-events:auto}.vtop #vsnd{margin-left:auto}
 .vb{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.13);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:700 14px/1.2 Montserrat,sans-serif;text-decoration:none;cursor:pointer}
-.vb:hover{background:rgba(255,255,255,.22)}
+.vb:hover{background:rgba(255,255,255,.22)}.vb svg{width:16px;height:16px;flex:none;margin:0 5px 0 -3px}
 .vintro{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:6px;padding:0 20px;text-align:center;pointer-events:none}
 .vintro>*{pointer-events:auto}
 .vto{margin:0;font-weight:600;font-size:16px;opacity:.92}
@@ -528,7 +528,7 @@ input[aria-invalid=true]{border-color:#d1123f;box-shadow:0 0 0 1.5px #d1123f}
         <label>Огноо<input type="date" id="date"></label>
         <div><label>Эхлэх цаг<input id="time" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="19:00" aria-describedby="time-h"></label><small class="fhelp" id="time-h">24 цагаар, жишээ нь 19:00 эсвэл 1900</small></div>
       </div>
-      <label>Газар<input id="place" autocomplete="off"></label>
+      <div><label>Газрын нэр<input id="place" autocomplete="off" placeholder="Жишээ: Цагаан танхим" aria-describedby="place-h"></label><small class="fhelp" id="place-h">Урилга дээр зөвхөн энэ нэр гарна. Холбоосоо доор тусад нь тавина.</small></div>
       <label>Хаяг, нэмэлт тайлбар<input id="addr" autocomplete="off"></label>
       <div id="gmh"><div class="gmw" id="gmw" role="group" aria-labelledby="gmt">
         <b id="gmt">Google Maps дээрх байршил</b>
@@ -642,6 +642,7 @@ input[aria-invalid=true]{border-color:#d1123f;box-shadow:0 0 0 1.5px #d1123f}
         <button type="button" class="link" id="sendr" hidden>Илгээсэн тэмдэглэгээг арилгах</button>
       </div>
       <div class="final">
+        <p class="hint plw" id="plw" hidden>Урилга дээр газрын нэр алга байна. <button type="button" class="link" id="plg">Нэрээ бичих</button></p>
         <button type="button" class="btn primary big" id="dl2">Урилгыг зураг болгож татах</button>
         <button type="button" class="btn big" id="vid2">Видео татах · 6 сек</button>
         <label class="vmus">Видеоны хөгжим<select id="vmus"></select></label>
@@ -827,7 +828,7 @@ input[aria-invalid=true]{border-color:#d1123f;box-shadow:0 0 0 1.5px #d1123f}
     <button type="button" class="vb" id="vflip">Ар талыг харах</button>
     <button type="button" class="vb" id="vcalb" aria-expanded="false" aria-controls="vcalm">Календарт нэмэх</button>
     <span class="vcm" id="vcalm" role="group" aria-label="Календарь сонгох" hidden><a class="vb" id="vcal" target="_blank" rel="noopener">Google Calendar<span class="sr"> (шинэ цонхонд)</span></a><button type="button" class="vb" id="vics">Apple / Outlook (.ics)</button></span>
-    <a class="vb" id="vmap" target="_blank" rel="noopener">Байршил<span class="sr"> (шинэ цонхонд)</span></a>
+    <a class="vb" id="vmap" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg>Байршил<span class="sr"> (шинэ цонхонд)</span></a>
     <a class="vb" id="vtel"></a>
     <a class="vb" id="vvoice" target="_blank" rel="noopener">Мэндчилгээ сонсох</a>
     <button type="button" class="vb" id="vagain">Дахин нээх</button>
@@ -1557,10 +1558,19 @@ function divider(c,x,y,h,P){
  c.strokeStyle=rgba(P.ink,.35);c.lineWidth=Math.max(1.5,h*.09);c.beginPath();c.moveTo(x-h*2.1,y);c.lineTo(x-h*7,y);c.moveTo(x+h*2.1,y);c.lineTo(x+h*7,y);c.stroke();
  dia(c,x,y,h*.55,P.ac);dia(c,x-h*1.35,y,h*.28,rgba(P.ink,.6));dia(c,x+h*1.35,y,h*.28,rgba(P.ink,.6));
 }
+/* Зочны урилга дээрх газрын нэр: зүү, тасархай зураас нь дарж болдгийг илтгэнэ. Татдаг зураг, видео дээр гарахгүй */
+const PINP='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z';
+function pinLn(c,x,y,w,px,first){
+ c.save();c.strokeStyle=c.fillStyle;c.globalAlpha=.75;c.lineWidth=Math.max(2,px*.07);c.setLineDash([px*.2,px*.16]);c.beginPath();c.moveTo(x,y+px*.68);c.lineTo(x+w,y+px*.68);c.stroke();
+ if(first){const k=px*1.12/24;c.globalAlpha=1;c.translate(x-px*1.2,y-px*.62);c.scale(k,k);c.fill(new Path2D(PINP))}
+ c.restore();
+}
+/* o.pin: газрын нэр (нэргүй бол хаяг) дээр зүү тавьж, дарах хэсгийг нь rects-д pl гэж тэмдэглэнэ */
 function words(c,W,b,s0,P,o){
  const ik=inkOk(s0.ink);if(ik)P={...P,ink:ik};const halo=ik?(lum(ik)>140?'rgba(0,0,0,.55)':'rgba(255,255,255,.7)'):'';
  const T=byId(FONTS,s0.font),d=pd(s0.date),rv=pd(s0.rsvp);
  const ink=a=>rgba(P.ink,a),M=w=>px=>`${w} ${px}px Montserrat, sans-serif`,TF=px=>`${T.w} ${px}px "${T.f}", Montserrat, sans-serif`;
+ const pk=!o.pin?0:String(s0.place||'').trim()||!String(s0.addr||'').trim()?1:2;
  const sm=b.h<800||isS(s0.st),rs=rv?`${md(rv)} хүртэл хариу өгнө үү${s0.phone?' · '+s0.phone:''}`:(s0.phone?'Хариу өгөх утас: '+s0.phone:'');
  const it=[
   {t:toLine(s0,o.guest),f:M(600),z:36,l:1.3,c:ink(.92),g:16},
@@ -1570,8 +1580,8 @@ function words(c,W,b,s0,P,o){
   {dv:1,z:22,g:34},
   {t:d?md(d):'',f:M(700),z:46,l:1.2,c:P.ink,g:6},
   {t:[d?WD[d.getDay()]+' гараг':'',s0.time?s0.time+' цагаас':''].filter(Boolean).join(' · '),f:M(600),z:32,l:1.3,c:ink(.92),g:20},
-  {t:s0.place,f:M(700),z:34,l:1.3,c:P.ink,g:4},
-  {t:s0.addr,f:M(400),z:29,l:1.35,c:ink(.86),g:24},
+  {t:pk===1&&!String(s0.place||'').trim()?'Байршлыг харах':s0.place,f:M(700),z:34,l:1.3,c:P.ink,g:String(s0.addr||'').trim()?4:22,pl:1},
+  {t:s0.addr,f:M(400),z:29,l:1.35,c:ink(.86),g:24,pl:2},
   {t:s0.dress&&!sm?'Хувцаслалт: '+s0.dress:'',f:M(500),z:28,l:1.35,c:ink(.9),g:4},
   {t:sm?'':s0.prog.join(' · '),f:M(500),z:28,l:1.35,c:ink(.9),g:22},
   {t:rs,f:M(500),z:26,l:1.35,c:ink(.86),g:28},
@@ -1602,7 +1612,9 @@ function words(c,W,b,s0,P,o){
   c.font=i.f(i.z*s);
   if(i.yr){c.fillStyle=P.sh;c.fillText(i.lines[0],W/2+i.z*s*.03,y+i.lh/2+i.z*s*.045)}
   if(halo&&!i.yr){c.shadowColor=halo;c.shadowBlur=Math.max(6,i.z*s*.32)}
-  c.fillStyle=i.c;let yy=y;const m=mtm(c);for(const L of i.lines){c.fillText(L,W/2,yy+i.lh/2);const lw=mtw(c,m,L);rects.push({x:W/2-lw/2,y:yy,w:lw,h:i.lh});yy+=i.lh}
+  c.fillStyle=i.c;let yy=y;const m=mtm(c);
+  if(pk&&i.pl){const px=i.z*s;for(const L of i.lines){const lw=mtw(c,m,L),f=i.pl===pk&&yy===y,dx=f?px*.48:0;c.fillText(L,W/2+dx,yy+i.lh/2);if(i.pl===pk)pinLn(c,W/2+dx-lw/2,yy+i.lh/2,lw,px,f);rects.push({x:W/2-lw/2-dx,y:yy,w:lw+dx*2,h:i.lh,pl:1});yy+=i.lh}}
+  else for(const L of i.lines){c.fillText(L,W/2,yy+i.lh/2);const lw=mtw(c,m,L);rects.push({x:W/2-lw/2,y:yy,w:lw,h:i.lh});yy+=i.lh}
   c.shadowColor='rgba(0,0,0,0)';c.shadowBlur=0;
   y+=i.h+i.g*s;
  }
@@ -6879,6 +6891,22 @@ const gmZip=u=>{u=String(u||'').trim();let z=u;try{if(u.startsWith(GMA))z='\x01'
 /* Google Maps-аас хайх үг. «Манай гэрт», «Манайд» гэж хайвал өөр газар олдох тул зөвхөн хаягаар хайна («Манай «Хаан» ресторан» — нэртэй бол нэрээр нь) */
 const gmFind=V=>{let p=String(V.place||'').trim();const a=String(V.addr||'').trim(),m=/^манай(?:д|х|хаар)?(?:[\s,.!]+([^]*))?$/i.exec(p);
  if(m)p=/[«"“„A-ZА-ЯЁӨҮ\d]/.test(m[1]||'')?m[1]:'';return [p,a].filter(Boolean).join(', ')};
+/* Бичвэр доторх (урилга дээр бичигдэх ёсгүй) холбоос → {i,n: байрлал, урт; r: gmRead-ийн хариу} | null. Газрын зургийн холбоос түрүүлнэ.
+   Өөр сайтын холбоосыг байршил сонгоогүй (has=0) үед л авна: газрын нэрэнд байвал, эсвэл хаягийн мөр бүхэлдээ холбоос бол */
+function gmAt(v,k,has){
+ v=String(v||'');let e=null,o=null,m;const re=/(?:https?:\/\/|maps\.app\.goo\.gl|goo\.gl\/maps|maps\.google\.[a-z.]+\/|(?:www\.)?google\.[a-z.]+\/maps)\S*/ig;
+ while(m=re.exec(v)){const r=gmRead(m[0]);if(!r)continue;const a={i:m.index,n:m[0].length,r};if(r.m)return a;if(r.e)e=e||a;else if(r.o&&!has&&(k==='place'||m[0]===v.trim()))o=o||a}
+ return e||o||(!has&&gmLL(v,1)?{i:0,n:v.length,r:gmRead(v)}:null);   /* «47.91887, 106.91702» гэж дан координат бичсэн бол ч байршил */
+}
+const gmRest=(v,a)=>(v.slice(0,a.i).replace(/[\s([<«“„:,;–—-]+$/,'')+' '+v.slice(a.i+a.n).replace(/^[\s)\]>»”:,;.–—-]+/,'')).replace(/\s+/g,' ').trim().replace(/^(байршил|байрлал|газрын зураг|хаяг|холбоос|линк|link|maps?|google maps|location|address)$/i,'');
+/* «Газрын нэр», «Хаяг» мөрөнд орчихсон холбоосыг салгаж «Байршил»-д хийнэ: урилга дээр холбоос биш, зөвхөн нэр гарна.
+   Хадгалагдсан урилга, өмнө нь илгээсэн холбоос (unpack) хоёуланд. → салгасан тоо */
+function gmCut(V){
+ let c=0;for(const k of ['place','addr'])for(let j=0;j<4;j++){const has=!!safeUrl(String(V.qrMap||'').trim()),a=gmAt(V[k],k,has);if(!a)break;
+  c++;V[k]=gmRest(V[k],a);if(a.r.u&&!has)V.qrMap=a.r.u;if(k==='place'&&!V.place&&a.r.n)V.place=a.r.n}
+ if(c&&V.addr&&V.addr===fresh().addr)V.addr='';   /* жишээ хаяг жинхэнэ байршилтай хамт гарч зочныг төөрүүлэхгүй */
+ return c;
+}
 const mapLn=V=>{const u=safeUrl(String(V.qrMap||'').trim());return u?'Газрын зураг: '+u:''};
 const whenOf=()=>{const d=pd(S.date);return [d?md(d)+', '+WD[d.getDay()]+' гараг':'',hhmm(S.time)?hhmm(S.time)+' цагаас':''].filter(Boolean).join(', ')};
 const smsMsg=g=>`Сайн байна уу! Урилгыг тань хүлээн авлаа. ${g?g+' ирнэ ээ.':'Би ирнэ ээ.'}`;
@@ -8639,11 +8667,14 @@ function gmUI(){
  const w=$('gmw'),h=$(S.step===5&&S.qr==='map'?'qmapl':'gmh'),tx=(e,t)=>{if(e.textContent!==t)e.textContent=t};if(w.parentNode!==h)h.append(w);
  if(gmSt!==S.step){gmSt=S.step;gmN=null}
  const f=gmFind({place:gmSm('place')?'':S.place,addr:gmSm('addr')?'':S.addr}),o=f?GMQ+encodeURIComponent(f):GMB;if($('gmo').getAttribute('href')!==o)$('gmo').href=o;
+ {const h=$('place-h'),need=!!safeUrl(S.qrMap.trim())&&!S.place.trim();tx(h,need?'Газрын нэрээ энд бичээрэй. Урилга дээр холбоос биш, энэ нэр гарна.':'Урилга дээр зөвхөн энэ нэр гарна. Холбоосоо доор тусад нь тавина.');h.classList.toggle('on',need);$('plw').hidden=!need}
  if(gmT)return;
  const v=S.qrMap.trim(),u=safeUrl(v);if(gmN&&gmN.v!==v)gmN=null;
  let [c,t]=v?gmSay(u?gmRead(v):null):['',gmFind(S)?'Холбоос тавиагүй бол зочны «Байршил» товч бичсэн хаягаар чинь хайна.':'Холбоос тавиагүй бол зочинд «Байршил» товч гарахгүй.'];
  const iv=c==='bad';if(gmN){t=gmN.t;c=gmN.c||''}   /* iv — талбарт байгаа утга өөрөө буруу */
- if(c==='ok'&&S.addr.trim()&&gmSm('addr'))t+=gmSm('place')?' Газар, хаягийн мөр жишээ хэвээрээ байна, өөрийнхөөрөө солиорой.':' Хаягийн мөр жишээ хэвээрээ байна, өөрийнхөөрөө солиорой.';
+ if(c==='ok'){if(!S.place.trim())t+=S.step===5?' «Хэзээ, хаана» алхамд газрын нэрээ бичээрэй.':' Дээд талд газрын нэрээ бичээрэй.';else if(gmSm('place'))t+=` Урилга дээр «${S.place.trim()}» гэж гарч байна, өөр газар бол нэрийг нь солиорой.`;
+  else if(/^[^.]*\.$/.test(t))t+=' Холбоос урилга дээр бичигдэхгүй, зочин газрын нэр дээр дарж нээнэ.';
+  if(S.addr.trim()&&gmSm('addr'))t+=' Хаягийн мөр жишээ хэвээрээ байна.'}
  tx($('gms'),t);$('gms').className='gms'+(c?' '+c:'');if(iv||(c==='bad'&&!v))$('qrMap').setAttribute('aria-invalid','true');else $('qrMap').removeAttribute('aria-invalid');
  $('gma').hidden=!u||iv;if(u)$('gmc').href=u;else $('gmc').removeAttribute('href');
 }
@@ -8652,13 +8683,16 @@ const gmSay=(r,f)=>!r?['bad','Энэ нь байршлын холбоос биш
  :r.o?['ok','✓ Холбоос орлоо. Google Maps-ийн холбоос биш тул зочин «Байршил» дээр дарахад энэ хуудас нээгдэнэ.']
  :r.s?['ok',`✓ Холбоос орлоо. Энэ нь нэг цэг биш, «${r.s}» гэсэн хайлт нээнэ.`]
  :r.v?['ok','✓ Байршил орлоо. Гэхдээ энэ холбоос газрын зургийн голыг заадаг тул яг цэгээ заах бол газар дээрээ дарж «Хуваалцах» холбоосыг нь хуулаарай.']
- :['ok',`✓ Байршил орлоо${f?', газрын нэрийг холбоосоос бөглөлөө':''}. Зочин «Байршил» дээр дарахад яг энэ газар нээгдэнэ.`];
+ :['ok',`✓ Байршил орлоо${f?', газрын нэрийг холбоосоос бөглөлөө':''}.`];
 /* Буулгасан зүйлийг байршил болгоно. «Газар», «Хаяг» хоосон, жишээгээрээ эсвэл өмнөх холбоосоос бөглөгдсөн бол холбоостой ирсэн нэр, хаягаар бөглөнө
-   (rep: нүдээ бүтэн сонгоод буулгасан). Хүний өөрийн бичсэнийг хөндөхгүй */
-function gmTake(r,rep){
- let f='';if(r.e){if(gmSay(gmRead(S.qrMap))[0]==='bad')S.qrMap=''}else{S.qrMap=r.u;if(r.n&&(rep||gmFr('place'))){f=S.place=r.n;if(gmFr('addr'))S.addr=(r.a||'').slice(0,200);gmAu={place:S.place,addr:S.addr}}}
+   (rep: нүдээ бүтэн сонгоод буулгасан). Хүний өөрийн бичсэнийг хөндөхгүй. Холбоос тавьсан бол жишээ хаяг, холбоос буулгасан (id) нүдний жишээ нэр
+   зочинд буруу мэдээлэл болох тул арилгана */
+function gmTake(r,rep,id){
+ let f='',x='';if(r.e){if(gmSay(gmRead(S.qrMap))[0]==='bad')S.qrMap=''}else{S.qrMap=r.u;
+  if(r.n&&(rep||gmFr('place'))){f=S.place=r.n;if(gmFr('addr'))S.addr=(r.a||'').slice(0,200);gmAu={place:S.place,addr:S.addr}}
+  else{if(id==='place'&&gmSm('place'))S.place='';if(id==='addr'&&r.a&&gmFr('addr'))S.addr=r.a.slice(0,200);else if(S.addr.trim()&&gmSm('addr')){S.addr='';x=' Жишээ хаягийг хаслаа.'}}}
  if(!S.touched){S.touched=true;$('note').hidden=true}
- {const [c,t]=gmSay(r,f);gmN={v:S.qrMap.trim(),c,t:t+(r.e&&S.qrMap?' Өмнөх холбоос хэвээр байна.':'')}}
+ {const [c,t]=gmSay(r,f);gmN={v:S.qrMap.trim(),c,t:t+x+(r.e&&S.qrMap?' Өмнөх холбоос хэвээр байна.':'')}}
  sync();draw();
 }
 function theme(){
@@ -9067,7 +9101,7 @@ function unpack(b){
   V.date=dDec(u());V.rsvp=dDec(u());
   const fl=u();V.tEd=!!(fl&1);V.mEd=!!(fl&2);
   V.title=V.tEd?s():byId(EV,V.ev).t;V.msg=V.mEd?s():msgFor(V);
-  V.name=s();for(const k of TXT)V[k]=s();V.qrMap=gmUn(V.qrMap);
+  V.name=s();for(const k of TXT)V[k]=s();V.qrMap=gmUn(V.qrMap);gmCut(V);
   const np=u();if(np>40)return null;V.prog=[];for(let i=0;i<np;i++){const k=u();V.prog.push(k?PROG[k-1]||'':s())}V.prog=V.prog.filter(Boolean);
   const ns=u();if(ns>60)return null;V.stk=[];
   for(let i=0;i<ns;i++){const k=at(STK,u()),x=u()/1000,y=u()/1000,z=u(),ro=u()-180;V.stk.push({k,x:Math.min(1,x),y:Math.min(1,y),z:Math.min(600,z),r:ro})}
@@ -9378,16 +9412,18 @@ const mapUrl=V=>{const loc=gmFind(V);return safeUrl(String(V.qrMap||'').trim())|
 function cardLayers(V,k){
  const H=byId(FMN,V.fm).h,P=byId(PAL,V.pal),bg=document.createElement('canvas'),tx=document.createElement('canvas'),cv=document.createElement('canvas');
  const r=render(bg,V,{layer:'bg',k});tx.width=cv.width=bg.width;tx.height=cv.height=bg.height;
- const t=tx.getContext('2d');t.setTransform(k,0,0,k,0,0);words(t,1080,r.b,V,P,{});
+ const t=tx.getContext('2d');t.setTransform(k,0,0,k,0,0);const hit=words(t,1080,r.b,V,P,{pin:!!mapUrl(V)}).filter(q=>q.pl);
  for(const it of V.stk){t.save();t.translate(it.x*1080,it.y*H);t.rotate((it.r||0)*Math.PI/180);const s=it.z/200;t.scale(s,s);(SD[it.k]||SD.star)(t,P,0);t.restore()}
  const x=cv.getContext('2d'),fx=CFX.filter(f=>V.fx.includes(f));
- return {cv,live:isM(V.st)||fx.length>0,draw(u,still){
+ return {cv,hit,live:isM(V.st)||fx.length>0,draw(u,still){
   x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(bg,0,0);x.setTransform(k,0,0,k,0,0);
   if(isM(V.st))scene(x,V,P,H,still?VU:u,k);
   for(const f of fx){x.save();FX[f](x,1080,H,P,still?(SU[f]??u):u,r.b);x.restore()}
   x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(tx,0,0);x.setTransform(k,0,0,k,0,0);brand(x,26,H-44);x.setTransform(1,0,0,1,0,0)}};
 }
-function faceCanvas(V){const L=cardLayers(V,1);L.draw(VU,true);return L.cv}
+function faceCanvas(V){const L=cardLayers(V,1);L.draw(VU,true);L.cv.hit=L.hit;return L.cv}
+/* (x,y) — урилгын 1080 өргөнтэй зураг дээрх цэг: газрын нэр, хаяг дээр (хуруунд тохирох зайтай) байгаа эсэх */
+const onPl=(hit,x,y)=>(hit||[]).some(r=>x>r.x-60&&x<r.x+r.w+60&&y>r.y-44&&y<r.y+r.h+44);
 function backCanvas(V){
  const W=1080,H=byId(FMN,V.fm).h,cv=document.createElement('canvas');cv.width=W;cv.height=H;
  const c=cv.getContext('2d'),P=byId(PAL,V.pal),F=byId(FONTS,V.font),bg=mix(P.b2,'#ffffff',.55),ink=P.nt,acc=lum(P.bg)>170?P.ui:P.bg,R=rng(V.seed*7+11);
@@ -9397,19 +9433,20 @@ function backCanvas(V){
  c.strokeStyle=rgba(acc,.45);c.lineWidth=3;rr(c,44,124,W-88,H-248,26);c.stroke();
  const d=pd(V.date),rv=pd(V.rsvp),n=new Date(),today=new Date(n.getFullYear(),n.getMonth(),n.getDate()),days=d?Math.round((d-today)/864e5):null;
  const cd=days==null||days<0?'':days>1?`Уулзах өдөр хүртэл ${days} хоног`:days===1?'Маргааш уулзъя!':'Өнөөдөр уулзъя!';
- const sec=[['Хэзээ',[d?md(d)+', '+WD[d.getDay()]+' гараг':'',V.time?V.time+' цагаас':''].filter(Boolean).join('\n')],['Хаана',[V.place,V.addr].filter(x=>x.trim()).join('\n')],
+ const sec=[['Хэзээ',[d?md(d)+', '+WD[d.getDay()]+' гараг':'',V.time?V.time+' цагаас':''].filter(Boolean).join('\n')],['Хаана',[V.place,V.addr].filter(x=>x.trim()).join('\n')||(mapUrl(V)?'Байршлыг харах':'')],
   ['Хувцаслалт',V.dress],['Хөтөлбөр',V.prog.join(' · ')],['Хариу өгөх',[rv?md(rv)+' хүртэл':'',V.phone].filter(x=>x.trim()).join(' · ')],['Урьсан',V.host]].filter(x=>String(x[1]).trim());
  const M=w=>px=>`${w} ${px}px Montserrat, sans-serif`;
  const it=[{t:`${V.title} ${yearOf(V.date)}`.trim(),f:px=>`${F.w} ${px}px "${F.f}", Montserrat, sans-serif`,z:F.sz*.72,c:acc,g:22,l:1.1}];
  if(cd)it.push({t:cd,f:M(700),z:30,c:bg,g:52,l:1.2,pill:1});
- for(const [a,b] of sec)it.push({t:a,f:M(700),z:27,c:acc,g:8,l:1.2},{t:b,f:M(600),z:40,c:ink,g:40,l:1.3});
+ for(const [a,b] of sec)it.push({t:a,f:M(700),z:27,c:acc,g:8,l:1.2},{t:b,f:M(600),z:40,c:ink,g:40,l:1.3,pl:a==='Хаана'&&!!mapUrl(V)});cv.hit=[];
  const top=170,avail=H-340,mw=W*.78;
  const meas=s=>{let h=0;for(const i of it){c.font=i.f(i.z*s);i.lines=wrap(c,i.t,mw);i.lh=i.z*s*i.l;i.h=i.lines.length*i.lh+(i.pill?i.z*s*.9:0);h+=i.h+i.g*s}return h-it[it.length-1].g*s};
  let s=1.25,h=meas(s);while(s>.4&&h>avail){s-=.025;h=meas(s)}
  let y=top+Math.max(0,(avail-h)/2);c.textAlign='center';c.textBaseline='middle';
  for(const i of it){c.font=i.f(i.z*s);let yy=y;
   if(i.pill){const pw=Math.max(...i.lines.map(L=>c.measureText(L).width))+i.z*s*1.6;c.fillStyle=acc;rr(c,W/2-pw/2,y,pw,i.h,i.h/2);c.fill();yy+=i.z*s*.45}
-  c.fillStyle=i.c;for(const L of i.lines){c.fillText(L,W/2,yy+i.lh/2);yy+=i.lh}y+=i.h+i.g*s}
+  c.fillStyle=i.c;const px=i.z*s,nl=i.pl?wrap(c,V.place.trim()||i.t,mw).length:0;
+  i.lines.forEach((L,j)=>{const f=i.pl&&!j,dx=f?px*.48:0;c.fillText(L,W/2+dx,yy+i.lh/2);if(i.pl){const lw=c.measureText(L).width;if(j<nl)pinLn(c,W/2+dx-lw/2,yy+i.lh/2,lw,px,f);cv.hit.push({x:W/2-lw/2-dx,y:yy,w:lw+dx*2,h:i.lh})}yy+=i.lh});y+=i.h+i.g*s}
  return cv;
 }
 const vFonts=V=>{if(!document.fonts)return Promise.resolve();const F=byId(FONTS,V.font),t='Шинэ жил ӨөҮү 2027';
@@ -9443,7 +9480,9 @@ function Stage(V){
   st.fit=()=>{};
   on($('vflat'),'pointermove',e=>{const r=$('vflat').getBoundingClientRect();el.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*16+'deg');el.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*12+'deg')});
   on($('vflat'),'pointerleave',()=>{el.style.setProperty('--ry','0deg');el.style.setProperty('--rx','0deg')});
-  on($('vflat'),'click',()=>{if(el.classList.contains('in'))st.flip();else vOpen()});
+  const pl=e=>{const k=el.classList.contains('flip'),r=$(k?'vbi':'vfi').getBoundingClientRect();return onPl((k?back:face).hit,(e.clientX-r.left)/r.width*1080,(e.clientY-r.top)/r.height*H)};
+  on($('vflat'),'click',e=>{if(!el.classList.contains('in'))vOpen();else if(pl(e))$('vmap').click();else st.flip()});
+  on($('vflat'),'pointermove',e=>{$('vflat').style.cursor=el.classList.contains('in')&&pl(e)?'pointer':''});
  }
 
  function three(T,gf,back,LF){
@@ -9573,14 +9612,17 @@ function Stage(V){
   st.fit=fit;ro=new ResizeObserver(fit);ro.observe(cv);fit();camD=fitD;camY=fitY;
 
   // interaction
-  let dr=null,dYaw=0,dPit=0,hY=0,hP=0,yawB=0,fl=null;
+  let dr=null,dYaw=0,dPit=0,hY=0,hP=0,yawB=0,fl=null,mq=0;
+  /* дарсан цэг урилгын газрын нэр дээр байна уу: туяагаар аль талын зургийн хаана туссаныг олно */
+  const rc=new T.Raycaster(),nd=new T.Vector2(),fHit=live?LF.hit:gf().hit,plAt=e=>{if(!opened||fl)return false;const b=cv.getBoundingClientRect();nd.set((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2);rc.setFromCamera(nd,cam);const h=rc.intersectObjects([fM,bM],false)[0];return !!h&&!!h.uv&&onPl(h.object===fM?fHit:back.hit,h.uv.x*1080,(1-h.uv.y)*H)};
   const flip=dir=>{if(!opened)return;const from=yawB+dYaw;yawB+=(dir||1)*Math.PI;dYaw=0;fl={from,to:yawB,t:0};AU.whoosh()};
   on(cv,'pointerdown',e=>{dr={x:e.clientX,y:e.clientY,t:performance.now(),y0:dYaw,p0:dPit,moved:false};try{cv.setPointerCapture(e.pointerId)}catch(x){}});
   on(cv,'pointermove',e=>{const w=cv.clientWidth,h=cv.clientHeight;
    if(dr){const dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(Math.hypot(dx,dy)>6)dr.moved=true;dYaw=Math.max(-1.4,Math.min(1.4,dr.y0+dx/w*3.4));dPit=Math.max(-.5,Math.min(.5,dr.p0+dy/h*1.6))}
-   else if(e.pointerType==='mouse'){hY=(e.clientX/w-.5)*.32;hP=(e.clientY/h-.5)*.22}});
-  on(cv,'pointerup',()=>{if(!dr)return;const tap=!dr.moved&&performance.now()-dr.t<450;dr=null;
-   if(tap){if(opened)flip(1);else if(ot<0)vOpen()}else if(opened&&Math.abs(dYaw)>.85)flip(Math.sign(dYaw))});
+   else if(e.pointerType==='mouse'){hY=(e.clientX/w-.5)*.32;hP=(e.clientY/h-.5)*.22;cv.style.cursor=plAt(e)?'pointer':''}});
+  on(cv,'pointerup',e=>{if(!dr)return;const tap=!dr.moved&&performance.now()-dr.t<450;dr=null;
+   if(tap){if(plAt(e))mq=performance.now();else if(opened)flip(1);else if(ot<0)vOpen()}else if(opened&&Math.abs(dYaw)>.85)flip(Math.sign(dYaw))});
+  on(cv,'click',()=>{if(mq&&performance.now()-mq<900)$('vmap').click();mq=0});
   on(cv,'pointercancel',()=>{dr=null});on(cv,'pointerleave',()=>{hY=hP=0});
   st.flip=()=>flip(1);
 
@@ -9723,14 +9765,20 @@ for(const id of FIELDS)$(id).addEventListener('input',e=>{
  i.addEventListener('paste',e=>{const r=gmRead(clip(e));if(!r)return;e.preventDefault();stop();gmTake(r);pv=i.value;see()});
  i.addEventListener('input',e=>{const j=i.value.length-pv.length;pv=i.value;stop();if(j>7||/^insert(From|Repl)/.test(e.inputType||'')){read();see()}else gmT=setTimeout(()=>{gmT=0;gmUI()},700)});
  i.addEventListener('change',read);
- /* «Газар», «Хаяг» нүдэнд холбоос буулгасан ч байршил болгож авна */
- for(const id of ['place','addr']){const el=$(id);let p0='',own=0,v0='';const ok=()=>{p0=el.value;toast('Буулгасан байршлыг «Google Maps дээрх байршил» хэсэгт орууллаа')};
-  el.addEventListener('focus',()=>{p0=v0=el.value;own=!gmFr(id)});
-  /* газраа сольсон ч хуучин холбоос нь үлдвэл зочин буруу газар очно */
-  el.addEventListener('change',()=>{const u=S.qrMap.trim();if(!own||!u||el.value===v0)return;v0=el.value;const [c,t]=gmSay(gmRead(u));if(c==='ok'){gmN={v:u,c,t:t+' Газраа сольсон бол холбоосоо ч солиорой.'};gmUI()}});
-  el.addEventListener('paste',e=>{const r=gmRead(clip(e));if(!r||!r.m)return;e.preventDefault();gmTake(r,id==='place'&&el.selectionStart===0&&el.selectionEnd===el.value.length);ok()});
-  el.addEventListener('input',()=>{const v=el.value,j=v.length-p0.length,k=v.search(/https?:\/\/|maps\.app\.goo\.gl|goo\.gl\/maps|(www\.|maps\.)?google\.[a-z.]+\/maps/i);p0=v;if(j<12||k<0)return;
-   const r=gmRead(v);if(!r||!r.m)return;S[id]=v.slice(0,k).trim();gmTake({...r,n:''});ok()})}
+ /* «Газрын нэр», «Хаяг» нүдэнд холбоос орвол доорх хэсэгт шилжүүлж, хамт байсан бичвэрийг нь нүдэнд үлдээнэ */
+ for(const id of ['place','addr']){const el=$(id);let p0='',own=0,v0='',all=0;
+  const mine=t=>!!t.trim()&&t!==(gmDf||(gmDf=fresh()))[id]&&t!==gmAu[id]&&!gmAt(t,id);
+  const say=r=>{p0=v0=el.value;toast(r.e?gmSay(r)[1]:'Холбоосыг доорх Google Maps хэсэгт орууллаа.'+(S.place.trim()?'':' Газрын нэрээ бичээрэй.'))};
+  const cut=(pr,rep)=>{let a=gmAt(el.value,id,!!safeUrl(S.qrMap.trim()));if(!a)return false;const r=a.r;let t=gmRest(el.value,a);while(a=gmAt(t,id,1))t=gmRest(t,a);
+   S[id]=t||(mine(pr)?pr:'');gmTake(r,rep&&!t,id);say(r);return true};
+  el.addEventListener('focus',()=>{p0=v0=el.value;own=!gmFr(id)});el.addEventListener('beforeinput',()=>{p0=el.value});
+  el.addEventListener('change',()=>{if(cut(v0))return;
+   /* газраа сольсон ч хуучин холбоос нь үлдвэл зочин буруу газар очно */
+   const u=S.qrMap.trim();if(!own||!u||el.value===v0)return;v0=el.value;const [c,t]=gmSay(gmRead(u));if(c==='ok'){gmN={v:u,c,t:t+' Газраа сольсон бол холбоосоо ч солиорой.'};gmUI()}});
+  /* Google Maps-ийн «Хуваалцах» бичвэр: нэр, хаяг, холбоос тус тусын мөрөнд */
+  el.addEventListener('paste',e=>{all=id==='place'&&el.selectionStart===0&&el.selectionEnd===el.value.length;const c=clip(e).trim(),r=/\n/.test(c)?gmRead(c):null;if(!r||!r.m)return;e.preventDefault();gmTake(r,all,id);all=0;say(r)});
+  el.addEventListener('input',e=>{const pr=p0,j=el.value.length-pr.length,rep=all;p0=el.value;all=0;if(j>7||/^insert(From|Repl)/.test(e.inputType||'')||(e.inputType==='insertText'&&(e.data||'').length>7))cut(pr,rep)})}
+ $('plg').addEventListener('click',()=>{go(2);$('place').focus()});
  $('gmx').addEventListener('click',()=>{S.qrMap='';gmN=null;sync();draw();i.focus()});
  $('gmo').addEventListener('click',()=>{out=Date.now()});
  const back=()=>{const d=Date.now()-out;if(!out||d<600||document.visibilityState==='hidden')return;out=0;if(d>36e5||VW.on||S.pm==='pg'||!$('ov').hidden||!i.offsetParent)return;
@@ -9949,6 +9997,7 @@ function start(d){
  if(!DRESS.includes(S.dress))S.dress='';
  for(const k of FIELDS)if(typeof S[k]!=='string')S[k]='';
  if(S.qrMap.trim()&&!safeUrl(S.qrMap.trim())){const r=gmRead(S.qrMap);if(r&&r.m)S.qrMap=r.u}
+ const cut=gmCut(S);
  S.pm=S.pm==='pg'?'pg':'inv';S.pg=PG.valid(S.pg);S.time=hhmm(S.time)||S.time;
  S.fx=(Array.isArray(S.fx)?S.fx:['snow']).filter(f=>FXN.some(x=>x.id===f));
  S.stk=(Array.isArray(S.stk)?S.stk:[]).filter(i=>i&&(i.k==='qr'||STK.some(s=>s.id===i.k))&&[i.x,i.y,i.z].every(Number.isFinite)).map(i=>({k:i.k,x:i.x,y:i.y,z:i.z,r:+i.r||0}));
@@ -9957,6 +10006,7 @@ function start(d){
  const u=uLink();
  if(u&&!edOn&&openViewer(false))return;   /* зочин (#u): засварлагчийг хойшлуулж зөвхөн 3D үзэгчийг эхлүүлнэ; «Өөрөө урилга хийх» дарвал closeViewer→edBoot */
  const was=edOn;edBoot();
+ if(cut)toast(S.place.trim()?'Холбоосыг урилгаас салгаж, Google Maps хэсэгт орууллаа.':'Холбоосыг урилгаас салгалаа. «Хэзээ, хаана» алхамд газрын нэрээ бичээрэй.');
  if(u&&was)openViewer(VW.on&&VW.ed);
  PG.hash();
 }

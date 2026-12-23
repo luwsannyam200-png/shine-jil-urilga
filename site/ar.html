@@ -152,7 +152,7 @@ function unpackLite(b){try{
  const fxb=u(),fx=FXI.filter((f,i)=>fxb&(1<<i)),seed=u();
  const tm=u(),time=tm?`${p2(Math.floor((tm-1)/60)%24)}:${p2((tm-1)%60)}`:'',dn=u();u();
  const date=dn?new Date(Math.floor(dn/416)+2000,Math.floor(dn/32)%13-1,dn%32):null;
- const fl=u(),title=fl&1?s():(EVT[ev]||EVT[2]);if(fl&2)s();const name=s(),place=s();
+ const fl=u(),title=fl&1?s():(EVT[ev]||EVT[2]);if(fl&2)s();const name=s(),place=s().replace(/(?:https?:\/\/|maps\.app\.goo\.gl|goo\.gl\/maps)\S*/ig,' ').replace(/\s+/g,' ').trim(); /* хуучин урилгад газрын нэрийн оронд холбоос бичигдсэн бол харуулахгүй */
  const V={pal,palI:PALS[palI]?palI:0,pre,time,date,title,name,place,st,fx,seed,stk:[],veh:'truck',vm:'pickup',sc:'carry',sec:'edu',tt:'classic',tc:'classic',cg:'',fk:1,gn:1,pn:[]};
  try{for(let k=0;k<5;k++)s();
   const np=u();if(np>40)throw 0;for(let i=0;i<np;i++){if(!u())s()}
