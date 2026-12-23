@@ -79,7 +79,7 @@ textarea{resize:vertical}
 .add input{flex:1}
 .link{background:none;border:0;color:var(--mut);text-decoration:underline;font-weight:600;font-size:14px;padding:8px 0;min-height:44px;margin-right:16px}
 .nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line);position:sticky;bottom:0;z-index:3;background:var(--card);margin-inline:-6px;padding-inline:6px;padding-bottom:max(4px,env(safe-area-inset-bottom))}
-.step :is(input,textarea,select,button,a){scroll-margin-bottom:96px}
+.step :is(input,textarea,select,button,a,.gmf){scroll-margin-bottom:96px}
 html.home main.app,html.viewing .home{display:none}
 #home{max-width:1240px;margin:0 auto;padding:clamp(8px,3vw,32px) max(5vw,16px) 48px;color:var(--gi)}
 @media(max-width:899px){#home{padding-inline:16px}}
@@ -167,11 +167,11 @@ input[type=range]{padding:0;min-height:44px;background:none;border:0;accent-colo
  .stage #note,.stage .tools>:not(#pause){display:none}
  .stage .tools{position:absolute;right:8px;bottom:12px;z-index:1}
  #pause{width:40px;min-height:40px;padding:0;justify-content:center;border-radius:50%;background:color-mix(in srgb,var(--g) 75%,transparent)}#pause .pzt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#pause[aria-pressed=true] i{border-color:transparent;border-left-color:currentColor;border-width:6px 0 6px 10px}
- .panel,.step :is(input,textarea,select,button,a){scroll-margin-top:calc(38vh + 24px)}
+ .panel,.step :is(input,textarea,select,button,a,.gmf){scroll-margin-top:calc(38vh + 24px)}
  .steps{display:none}.stepn{display:block}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media(max-height:560px){.stage{position:relative;top:auto}.nav{position:static}.panel,.step :is(input,textarea,select,button,a){scroll-margin-top:12px;scroll-margin-bottom:12px}}@media(max-height:700px){#selbox{position:static}}
+@media(max-height:560px){.stage{position:relative;top:auto}.nav{position:static}.panel,.step :is(input,textarea,select,button,a,.gmf){scroll-margin-top:12px;scroll-margin-bottom:12px}}@media(max-height:700px){#selbox{position:static}}
 .vw{display:none;position:fixed;inset:0;z-index:20;overflow:hidden;color:#fff;background:radial-gradient(120% 75% at 50% 36%,var(--v1,#5a1020),var(--v2,#3a0410) 58%,var(--v3,#170106));font:16px/1.5 Montserrat,system-ui,sans-serif}
 html.viewing{background:#0b0910}html.viewing body{overflow:hidden}
 html.viewing .vw{display:block}html.viewing body>header,html.viewing main,html.viewing footer{display:none}
@@ -199,6 +199,11 @@ html.viewing .vw{display:block}html.viewing body>header,html.viewing main,html.v
 .vcard img{position:absolute;inset:0;width:100%;height:100%;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
 .vcard img+img{transform:rotateY(180deg)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.gmf{display:grid;gap:10px}.gmw{display:grid;gap:10px;margin:2px 0 16px;padding:14px;border-radius:14px;background:var(--soft)}
+.gmw>b{font-size:14px}.gmw .hint,.gms{margin:0;font-size:14px;line-height:1.45}.gmw label{margin:0}.gmw input{background:var(--card)}
+.gmw .btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}.gmw .btn svg{width:20px;height:20px;flex:none}
+.gms{overflow-wrap:anywhere}.gms.ok{font-weight:600}.gms.bad{font-weight:600;color:light-dark(#b00f35,#ff9aab)}
+.gma{display:flex;flex-wrap:wrap;gap:0 18px;margin:-6px 0 -8px}.gma[hidden]{display:none}.gma .link{margin:0;display:inline-flex;align-items:center;color:var(--ink)}
 .adv summary{cursor:pointer;color:var(--mut);font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}
 @media(prefers-reduced-motion:reduce){.vopen,.vload{animation:none}}
 /* @@facecss-begin */
@@ -525,6 +530,14 @@ input[aria-invalid=true]{border-color:#d1123f;box-shadow:0 0 0 1.5px #d1123f}
       </div>
       <label>Газар<input id="place" autocomplete="off"></label>
       <label>Хаяг, нэмэлт тайлбар<input id="addr" autocomplete="off"></label>
+      <div id="gmh"><div class="gmw" id="gmw" role="group" aria-labelledby="gmt">
+        <b id="gmt">Google Maps дээрх байршил</b>
+        <a class="btn" id="gmo" href="https://www.google.com/maps" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg>Google Maps нээх<span class="sr"> (шинэ цонхонд)</span></a>
+        <p class="hint">Газраа олоод «Хуваалцах» (Share) → «Хуулах» (Copy) дарна. Гэртээ угтах бол газрын зураг дээр гэр дээрээ удаан дарж цэг тавина.</p>
+        <div class="gmf" id="gmf"><label>Хуулсан холбоосоо энд буулгана<input id="qrMap" inputmode="url" placeholder="https://maps.app.goo.gl/..." autocomplete="off" aria-describedby="gms"></label>
+        <p class="gms" id="gms" role="status"></p>
+        <div class="gma" id="gma" hidden><a class="link" id="gmc" target="_blank" rel="noopener">Шалгаж үзэх<span class="sr"> (шинэ цонхонд)</span></a><button type="button" class="link" id="gmx">Холбоосыг арилгах</button></div></div>
+      </div></div>
       <label>Урьж буй хүн, байгууллага<input id="host" autocomplete="off"></label>
       <h3>Хариу өгөх</h3>
       <div class="row">
@@ -570,7 +583,7 @@ input[aria-invalid=true]{border-color:#d1123f;box-shadow:0 0 0 1.5px #d1123f}
       <h2>Урилгадаа QR код нэмэх үү?</h2>
       <p class="hint">Зочин утасныхаа камераар уншуулахад юу гарч ирэхийг сонгоорой. QR код урилга дээр байрлана, чирж зөөж, тусад нь ч татаж болно.</p>
       <div class="grid" id="qrs" data-k="qr"></div>
-      <label id="qmapl" hidden style="margin-top:14px">Газрын зургийн холбоос (заавал биш)<input id="qrMap" inputmode="url" placeholder="https://maps.app.goo.gl/..." autocomplete="off"></label>
+      <div id="qmapl" hidden style="margin-top:14px"></div>
       <label id="qlinkl" hidden style="margin-top:14px">Холбоос<input id="qrLink" inputmode="url" placeholder="https://..." autocomplete="off"></label>
       <div class="qrbox" id="qrbox"><canvas id="qrc" width="300" height="300" role="img" aria-label="QR код" aria-describedby="qinfo"></canvas><p class="qinfo" id="qinfo"></p></div>
       <div id="qviewl" hidden>
@@ -6793,6 +6806,80 @@ if(QRL&&qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs['UTF-8'])qrcode.str
 const p2=n=>String(n).padStart(2,'0');
 const icsEsc=s=>s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
 const locOf=()=>[S.place,S.addr].filter(x=>x.trim()).join(', ');
+/* ---------- Google Maps байршил ----------
+   Хуулж авсан бүх хэлбэрийг (богино ба урт холбоос, «Хуваалцах» текст, координат, Plus код, оруулах код) зочны утсанд шууд нээгдэх
+   богино холбоос болгоно. Сүлжээ ашиглахгүй тул богино холбоосын (maps.app.goo.gl) цаана ямар газар байгааг мэдэхгүй. */
+const GMA='https://maps.app.goo.gl/',GMQ='https://www.google.com/maps/search/?api=1&query=',GMI='&query_place_id=',GMB='https://www.google.com/maps';
+/* «47.91887, 106.91702», «47°55'07.9"N 106°55'01.3"E» → [өргөрөг, уртраг] (5 орон ≈ 1 метр). free: чөлөөт текст — бутархай заавал */
+function gmLL(s,free){
+ s=String(s||'').replace(/[′’‘`´]/g,"'").replace(/[″”“]|''/g,'"').trim();let m,a,b;
+ if(m=/^[([]?\s*([+-]?\d{1,2}(?:\.\d+)?)\s*°?\s*([NS])?\s*[,;\s]\s*([+-]?\d{1,3}(?:\.\d+)?)\s*°?\s*([EW])?\s*[)\]]?$/i.exec(s)){
+  if(free&&!(/\.\d\d/.test(m[1])&&/\.\d\d/.test(m[3])))return null;
+  a=+m[1]*(/s/i.test(m[2]||'')?-1:1);b=+m[3]*(/w/i.test(m[4]||'')?-1:1)}
+ else if(m=/^(\d{1,2})°\s*(?:(\d{1,2})'\s*)?(?:(\d{1,2}(?:\.\d+)?)"\s*)?([NS])[\s,;]*(\d{1,3})°\s*(?:(\d{1,2})'\s*)?(?:(\d{1,2}(?:\.\d+)?)"\s*)?([EW])$/i.exec(s)){
+  a=(+m[1]+(+m[2]||0)/60+(+m[3]||0)/3600)*(/s/i.test(m[4])?-1:1);b=(+m[5]+(+m[6]||0)/60+(+m[7]||0)/3600)*(/w/i.test(m[8])?-1:1)}
+ else return null;
+ return Math.abs(a)<=90&&Math.abs(b)<=180&&(a||b)?[+a.toFixed(5),+b.toFixed(5)]:null;
+}
+/* холбоос доторх газрын хос дугаар (0x…:0x…) → place ID (ChIJ…): нэр, зурагтай нь нээгдэнэ */
+const gmPid=(a,b)=>{const le=h=>h.slice(2).padStart(16,'0').match(/../g).reverse().map(x=>parseInt(x,16));
+ return /^0x0*$/i.test(b)?'':btoa(String.fromCharCode(10,18,9,...le(a),17,...le(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const GMP='[2-9CFGHJMPQRVWX]{4,8}\\+[2-9CFGHJMPQRVWX]{2,3}';
+/* → {u:холбоос, n:газрын нэр, a:хаяг, m:1=газрын зураг, s:хайх үг, v:1=зөвхөн харагдац, o:1=өөр сайт} | {e:1}=газар сонгоогүй | null=танигдсангүй */
+function gmRead(t,dp){
+ t=String(t??'').replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g,'').replace(/&amp;/g,'&').trim();dp=dp||0;if(!t||dp>2)return null;
+ const dec=x=>{try{return decodeURIComponent(x)}catch(e){return x}},enc=encodeURIComponent,num='(-?\\d+(?:\\.\\d+)?)',pc=x=>new RegExp('^'+GMP+'\\b','i').test(x),
+  nm=x=>{x=String(x||'').replace(/\s+/g,' ').replace(/[\s:–—-]+$/,'').trim();return !/[\p{L}\d]{2}/u.test(x)||x.length>120||/https?:|[<>=]/i.test(x)||gmLL(x,1)||pc(x)||/^(dropped pin|pinned location|marked location|(my|your|current) location)$/i.test(x)?'':x};
+ const A=[],re=/https?:\/\/(?:(?!https?:\/\/)[^\s<>"])+|(?:maps\.app\.goo\.gl|goo\.gl\/maps|(?:www\.|maps\.)?google\.(?:com?\.)?[a-z]{2,3}(?=\/))\/?[^\s<>"]*/ig;let m;
+ while(m=re.exec(t)){let u=m[0].replace(/[\]}.,;!?»”’]+$/,'');if(!u.includes('('))u=u.replace(/[).,]+$/,'');
+  let x;try{x=new URL(/^https?:/i.test(u)?u:'https://'+u)}catch(e){continue}
+  const h=x.hostname.toLowerCase(),p=x.pathname,k=(h==='maps.app.goo.gl'&&/^\/[\w-]{4,}/.test(p))||(h==='goo.gl'&&/^\/maps\/[\w-]{4,}/.test(p))?'s':/(^|\.)google\.(com?\.)?[a-z]{2,3}$/.test(h)&&(h.startsWith('maps.')||/^\/maps(\/|$)/.test(p))?'g':'o';
+  A.push({x,h,p,k,i:m.index,raw:/^https?:/i.test(u)?u:'https://'+u})}
+ if(!A.length){
+  const L=t.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  for(const z of L){const c=gmLL(z,1);if(c)return {u:GMQ+c.join('%2C'),n:nm(L.find(x=>x!==z)),a:'',m:1}}
+  if(new RegExp('^(?:[2-9CFGHJMPQRVWX]{8}\\+[2-9CFGHJMPQRVWX]{2,3}$|'+GMP+'[\\s,]+\\S)','i').test(t)&&t.length<=160)return {u:GMQ+enc(t.replace(/\s+/g,' ')),n:'',a:'',m:1};
+  return null}
+ const g=[...A].reverse().find(a=>a.k!=='o')||A[A.length-1],{x,h,p}=g,P=x.searchParams,q=k=>(P.get(k)||'').trim();
+ const L=t.slice(0,g.i).split(/\n+/).slice(0,-1).map(nm).filter(Boolean), /* нэг мөрөнд байгаа нь ихэвчлэн чатын үг тул авахгүй */
+  o={n:L[0]||'',a:L.slice(1).filter(z=>!/^[+\d\s()-]{6,}$/.test(z)).join(', '),m:1};
+ if(g.k==='s')return {...o,u:h==='goo.gl'?'https://goo.gl/maps/'+/^\/maps\/([\w-]+)/.exec(p)[1]:GMA+/^\/([\w-]+)/.exec(p)[1]};
+ if(g.k==='o'){
+  for(const k of ['u','url','q','link','continue']){const z=q(k);if(/^https?:\/\//i.test(z)){const r=gmRead(z,dp+1);if(r&&(r.m||r.e))return r.e?r:{...r,n:o.n||r.n,a:o.a||r.a}}}
+  if(/^maps\.apple(\.com)?$/.test(h))for(const k of ['coordinate','ll','q']){const c=gmLL(q(k));if(c)return {...o,n:o.n||nm(q('name'))||nm(k==='q'?'':q('q')),u:GMQ+c.join('%2C')}}
+  if(/^(maps\.app\.goo\.gl|goo\.gl)$/.test(h))return {e:1};
+  return {u:g.raw,n:'',a:'',o:1}}
+ if(/^\/maps\/(d|contrib|placelists|reviews)\//.test(p))return {...o,u:x.href};
+ const pa=dec(p.replace(/\+/g,' ')),s=pa+' '+dec(x.search),last=r=>{let y,z=null;const f=new RegExp(r,'ig');while(y=f.exec(s))z=y;return z};
+ let ll=null,id='',n='',se=0;
+ if(m=last('!3d'+num+'!4d'+num))ll=gmLL(m[1]+','+m[2]);
+ else if(/\/dir\//.test(pa)&&(m=last('!1d'+num+'!2d'+num)))ll=gmLL(m[2]+','+m[1]);
+ else if(/\/embed/.test(pa)&&(m=last('!2d'+num+'!3d'+num)))ll=gmLL(m[2]+','+m[1]);
+ if(m=last('(?:!1s|ftid=)(0x[\\da-f]{1,16}):(0x[\\da-f]{1,16})'))id=gmPid(m[1],m[2]);
+ if(!id&&(m=/^(?:place_id:)?(ChIJ[\w-]{10,})$/.exec(q('query_place_id')||q('destination_place_id')||q('q'))))id=m[1];
+ if(m=/\/place\/([^/@]+)/.exec(pa))n=m[1];
+ else if(m=/!1s0x[\da-f]+:0x[\da-f]+!2s([^!]+)/i.exec(s))n=m[1];
+ else if(m=/\/dir\/(?:[^@]*\/)?([^/@]+)\/?(?:@|data=|$)/.exec(pa))n=m[1];
+ else if(m=/\/search\/([^/@]+)/.exec(pa)){n=m[1];se=1}
+ for(const k of ['query','q','destination','daddr','ll','viewpoint']){const z=q(k).replace(/^loc:/i,'').trim();if(!z||/^place_id:/.test(z))continue;
+  const c=gmLL(z.replace(/\s*\([^)]*\)$/,''));if(c)ll=ll||c;else if(!n){n=z;se=/^(query|q)$/.test(k)&&!id?1:0}}
+ {const c=n&&gmLL(n);if(c){ll=ll||c;n='';se=0}}
+ const at=/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(pa),w=o.n||(se?'':nm(n)),c=ll&&ll.join('%2C');n=n.replace(/\s+/g,' ').trim();
+ if(c)return {...o,n:w,u:GMQ+c+(id?GMI+id:'')};
+ if(id&&n)return {...o,n:w,u:GMQ+enc(n)+GMI+id};
+ if(/^\d{5,20}$/.test(q('cid')))return {...o,n:w,u:'https://maps.google.com/?cid='+q('cid')};
+ if(n&&at&&/\/place\//.test(pa))return {...o,n:w,u:x.origin+p};
+ if(n)return {...o,n:w,u:GMQ+enc(n),s:se&&!pc(n)?n:''};
+ const v=at&&gmLL(at[1]+','+at[2]);if(v)return {...o,u:GMQ+v.join('%2C'),v:1};
+ return {e:1};
+}
+/* QR/холбоост багтаахын тулд Google-ийн урт эхлэлийг нэг тэмдэгтээр орлуулна. Хуучин хуудас үүнийг холбоос биш гэж үзээд хаягаар хайна */
+const gmUn=s=>{s=String(s||'');const c=s.charCodeAt(0);if(c===1)return GMA+s.slice(1);if(c===2){const [q,i]=s.slice(1).split('\x03');return GMQ+encodeURIComponent(q)+(i?GMI+i:'')}return s};
+const gmZip=u=>{u=String(u||'').trim();let z=u;try{if(u.startsWith(GMA))z='\x01'+u.slice(GMA.length);else if(u.startsWith(GMQ)){const [q,i]=u.slice(GMQ.length).split(GMI);z='\x02'+decodeURIComponent(q)+(i?'\x03'+i:'')}return gmUn(z)===u?z:u}catch(e){return u}};
+/* Google Maps-аас хайх үг. «Манай гэрт», «Манайд» гэж хайвал өөр газар олдох тул зөвхөн хаягаар хайна («Манай «Хаан» ресторан» — нэртэй бол нэрээр нь) */
+const gmFind=V=>{let p=String(V.place||'').trim();const a=String(V.addr||'').trim(),m=/^манай(?:д|х|хаар)?(?:[\s,.!]+([^]*))?$/i.exec(p);
+ if(m)p=/[«"“„A-ZА-ЯЁӨҮ\d]/.test(m[1]||'')?m[1]:'';return [p,a].filter(Boolean).join(', ')};
+const mapLn=V=>{const u=safeUrl(String(V.qrMap||'').trim());return u?'Газрын зураг: '+u:''};
 const whenOf=()=>{const d=pd(S.date);return [d?md(d)+', '+WD[d.getDay()]+' гараг':'',hhmm(S.time)?hhmm(S.time)+' цагаас':''].filter(Boolean).join(', ')};
 const smsMsg=g=>`Сайн байна уу! Урилгыг тань хүлээн авлаа. ${g?g+' ирнэ ээ.':'Би ирнэ ээ.'}`;
 /* full=true: .ics файлд UID, DTSTAMP, 2 сануулга (VALARM) нэмнэ. Цаг нь Улаанбаатарын (UTC+8, зуны цаггүй) → UTC «Z» */
@@ -6803,7 +6890,7 @@ function vevent(full){
  if(tm){const a=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),+tm[1]-8,+tm[2])),b=new Date(a.getTime()+4*36e5);L.push('DTSTART:'+z(a),'DTEND:'+z(b))}
  else{const b=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);L.push('DTSTART;VALUE=DATE:'+ds(d),'DTEND;VALUE=DATE:'+ds(b))}
  if(locOf())L.push('LOCATION:'+icsEsc(locOf()));
- if(S.host.trim())L.push('DESCRIPTION:'+icsEsc('Урьсан: '+S.host.trim()+(S.phone.trim()?', утас '+S.phone.trim():'')));
+ {const x=[S.host.trim()?'Урьсан: '+S.host.trim()+(S.phone.trim()?', утас '+S.phone.trim():''):'',full?mapLn(S):''].filter(Boolean).join('\n');if(x)L.push('DESCRIPTION:'+icsEsc(x))}
  if(full){let h=7;for(const c of T+S.date+S.time+locOf())h=(h*31+c.codePointAt(0))>>>0;L.splice(1,0,`UID:${h.toString(36)}-${ds(d)}@shine-jil-urilga`,'DTSTAMP:'+z(new Date()));
   const al=(t,m)=>L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(m+T),'TRIGGER:'+t,'END:VALARM');
   if(tm){al('-P1D','Маргааш: ');al('-PT2H','2 цагийн дараа: ')}else al('-PT15H','Маргааш: ')}
@@ -6815,7 +6902,7 @@ function qrData(g){
  switch(S.qr){
   case 'text':return qrText(g);
   case 'cal':return vevent();
-  case 'map':return S.qrMap.trim()||(locOf()?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(locOf()):'');
+  case 'map':return mapUrl(S);
   case 'sms':{const n=S.phone.replace(/[^\d+]/g,'');return n?`SMSTO:${n}:${smsMsg(g)}`:''}
   case 'link':return S.qrLink.trim();
   case 'view':return S.ar?arBase()+'#u'+viewDigits(g):viewUrl(g);
@@ -6827,10 +6914,11 @@ function qrHuman(g){
  if(S.qr==='view'){const q=qc.q;return `Уншуулахад дугтуй нээгдэж, урилга 3D-ээр гарч ирээд хөгжим эгшиглэнэ. Ар талд нь огноо, газар, хөтөлбөр бичигдсэн.\nХөгжим: ${byId(MUS,S.mus).n}${safeUrl(S.voice)?' · дуут мэндчилгээтэй':''}${q&&q.n>69?'\nQR нягт байгаа тул урилга дээрээ томоор байрлуулаарай эсвэл мэндчилгээгээ товчлоорой.':''}`}
  if(S.qr==='cal'){const tm=/^(\d{1,2}):(\d{2})/.exec(hhmm(S.time));const end=tm?p2((+tm[1]+4)%24)+':'+tm[2]:'';const d=pd(S.date);
   return ['Утасны календарт нэмэгдэнэ:',`${S.title} ${yearOf(S.date)}`.trim(),[d?md(d):'',tm?`${hhmm(S.time)}–${end}`:''].filter(Boolean).join(', '),locOf()].filter(Boolean).join('\n')}
+ if(S.qr==='map')return safeUrl(S.qrMap.trim())?'Уншуулахад таны тавьсан холбоос шууд нээгдэнэ:\n'+qrData(g):'Уншуулахад Google Maps дээр энэ хаягийг хайна:\n'+gmFind(S);
  if(S.qr==='sms')return `Уншуулахад мессеж бэлэн болно:\nДугаар: ${S.phone}\n${smsMsg(g)}`;
  return 'Уншуулахад гарах зүйл:\n'+qrData(g);
 }
-const QMISS={text:'Урилгын мэдээлэл хоосон байна.',cal:'Огноогоо оруулна уу («Хэзээ, хаана» алхам).',map:'Газар эсвэл хаягаа оруулах, эсвэл газрын зургийн холбоос буулгана уу.',sms:'Утасны дугаараа оруулна уу («Хэзээ, хаана» алхам).',link:'Холбоосоо оруулна уу.'};
+const QMISS={text:'Урилгын мэдээлэл хоосон байна.',cal:'Огноогоо оруулна уу («Хэзээ, хаана» алхам).',map:'Хаягаа бичих, эсвэл Google Maps-ийн холбоосоо буулгана уу.',sms:'Утасны дугаараа оруулна уу («Хэзээ, хаана» алхам).',link:'Холбоосоо оруулна уу.'};
 /* QR-ийг кадр бүрт биш, төлөв өөрчлөгдөхөд (draw/kick → qs) л шалгана. Өгөгдөл өөрчлөгдвөл 280 мс оролт зогстол хуучнаа
    харуулна (бичих, чирэх үед); төрөл, зочин солигдвол шууд. Татах, хуулахын өмнө qrGet(true) — заавал шинэчилнэ. */
 let qc={d:null,q:null,err:''},qs=true,qt=0,qn=false;
@@ -8542,7 +8630,36 @@ function sync(){
  cv.setAttribute('aria-roledescription',ed?'засварлах талбар':'урилга');if(ed)cv.setAttribute('aria-describedby','cvhelp');else cv.removeAttribute('aria-describedby');
  $('rmnote').hidden=!RM.matches;
  {const pz=$('pause'),mo=(S.fx.length>0||isM(S.st))&&!RM.matches;pz.hidden=!mo;pz.setAttribute('aria-pressed',String(still));$('pznote').hidden=!(still&&mo)}
- selUI();if(S.step===5)qrPanel();
+ selUI();gmUI();if(S.step===5)qrPanel();
+}
+/* Google Maps хэсэг: «Хэзээ, хаана» алхамд байрлаж, «Байршил» QR сонгоход QR алхам руу нүүнэ. gmN — сүүлийн үйлдлийн тайлбар */
+let gmN=null,gmT=0,gmSt=-1,gmDf=null,gmAu={};
+const gmSm=k=>!S[k].trim()||S[k]===(gmDf||(gmDf=fresh()))[k],gmFr=k=>gmSm(k)||S[k]===gmAu[k];
+function gmUI(){
+ const w=$('gmw'),h=$(S.step===5&&S.qr==='map'?'qmapl':'gmh'),tx=(e,t)=>{if(e.textContent!==t)e.textContent=t};if(w.parentNode!==h)h.append(w);
+ if(gmSt!==S.step){gmSt=S.step;gmN=null}
+ const f=gmFind({place:gmSm('place')?'':S.place,addr:gmSm('addr')?'':S.addr}),o=f?GMQ+encodeURIComponent(f):GMB;if($('gmo').getAttribute('href')!==o)$('gmo').href=o;
+ if(gmT)return;
+ const v=S.qrMap.trim(),u=safeUrl(v);if(gmN&&gmN.v!==v)gmN=null;
+ let [c,t]=v?gmSay(u?gmRead(v):null):['',gmFind(S)?'Холбоос тавиагүй бол зочны «Байршил» товч бичсэн хаягаар чинь хайна.':'Холбоос тавиагүй бол зочинд «Байршил» товч гарахгүй.'];
+ const iv=c==='bad';if(gmN){t=gmN.t;c=gmN.c||''}   /* iv — талбарт байгаа утга өөрөө буруу */
+ if(c==='ok'&&S.addr.trim()&&gmSm('addr'))t+=gmSm('place')?' Газар, хаягийн мөр жишээ хэвээрээ байна, өөрийнхөөрөө солиорой.':' Хаягийн мөр жишээ хэвээрээ байна, өөрийнхөөрөө солиорой.';
+ tx($('gms'),t);$('gms').className='gms'+(c?' '+c:'');if(iv||(c==='bad'&&!v))$('qrMap').setAttribute('aria-invalid','true');else $('qrMap').removeAttribute('aria-invalid');
+ $('gma').hidden=!u||iv;if(u)$('gmc').href=u;else $('gmc').removeAttribute('href');
+}
+const gmSay=(r,f)=>!r?['bad','Энэ нь байршлын холбоос биш байна. Google Maps дээр «Хуваалцах» → «Хуулах» дарж авсан холбоосоо буулгаарай.']
+ :r.e?['bad','Энэ холбоост сонгосон газар алга. Google Maps дээр газраа сонгоод «Хуваалцах» холбоосыг нь хуулаарай.']
+ :r.o?['ok','✓ Холбоос орлоо. Google Maps-ийн холбоос биш тул зочин «Байршил» дээр дарахад энэ хуудас нээгдэнэ.']
+ :r.s?['ok',`✓ Холбоос орлоо. Энэ нь нэг цэг биш, «${r.s}» гэсэн хайлт нээнэ.`]
+ :r.v?['ok','✓ Байршил орлоо. Гэхдээ энэ холбоос газрын зургийн голыг заадаг тул яг цэгээ заах бол газар дээрээ дарж «Хуваалцах» холбоосыг нь хуулаарай.']
+ :['ok',`✓ Байршил орлоо${f?', газрын нэрийг холбоосоос бөглөлөө':''}. Зочин «Байршил» дээр дарахад яг энэ газар нээгдэнэ.`];
+/* Буулгасан зүйлийг байршил болгоно. «Газар», «Хаяг» хоосон, жишээгээрээ эсвэл өмнөх холбоосоос бөглөгдсөн бол холбоостой ирсэн нэр, хаягаар бөглөнө
+   (rep: нүдээ бүтэн сонгоод буулгасан). Хүний өөрийн бичсэнийг хөндөхгүй */
+function gmTake(r,rep){
+ let f='';if(r.e){if(gmSay(gmRead(S.qrMap))[0]==='bad')S.qrMap=''}else{S.qrMap=r.u;if(r.n&&(rep||gmFr('place'))){f=S.place=r.n;if(gmFr('addr'))S.addr=(r.a||'').slice(0,200);gmAu={place:S.place,addr:S.addr}}}
+ if(!S.touched){S.touched=true;$('note').hidden=true}
+ {const [c,t]=gmSay(r,f);gmN={v:S.qrMap.trim(),c,t:t+(r.e&&S.qrMap?' Өмнөх холбоос хэвээр байна.':'')}}
+ sync();draw();
 }
 function theme(){
  const P=byId(PAL,S.pal),st=document.documentElement.style;
@@ -8551,13 +8668,14 @@ function theme(){
  st.setProperty('--sel',`light-dark(${P.ui}, ${mix(P.ui,'#ffffff',.42)})`);
  stkIcons();
 }
-function plain(g){
+function plain(g,lk){
  const rv=pd(S.rsvp),L=[],to=toLine(S,g);
  if(to)L.push(to+',','');
  L.push(`${S.title} ${yearOf(S.date)}`.trim(),'');
  if(S.msg.trim())L.push(S.msg.trim(),'');
  if(whenOf())L.push('Хэзээ: '+whenOf());
  if(locOf())L.push('Хаана: '+locOf());
+ if(lk&&mapLn(S))L.push(mapLn(S));
  if(S.dress)L.push('Хувцаслалт: '+S.dress);
  if(S.prog.length)L.push('Хөтөлбөр: '+S.prog.join(', '));
  const r=[rv?md(rv)+' хүртэл':'',S.phone].filter(x=>x.trim()).join(', ');if(r)L.push('Хариу өгөх: '+r);
@@ -8618,7 +8736,7 @@ function kick(){qs=true;if(!raf)raf=requestAnimationFrame(tick)}
 function draw(){dirty=true;kick()}
 function tick(now){
  raf=0;if(VW.on||S.pm==='pg')return;const g=curGuest();
- if(dirty){dirty=false;ensureBase(g);ensureQR();if(S.step===1)thumbs();if(S.step===5)qrPanel();selUI();fitHint();$('cv').setAttribute('aria-label',plain(g).replace(/\n+/g,'. '));save()}
+ if(dirty){dirty=false;ensureBase(g);ensureQR();if(S.step===1)thumbs();if(S.step===2||S.step===5)gmUI();if(S.step===5)qrPanel();selUI();fitHint();$('cv').setAttribute('aria-label',plain(g).replace(/\n+/g,'. '));save()}
  if(!drag)ensureBase(g);
  const an=animOn();
  if(rec&&rec.mm&&now-rec.t0>=LOOP*1000)mmEnd($('cv'),(now-rec.t0)/1000-LOOP);else compose($('cv'),an?(now-epoch)/1000:1.5,{anim:an,sel:!rec&&editable()});
@@ -8927,7 +9045,7 @@ function pack(g){
  const tm=/^(\d{1,2}):(\d{2})/.exec(hhmm(S.time));u(tm?(+tm[1])*60+(+tm[2])+1:0);
  u(dEnc(S.date));u(dEnc(S.rsvp));
  u((S.tEd?1:0)|(S.mEd?2:0));if(S.tEd)s(S.title);if(S.mEd)s(S.msg);
- s(g??S.name);for(const k of TXT)s(String(S[k]||'').trim());
+ s(g??S.name);for(const k of TXT)s(k==='qrMap'?gmZip(S[k]):String(S[k]||'').trim());
  const pr=S.prog.slice(0,40);u(pr.length);for(const p of pr){const i=PROG.indexOf(p);u(i+1);if(i<0)s(p)}
  const it=S.stk.filter(i=>i.k!=='qr').slice(0,60);u(it.length);
  for(const i of it){u(ix(STK,i.k));u(Math.round(i.x*1000));u(Math.round(i.y*1000));u(Math.round(i.z));u(Math.round((i.r||0)+180))}
@@ -8949,7 +9067,7 @@ function unpack(b){
   V.date=dDec(u());V.rsvp=dDec(u());
   const fl=u();V.tEd=!!(fl&1);V.mEd=!!(fl&2);
   V.title=V.tEd?s():byId(EV,V.ev).t;V.msg=V.mEd?s():msgFor(V);
-  V.name=s();for(const k of TXT)V[k]=s();
+  V.name=s();for(const k of TXT)V[k]=s();V.qrMap=gmUn(V.qrMap);
   const np=u();if(np>40)return null;V.prog=[];for(let i=0;i<np;i++){const k=u();V.prog.push(k?PROG[k-1]||'':s())}V.prog=V.prog.filter(Boolean);
   const ns=u();if(ns>60)return null;V.stk=[];
   for(let i=0;i<ns;i++){const k=at(STK,u()),x=u()/1000,y=u()/1000,z=u(),ro=u()-180;V.stk.push({k,x:Math.min(1,x),y:Math.min(1,y),z:Math.min(600,z),r:ro})}
@@ -9253,10 +9371,10 @@ function gcal(V){
  const d=pd(V.date);if(!d)return '';const ds=x=>`${x.getFullYear()}${p2(x.getMonth()+1)}${p2(x.getDate())}`,tm=/^(\d{1,2}):(\d{2})/.exec(V.time||'');let dates;
  if(tm){const a=new Date(d.getFullYear(),d.getMonth(),d.getDate(),+tm[1],+tm[2]),b=new Date(a.getTime()+4*36e5),f=x=>`${ds(x)}T${p2(x.getHours())}${p2(x.getMinutes())}00`;dates=f(a)+'/'+f(b)}
  else dates=ds(d)+'/'+ds(new Date(d.getFullYear(),d.getMonth(),d.getDate()+1));
- const loc=[V.place,V.addr].filter(x=>x.trim()).join(', ');
- return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(`${V.title} ${yearOf(V.date)}`.trim())+'&dates='+dates+'&ctz=Asia/Ulaanbaatar'+(loc?'&location='+encodeURIComponent(loc):'')+(V.host.trim()?'&details='+encodeURIComponent('Урьсан: '+V.host.trim()+(V.phone.trim()?', утас '+V.phone.trim():'')):'');
+ const loc=[V.place,V.addr].filter(x=>x.trim()).join(', '),de=[V.host.trim()?'Урьсан: '+V.host.trim()+(V.phone.trim()?', утас '+V.phone.trim():''):'',mapLn(V)].filter(Boolean).join('\n');
+ return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(`${V.title} ${yearOf(V.date)}`.trim())+'&dates='+dates+'&ctz=Asia/Ulaanbaatar'+(loc?'&location='+encodeURIComponent(loc):'')+(de?'&details='+encodeURIComponent(de):'');
 }
-const mapUrl=V=>{const loc=[V.place,V.addr].filter(x=>x.trim()).join(', ');return safeUrl(V.qrMap)||(loc?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(loc):'')};
+const mapUrl=V=>{const loc=gmFind(V);return safeUrl(String(V.qrMap||'').trim())||(loc?GMQ+encodeURIComponent(loc):'')};
 function cardLayers(V,k){
  const H=byId(FMN,V.fm).h,P=byId(PAL,V.pal),bg=document.createElement('canvas'),tx=document.createElement('canvas'),cv=document.createElement('canvas');
  const r=render(bg,V,{layer:'bg',k});tx.width=cv.width=bg.width;tx.height=cv.height=bg.height;
@@ -9596,6 +9714,28 @@ for(const id of FIELDS)$(id).addEventListener('input',e=>{
  if(id==='date'||id==='guests')sync();
  draw();
 });
+/* Google Maps байршил: буулгах (утасны гар, хулгана, сонгож буулгах), Google Maps-аас буцаж ирэх */
+{const i=$('qrMap'),clip=e=>(e.clipboardData&&e.clipboardData.getData('text'))||'',stop=()=>{clearTimeout(gmT);gmT=0};let pv='',out=0;
+ const read=()=>{stop();const v=S.qrMap.trim(),r=v&&gmRead(v);if(r&&(r.e||r.u!==v))gmTake(r);else gmUI();pv=i.value};
+ i.addEventListener('focus',()=>{pv=i.value});
+ /* утсан дээр нүд, тайлбар нь дээд зураг, доод товчны ард орохгүй */
+ const see=()=>$('gmf').scrollIntoView({block:'nearest',behavior:RM.matches?'auto':'smooth'});
+ i.addEventListener('paste',e=>{const r=gmRead(clip(e));if(!r)return;e.preventDefault();stop();gmTake(r);pv=i.value;see()});
+ i.addEventListener('input',e=>{const j=i.value.length-pv.length;pv=i.value;stop();if(j>7||/^insert(From|Repl)/.test(e.inputType||'')){read();see()}else gmT=setTimeout(()=>{gmT=0;gmUI()},700)});
+ i.addEventListener('change',read);
+ /* «Газар», «Хаяг» нүдэнд холбоос буулгасан ч байршил болгож авна */
+ for(const id of ['place','addr']){const el=$(id);let p0='',own=0,v0='';const ok=()=>{p0=el.value;toast('Буулгасан байршлыг «Google Maps дээрх байршил» хэсэгт орууллаа')};
+  el.addEventListener('focus',()=>{p0=v0=el.value;own=!gmFr(id)});
+  /* газраа сольсон ч хуучин холбоос нь үлдвэл зочин буруу газар очно */
+  el.addEventListener('change',()=>{const u=S.qrMap.trim();if(!own||!u||el.value===v0)return;v0=el.value;const [c,t]=gmSay(gmRead(u));if(c==='ok'){gmN={v:u,c,t:t+' Газраа сольсон бол холбоосоо ч солиорой.'};gmUI()}});
+  el.addEventListener('paste',e=>{const r=gmRead(clip(e));if(!r||!r.m)return;e.preventDefault();gmTake(r,id==='place'&&el.selectionStart===0&&el.selectionEnd===el.value.length);ok()});
+  el.addEventListener('input',()=>{const v=el.value,j=v.length-p0.length,k=v.search(/https?:\/\/|maps\.app\.goo\.gl|goo\.gl\/maps|(www\.|maps\.)?google\.[a-z.]+\/maps/i);p0=v;if(j<12||k<0)return;
+   const r=gmRead(v);if(!r||!r.m)return;S[id]=v.slice(0,k).trim();gmTake({...r,n:''});ok()})}
+ $('gmx').addEventListener('click',()=>{S.qrMap='';gmN=null;sync();draw();i.focus()});
+ $('gmo').addEventListener('click',()=>{out=Date.now()});
+ const back=()=>{const d=Date.now()-out;if(!out||d<600||document.visibilityState==='hidden')return;out=0;if(d>36e5||VW.on||S.pm==='pg'||!$('ov').hidden||!i.offsetParent)return;
+  i.focus({preventScroll:true});if(i.value)i.select();gmN={v:S.qrMap.trim(),t:'Хуулсан холбоосоо энэ нүдэнд буулгаарай (Paste).'};gmUI();see()};
+ document.addEventListener('visibilitychange',back);addEventListener('focus',back)}
 const cvE=$('cv');
 const pt=e=>{const r=cvE.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*1080,y:(e.clientY-r.top)/r.height*curH()}};
 function hit(p){
@@ -9683,6 +9823,7 @@ function remText(k){
  else L.push(f?`Сайн байна уу! ${T} өнөөдөр ${tm?tm+' цагаас эхэлнэ':'болно'}.`:`${fun?'Өнөөдөр болж байна!':'Өнөөдөр уулзана!'} ${T} ${tm?tm+' цагаас эхэлнэ.':'болох өдөр ирлээ!'}`);
  if(k&&w)L.push('Хэзээ: '+w);
  if(loc)L.push('Хаана: '+loc);
+ if(mapLn(S))L.push(mapLn(S));
  if(k===7&&rv&&(!d||rv>=new Date(d.getFullYear(),d.getMonth(),d.getDate()-7)))L.push(`Ирэх эсэхээ ${md(rv)} хүртэл ${f?'мэдэгдэнэ үү':'хэлээрэй'}${ph?` (утас ${ph})`:''}.`);
  if(!k&&ph)L.push('Утас: '+ph);
  L.push(k===7?(f?'Таныг хүрэлцэн ирэхийг хүсье.':fun?'Хуанлидаа тэмдэглээд, бүжгийн гутлаа бэлдээрэй!':'Хамтдаа шинэ оноо угтахыг тэсэн ядан хүлээж байна!')
@@ -9705,7 +9846,7 @@ $('rems').addEventListener('click',e=>{const b=e.target.closest('[data-rem]');if
 let sending=false,gOver=null;
 const sentMap=()=>{const o=S.sent;return o&&typeof o==='object'&&!Array.isArray(o)?o:(S.sent={})};
 const isSent=g=>{const o=sentMap();return Object.prototype.hasOwnProperty.call(o,g)&&Number.isFinite(o[g])};
-const sendText=g=>plain(g)+'\n\n3D урилгаа нээх: '+viewUrl(g);
+const sendText=g=>plain(g,1)+'\n\n3D урилгаа нээх: '+viewUrl(g);
 function sendUI(){
  const raw=S.guests.split('\n').map(s=>s.trim()).filter(Boolean).length,G=guests(),c=$('gcnt');
  c.textContent=raw>80?`${raw} нэр байна. Нэг удаад 80 хүртэл зочинд урилга бэлдэнэ — үлдсэн ${raw-80} нэрийг дараа нь тусад нь оруулаарай.`:raw?`${raw} / 80 зочин`:'';
@@ -9764,7 +9905,7 @@ $('site').addEventListener('change',e=>{const v=e.target.value.trim();if(!v){e.t
  const n=siteIn();if(!n){e.target.setAttribute('aria-invalid','true');toast('Холбоос буруу байна — https://… хэлбэрийн бүтэн холбоос оруулна уу. Одоогоор үндсэн холбоосыг ашиглана.');return}
  e.target.removeAttribute('aria-invalid');if(n!==v){S.site=n;e.target.value=n;save();draw();if(!/^https?:\/\//i.test(v))toast('Холбоосын эхэнд https:// нэмлээ')}});
 $('copy').addEventListener('click',()=>{
- const t=plain(curGuest()),fb=()=>overlay('Мессежийн текст','Доорх текстийг сонгоод хуулна уу.',null,t);
+ const t=plain(curGuest(),1),fb=()=>overlay('Мессежийн текст','Доорх текстийг сонгоод хуулна уу.',null,t);
  try{navigator.clipboard.writeText(t).then(()=>toast('Текст хуулагдлаа'),fb)}catch(e){fb()}
 });
 let rs=0;
@@ -9807,6 +9948,7 @@ function start(d){
  if(!PRE.includes(S.pre))S.pre='Хүндэт';
  if(!DRESS.includes(S.dress))S.dress='';
  for(const k of FIELDS)if(typeof S[k]!=='string')S[k]='';
+ if(S.qrMap.trim()&&!safeUrl(S.qrMap.trim())){const r=gmRead(S.qrMap);if(r&&r.m)S.qrMap=r.u}
  S.pm=S.pm==='pg'?'pg':'inv';S.pg=PG.valid(S.pg);S.time=hhmm(S.time)||S.time;
  S.fx=(Array.isArray(S.fx)?S.fx:['snow']).filter(f=>FXN.some(x=>x.id===f));
  S.stk=(Array.isArray(S.stk)?S.stk:[]).filter(i=>i&&(i.k==='qr'||STK.some(s=>s.id===i.k))&&[i.x,i.y,i.z].every(Number.isFinite)).map(i=>({k:i.k,x:i.x,y:i.y,z:i.z,r:+i.r||0}));
